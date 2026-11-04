@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1E3A5F">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Portify">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css"
+    rel="stylesheet"
+    />
+    <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link rel="stylesheet" href="/assets/css/landing.css?v=4">
+    <link rel="stylesheet" href="/assets/css/navbar.css?v=3.2">
+    <title>Student Portfolio - Landing Page</title>
+</head>
+<body>
+    <nav>   
+        <div class="nav_header">
+            <div class="nav_logo"> 
+                <a href="/" class="logo">PORTIFY�</a>
+            </div>
+            <div class="nav_menu_btn" id="menu-btn">
+                <i class="ri-menu-line"></i>
+            </div>
+        </div>
+        <ul class="nav_links" id="nav-links">
+            <li><a href="/" class="active">Home</a></li>
+            <li><a href="/upload">Upload Certificates</a></li>
+            <li><a href="/portfolio">Portfolio</a></li>
+            <li><a href="/events">Events</a></li>
+            <li><a href="/profile">Profile</a></li>
+        </ul>
+        <div class="nav_btns">
+            <div class="login-btn">
+                <a href="/login"><button class="btn">LOGIN</button></a>
+            </div>
+            <div class="user-profile">
+                <span id="username-display"></span>
+            </div>
+        </div>
+    </nav>
+
+    <header id="home">
+    <script src="/assets/js/supabase.min.js"></script>
+    <script src="/assets/js/supabase-config.js"></script>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1E3A5F">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Portify">
+        <div class="header_container">
+            <div class="header_content">
+                <p>EMPOWERING STUDENT SUCCESS</p>
+                <h1>Inspiring Growth, Celebrating Achievements</h1>
+                <div class="header_btns">
+                    <a href="/register"><button class="btn">Get Started</button>
+                    </a>
+                </div>
+            </div>
+            <div class="header_image">
+                <img src="/assets/img/header.png" alt="header">
+            </div>
+        </div>
+    </header>
+
+    <section class="section_container destination_container" id="event">
+      <h2 class="section_header">Events Happening</h2>
+      <p class="section_description">
+        Checkout the Events
+      </p>
+      <div class="destination_grid" id="featured-events-grid">
+        <div class="destination_card">
+            <img src="/assets/img/pic1.png" alt="Web Development Masterclass"/>
+            <div class="destination_card_details">
+                <div>
+                    <h4>Web Development Masterclass</h4>
+                    <p>Join our exclusive seminar on modern web technologies, featuring expert speakers from the industry.</p>
+                </div>
+                <div class="destination_rating status-ongoing">
+                    <span class="status-dot"></span>
+                    Ongoing
+                </div>
+            </div>
+        </div>  
+        <div class="destination_card">
+            <img src="/assets/img/pic2.png" alt="Graphic Design Bootcamp"/>
+            <div class="destination_card_details">
+                <div>
+                    <h4>Graphic Design Bootcamp</h4>
+                    <p>Learn Photoshop, Illustrator, and UI/UX design in an interactive hands-on workshop.</p>
+                </div>
+                <div class="destination_rating status-upcoming">
+                    <span class="status-dot"></span>
+                    Upcoming
+                </div>
+            </div>
+        </div>  
+        <div class="destination_card">
+            <img src="/assets/img/pic3.png" alt="Digital Marketing Seminar"/>
+            <div class="destination_card_details">
+                <div>
+                    <h4>Digital Marketing Seminar</h4>
+                    <p>Learn social media strategies, SEO, and content marketing from industry experts.</p>
+                </div>
+                <div class="destination_rating status-upcoming">
+                    <span class="status-dot"></span>
+                    Upcoming
+                </div>
+            </div>
+        </div>  
+      </div>
+    </section>
+
+    <section class="section_container journey_container" id="tour">
+        <h2 class="section_header">Tracking Achievements with Ease</h2>
+        <p class="section_description">
+            Simplifying Student Records and Event Management
+        </p>
+        <div class="journey_grid">
+            <div class="journey_card">
+                <div class="journey_card_bg">
+                    <span><i class="ri-shield-check-line"></i></span>
+                    <h4>Effortless Certificate Upload</h4>
+                </div>
+                <div class="journey_card_content">
+                    <span><i class="ri-shield-check-line"></i></span>
+                    <h4>Get Your Achievements Verified</h4>
+                    <p>
+                        Upload your certificates with ease and keep a digital record of your academic and extracurricular achievements. 
+                        Our system ensures a smooth verification process, helping you build a credible portfolio for future opportunities.
+                        
+                    </p>
+                </div>
+            </div>
+            <div class="journey_card">
+                <div class="journey_card_bg">
+                    <span><i class="ri-profile-line"></i></span>
+                    <h4>Build Your Student Portfolio</h4>
+                </div>
+                <div class="journey_card_content">
+                    <span><i class="ri-folder-user-line"></i></span>
+                    <h4>Showcase Your Achievements</h4>
+                    <p>
+                        Create a professional portfolio by compiling your certificates, projects, and academic milestones.
+                        Impress future employers or universities with a well-structured record.
+                        Showcase your achievements in an organized and impactful way.
+                    </p>
+                </div>
+            </div>
+            <div class="journey_card">
+                <div class="journey_card_bg">
+                    <span><i class="ri-calendar-event-line"></i></span>
+                    <h4>Track Your Event Participation</h4>
+                </div>
+                <div class="journey_card_content">
+                    <span><i class="ri-calendar-event-line"></i></span>
+                    <h4>Stay Updated with Events</h4>
+                    <p>
+                        Never miss an important event again! View upcoming school events, register online, and track your participation history. 
+                        Stay connected with campus activities and enhance your academic and extracurricular experience.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section_container showcase_container" id="package">
+        <div class="showcase_image">
+            <img src="/assets/img/showcase.png" alt="showcase">
+        </div>
+        <div class="showcase_content">
+            <h4>SHOWCASE YOUR ACHIEVEMENTS WITH PORTIFY</h4>
+            <P>
+                PORTIFY provides students with a seamless way to manage and showcase their academic and 
+                extracurricular achievements. With a secure platform for uploading certificates, students can easily 
+                build a professional portfolio that highlights their skills and experiences. Verified achievements ensure credibility,
+                making it easier to impress future employers, universities, or scholarship committees. 
+                PORTIFY keeps students informed about upcoming events, allowing them to participate in relevant activities 
+                and expand their knowledge. By tracking participation history, students can monitor their growth and 
+                see how each experience contributes to their personal and academic development. 
+                The intuitive interface ensures effortless navigation, making it accessible to all users. 
+                Whether it's workshops, competitions, or leadership programs, students can store everything in one place. 
+            </P>
+            <P>
+                With PORTIFY, students can efficiently manage their academic and extracurricular records in one place.
+                The platform allows easy certificate uploads, ensuring a verified and credible portfolio for
+                future opportunities. Students can track their participation in various events, helping them 
+                stay engaged and organized. PORTIFY also provides updates on upcoming school activities,
+                making it easier to plan and register for events. By maintaining a structured record of achievements, 
+                students can showcase their growth and skills.
+            </P>
+            <div class="showcase_btn">
+                <button class="btn">
+                    Upload Your Certificates Now
+                    <span><i class="ri-upload-cloud-line"></i></span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section class="section_container banner_container">
+        <div class="banner_card">
+            <h4>1,000+</h4>
+            <p>Certificates Verified</p>
+        </div>
+        <div class="banner_card">
+            <h4>500+</h4>
+            <p>Events Recorded</p>
+        </div>
+        <div class="banner_card">
+            <h4>5,000+</h4>
+            <p>Students Engaged</p>
+        </div>
+    </section>
+
+    <section class="section_container discover_container">
+        <h2 class="section_header">Your Journey of Growth & Success</h2>
+        <P class="section_description">
+            Stay updated on top achievers, explore past event highlights, and access your verified certificates with ease.
+        </P>
+        <div class="discover_grid">
+            <div class="discover_card">
+                <span><i class="ri-medal-line"></i></span>
+                <h4>Top Achievers</h4>
+                <p>
+                    Congratulations to our outstanding students for their achievements! 
+                    See who made it to the top this semester.
+                </p>
+            </div>
+            <div class="discover_card">
+                <span><i class="ri-image-line"></i></span>
+                <h4>Event Highlights</h4>
+                <p>
+                    Relive the best moments from past school events and workshops.
+                    Browse our event gallery now!
+                </p>
+            </div>
+            <div class="discover_card">
+                <span><i class="ri-award-line"></i></span>
+                <h4>Certifications Earned</h4>
+                <p>
+                    Students who have successfully completed events and training programs
+                    can view their verified certificates here.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section_container client_container">
+        <h2 class="section_header">What Our Students Say</h2>
+        <p class="section_description">
+            Hear from students and educators who have used our system to track achievements,  
+            store certificates, and stay updated on academic events.  
+        </p>
+                <!-- Slider main container -->
+        <div class="swiper">
+            <!-- Additional required wrapper -->
+           <div class="swiper-wrapper">
+              <!-- Slides -->
+                <div class="swiper-slide">
+                    <div class="client_card">
+                        <div class="client_content">
+                            <div class="client_rating">
+                                <span><i class="ri-star-fill"></i></span>
+                                <span><i class="ri-star-fill"></i></span>
+                                <span><i class="ri-star-fill"></i></span>
+                                <span><i class="ri-star-fill"></i></span>
+                                <span><i class="ri-star-fill"></i></span>
+                            </div>
+                            <p>
+                                This platform has been incredibly helpful in organizing my certificates and event participation records. 
+                                I no longer have to worry about misplacing important documents, as everything is stored securely in one place. 
+                                The verification process is smooth, ensuring that my achievements are credible and recognized. 
+                                It also motivates me to participate in more activities, knowing that my efforts are being tracked. 
+                                Overall, this system is a must-have for students who want to build a strong academic and extracurricular portfolio.
+                            </p>
+                        </div>
+                        <div class="client_details">
+                            <img src="/assets/img/client1.png" alt="client">
+                            <div>
+                                <h4>Leigh Adams</h4>
+                                <h5>Student</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div> 
+                <div class="swiper-slide">
+                    <div class="client_card">
+                        <div class="client_content">
+                            <div class="client_rating">
+                                <span><i class="ri-star-fill"></i></span>
+                                <span><i class="ri-star-fill"></i></span>
+                                <span><i class="ri-star-fill"></i></span>
+                                <span><i class="ri-star-fill"></i></span>
+                                <span><i class="ri-star-fill"></i></span>
+                            </div>
+                            <p>
+                                This system has greatly improved how students manage their academic and extracurricular records.
+                                The ability to track upcoming events, store certificates, and showcase achievements is a game-changer.
+                                It motivates students to stay active and engaged while building a solid portfolio for the future.
+                                appreciate how efficient and well-designed the platform is—definitely a must-have for every student
+                                It’s an excellent tool for students like me who want to stay engaged in school activities
+                            </p>
+                        </div>
+                        <div class="client_details">
+                            <img src="/assets/img/client1.png" alt="client">
+                            <div>
+                                <h4>Emily Dawn</h4>
+                                <h5>Student</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div> 
+                <div class="swiper-slide">
+                    <div class="client_card">
+                        <div class="client_content">
+                            <div class="client_rating">
+                                <span><i class="ri-star-fill"></i></span>
+                                <span><i class="ri-star-fill"></i></span>
+                                <span><i class="ri-star-fill"></i></span>
+                                <span><i class="ri-star-fill"></i></span>
+                                <span><i class="ri-star-fill"></i></span>
+                            </div>
+                            <p>
+                                I love how easy it is to navigate through the system and find the certificates 
+                                I've earned from various events. The interface is user-friendly, and the design makes it simple to track
+                                upcoming and completed activities. This has been a great help in keeping my records organized, especially 
+                                for future applications. I highly recommend it to every student looking to keep their 
+                                achievements in one accessible place!
+                                It’s an excellent tool for students like me who want to stay engaged in school activities
+                            </p>
+                        </div>
+                        <div class="client_details">
+                            <img src="/assets/img/client1.png" alt="client">
+                            <div>
+                                <h4>Vina Montero</h4>
+                                <h5>Student</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div> 
+                <div class="swiper-slide">
+                    <div class="client_card">
+                        <div class="client_content">
+                            <div class="client_rating">
+                                <span><i class="ri-star-fill"></i></span>
+                                <span><i class="ri-star-fill"></i></span>
+                                <span><i class="ri-star-fill"></i></span>
+                                <span><i class="ri-star-fill"></i></span>
+                                <span><i class="ri-star-fill"></i></span>
+                            </div>
+                            <p>
+                                I love how easy it is to navigate through the system and find the certificates 
+                                I've earned from various events. The interface is user-friendly, and the design makes it simple to track
+                                upcoming and completed activities. This has been a great help in keeping my records organized, especially 
+                                for future applications. I highly recommend it to every student looking to keep their 
+                                achievements in one accessible place!It’s an excellent tool for students like me who want
+                                to stay engaged in school activities.I highly recommend it to every student looking to keep their 
+                                achievements in one accessible place!
+                            </p>
+                        </div>
+                        <div class="client_details">
+                            <img src="/assets/img/client1.png" alt="client">
+                            <div>
+                                <h4>Chin Villamor</h4>
+                                <h5>Student</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div> 
+           </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="section_container footer_container">
+            <div class="footer_col">
+                <div class="footer_logo">
+                    <a href="#" class="logo">PORTIFY�</a>
+                </div>
+                <p>
+                    Explore the seamless way to manage your academic journey with PORTIFY.This platform allows students to track their achievements, 
+                    upload and verify certificates, and stay updated with upcoming events. With an intuitive interface and secure database, 
+                    PORTIFY empowers students to build a credible portfolio for future opportunities while ensuring a hassle-free experience in managing their records.
+                </p>
+                <ul class="footer_socials">
+                    <li>
+                        <a href="#"><i class="ri-facebook-fill"></i></a>
+                    </li>
+                    <li>
+                        <a href="#"><i class="ri-instagram-line"></i></i></a>
+                    </li>
+                    <li>
+                        <a href="#"><i class="ri-youtube-line"></i></i></a>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer_col">
+                <h4>Quick Links</h4>
+                <ul class="footer_links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="/upload">Upload Certificates</a></li>
+                    <li><a href="/portfolio">Portfolio</a></li>
+                    <li><a href="/events">Events</a></li>
+                    <li><a href="/auth/organizer-login" style="color: #60a5fa;"><i class="ri-calendar-event-line"></i> Organizer Portal</a></li>
+                    <li><a href="/auth/admin-login" style="color: #94a3b8;"><i class="ri-shield-keyhole-line"></i> Admin Portal</a></li>
+                </ul>
+            </div>
+            <div class="footer_col">
+                <h4>Contact Us</h4>
+                <ul class="footer_links">
+                    <li>
+                      <a href="#">
+                         <span><i class="ri-phone-fill"></i></span> 09123456789
+                      </a>
+                   </li>
+                   <li>
+                    <a href="#">
+                       <span><i class="ri-record-mail-line"></i></span> info@portify
+                    </a>
+                 </li>
+                 <li>
+                    <a href="#">
+                       <span><i class="ri-map-pin-2-fill"></i></span> Carlos Hilado Memorial State University - Alijis Campus
+                    </a>
+                 </li>
+                </ul>
+            </div>
+            <div class="footer_col">
+                <h4>Stay Informed</h4>
+                <form action="/">
+                    <input type="text" placeholder="Enter your email">
+                    <button class="btn">Get Notified</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer_bar">
+            Copyright © 2025 PORTIFY. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="/assets/js/api-config.js"></script>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="/assets/js/offline-sync.js?v=1"></script>
+    <script src="/assets/js/landing.js?v=3.4"></script>
+</body>
+</html>

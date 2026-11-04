@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en"> 
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Admin Settings | PORTIFY</title>
+
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+        <link rel="stylesheet" href="/assets/css/admin-users.css?v=17">
+        <link rel="stylesheet" href="/assets/css/admin-bottom-nav.css?v=9">
+        <link rel="stylesheet" href="/assets/css/admin-toast.css?v=1">
+        <link rel="stylesheet" href="/assets/css/admin-theme-bar.css?v=5">
+        <style>
+          .settings-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 20px;
+          }
+          @media screen and (max-width: 900px) {
+            .settings-grid {
+              grid-template-columns: 1fr;
+            }
+          }
+          .settings-card {
+            background-color: #fff;
+            padding: 24px 28px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+            border: 1px solid #e2e8f0;
+          }
+          .settings-card h3 {
+            margin-top: 0;
+            margin-bottom: 8px;
+            color: #1E3A5F;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.2rem;
+          }
+          .settings-card p.subtitle {
+            color: #64748b;
+            font-size: 0.88rem;
+            margin-bottom: 20px;
+          }
+          .form-group {
+            margin-bottom: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+          }
+          .form-group label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #334155;
+          }
+          .form-group input {
+            padding: 10px 14px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.92rem;
+            outline: none;
+            transition: border-color 0.2s ease;
+          }
+          .form-group input:focus {
+            border-color: #1E3A5F;
+          }
+          .btn-save {
+            background-color: #1E3A5F;
+            color: white;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 8px;
+          }
+          .btn-save:hover {
+            background-color: #2e7d32;
+          }
+          .admin-table {
+            width: 100%;
+            min-width: 480px;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.9rem;
+          }
+          .admin-table th, .admin-table td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+          }
+          .admin-table th {
+            background: #f8fafc;
+            color: #1E3A5F;
+            font-weight: 600;
+          }
+          .badge-current {
+            background: #dcfce7;
+            color: #166534;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-left: 6px;
+          }
+          /* Audit Log Styles */
+          .audit-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+          }
+          .audit-filter-group {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+          }
+          .audit-select, .audit-search {
+            padding: 8px 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            outline: none;
+            background-color: #fff;
+          }
+          .audit-select:focus, .audit-search:focus {
+            border-color: #1E3A5F;
+          }
+          .audit-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: 1px solid #cbd5e1;
+            background-color: #f8fafc;
+            color: #334155;
+            transition: all 0.2s ease;
+          }
+          .audit-btn:hover {
+            background-color: #e2e8f0;
+            color: #1E3A5F;
+          }
+          .audit-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+          }
+          .badge-login { background: #e0f2fe; color: #0369a1; }
+          .badge-create { background: #dcfce7; color: #15803d; }
+          .badge-update { background: #fef3c7; color: #b45309; }
+          .badge-delete { background: #fee2e2; color: #b91c1c; }
+          .badge-cert { background: #f3e8ff; color: #7e22ce; }
+          .badge-other { background: #f1f5f9; color: #475569; }
+          .audit-table-wrap {
+            max-height: 480px;
+            overflow-y: auto;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+          }
+          @media screen and (max-width: 768px) {
+            .settings-card {
+              padding: 16px !important;
+            }
+            .audit-controls {
+              flex-direction: column;
+              align-items: stretch;
+            }
+            .audit-filter-group {
+              width: 100%;
+              flex-direction: column;
+              align-items: stretch;
+            }
+            .audit-select, .audit-search, .audit-btn {
+              width: 100%;
+              box-sizing: border-box;
+            }
+            .audit-btn {
+              min-height: 44px;
+              justify-content: center;
+            }
+
+            /* Audit Trail Triage Cards */
+            .audit-table-wrap {
+              border: none !important;
+              max-height: none !important;
+              overflow-x: visible !important;
+            }
+            .audit-table-wrap table.admin-table,
+            .audit-table-wrap table.admin-table tbody {
+              display: block !important;
+              width: 100% !important;
+              min-width: 0 !important;
+            }
+            .audit-table-wrap table.admin-table thead {
+              display: none !important;
+            }
+            .audit-table-wrap table.admin-table tr.audit-triage-row {
+              display: flex !important;
+              flex-direction: column !important;
+              background: #ffffff !important;
+              border-radius: 12px !important;
+              border: 1px solid #e2e8f0 !important;
+              box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
+              margin-bottom: 12px !important;
+              padding: 14px 16px !important;
+              box-sizing: border-box !important;
+            }
+
+            /* Audit Card Header — Actor row */
+            .audit-table-wrap table.admin-table tr .cell-audit-actor {
+              display: flex !important;
+              flex-wrap: wrap !important;
+              justify-content: space-between !important;
+              align-items: center !important;
+              padding: 0 0 8px 0 !important;
+              border-bottom: none !important;
+              font-size: 0.92rem !important;
+              color: #1E3A5F !important;
+              order: 1 !important;
+              word-break: break-all !important;
+            }
+            .audit-table-wrap table.admin-table tr .cell-audit-actor::before {
+              content: "ACTOR: ";
+              font-weight: 500;
+              font-size: 0.72rem;
+              color: #94a3b8;
+              margin-right: 4px;
+            }
+
+            /* Audit Card Header — Action badge row */
+            .audit-table-wrap table.admin-table tr .cell-audit-action {
+              display: flex !important;
+              justify-content: flex-start !important;
+              align-items: center !important;
+              padding: 0 0 10px 0 !important;
+              border-bottom: 1px solid #f1f5f9 !important;
+              order: 2 !important;
+              margin-top: 0 !important;
+            }
+            .audit-table-wrap table.admin-table tr .cell-audit-action::before {
+              display: none !important;
+            }
+
+            /* Audit Card Body */
+            .audit-table-wrap table.admin-table tr .cell-audit-date,
+            .audit-table-wrap table.admin-table tr .cell-audit-desc,
+            .audit-table-wrap table.admin-table tr .cell-audit-ip {
+              display: flex !important;
+              justify-content: space-between !important;
+              align-items: flex-start !important;
+              gap: 12px !important;
+              padding: 10px 0 !important;
+              border-bottom: 1px dashed #f1f5f9 !important;
+              font-size: 0.85rem !important;
+              color: #1e293b !important;
+              white-space: normal !important;
+              text-align: right !important;
+              line-height: 1.45 !important;
+            }
+            .audit-table-wrap table.admin-table tr .cell-audit-date { order: 3 !important; padding-top: 12px !important; }
+            .audit-table-wrap table.admin-table tr .cell-audit-desc { order: 4 !important; }
+            .audit-table-wrap table.admin-table tr .cell-audit-ip   { order: 5 !important; border-bottom: none !important; }
+
+            .audit-table-wrap table.admin-table tr .cell-audit-date::before,
+            .audit-table-wrap table.admin-table tr .cell-audit-desc::before,
+            .audit-table-wrap table.admin-table tr .cell-audit-ip::before {
+              content: attr(data-label);
+              font-weight: 600;
+              font-size: 0.72rem;
+              color: #64748b;
+              text-transform: uppercase;
+              letter-spacing: 0.4px;
+              text-align: left;
+              margin-right: 0;
+              flex-shrink: 0;
+              min-width: 80px;
+              padding-top: 2px;
+            }
+          }
+
+          /* ===================================
+             SETTINGS PAGE — PHONE FIXES (=576px)
+             =================================== */
+          @media screen and (max-width: 576px) {
+            /* Stack the 2-col First/Last name grid */
+            .settings-card div[style*="grid-template-columns: 1fr 1fr"] {
+              grid-template-columns: 1fr !important;
+            }
+
+            /* Ensure all form inputs fit within card */
+            .settings-card .form-group input {
+              width: 100%;
+              box-sizing: border-box;
+              font-size: 0.9rem;
+            }
+
+            /* Save buttons full width on mobile */
+            .btn-save {
+              width: 100%;
+              justify-content: center;
+              min-height: 48px;
+              font-size: 0.9rem;
+            }
+
+            /* Active Administrators — card layout instead of table */
+            .settings-card .admin-table,
+            .settings-card .admin-table tbody {
+              display: block !important;
+              width: 100% !important;
+              min-width: 0 !important;
+            }
+            .settings-card .admin-table thead {
+              display: none !important;
+            }
+            .settings-card .admin-table tr {
+              display: flex !important;
+              flex-direction: column !important;
+              background: #f8fafc !important;
+              border-radius: 10px !important;
+              border: 1px solid #e2e8f0 !important;
+              margin-bottom: 10px !important;
+              padding: 12px 14px !important;
+              box-sizing: border-box !important;
+              gap: 6px !important;
+            }
+            .settings-card .admin-table td {
+              display: flex !important;
+              justify-content: space-between !important;
+              align-items: center !important;
+              padding: 4px 0 !important;
+              border-bottom: none !important;
+              font-size: 0.88rem !important;
+              text-align: right !important;
+              white-space: normal !important;
+            }
+            .settings-card .admin-table td:first-child::before {
+              content: "Admin ID";
+              font-weight: 600;
+              font-size: 0.72rem;
+              color: #64748b;
+              text-transform: uppercase;
+              letter-spacing: 0.4px;
+              margin-right: 12px;
+              flex-shrink: 0;
+            }
+            .settings-card .admin-table td:nth-child(2)::before {
+              content: "Full Name";
+              font-weight: 600;
+              font-size: 0.72rem;
+              color: #64748b;
+              text-transform: uppercase;
+              letter-spacing: 0.4px;
+              margin-right: 12px;
+              flex-shrink: 0;
+            }
+            .settings-card .admin-table td:nth-child(3)::before {
+              content: "Role";
+              font-weight: 600;
+              font-size: 0.72rem;
+              color: #64748b;
+              text-transform: uppercase;
+              letter-spacing: 0.4px;
+              margin-right: 12px;
+              flex-shrink: 0;
+            }
+
+            /* Prevent horizontal overflow on the whole page */
+            .main-container {
+              overflow-x: hidden !important;
+            }
+            .settings-card {
+              overflow: hidden !important;
+              word-break: break-word;
+            }
+
+            /* Settings card subtitle tighter on mobile */
+            .settings-card h3 {
+              font-size: 1.05rem;
+            }
+            .settings-card p.subtitle {
+              font-size: 0.82rem;
+            }
+          }
+        </style>
+    </head>
+    <body>
+        <div class="grid-container">
+
+            <!---HEADER-->
+            <header class="header">
+    <script src="/assets/js/supabase.min.js"></script>
+    <script src="/assets/js/supabase-config.js"></script>
+                <div class="menu-icon" onclick="openSidebar()">
+                    <span class="material-icons-outlined">menu</span>
+                </div>
+            </header>
+            <!---END HEADER-->
+
+            <!---SIDEBAR-->
+            <aside id="sidebar">
+                <div class="sidebar-title">
+                    <div class="sidebar-brand">
+                        PORTIFY•
+                    </div>
+                  <span class="material-icons-outlined" onclick="closeSidebar()">close</span>
+                </div>
+
+                <ul class="sidebar-list">
+                    <li class="sidebar-list-item">
+                        <a href="/admin/dashboard" style="text-decoration: none; color: inherit;">
+                        <span class="material-icons-outlined">space_dashboard</span> Dashboard
+                        </a>
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/admin/users" style="text-decoration: none; color: inherit;">
+                            <span class="material-icons-outlined">people</span> User Management
+                          </a>
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/admin/organizers" style="text-decoration: none; color: inherit;">
+                            <span class="material-icons-outlined">badge</span> Organizer Management
+                        </a>
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/admin/certificates" style="text-decoration: none; color: inherit;">
+                        <span class="material-icons-outlined">description</span> Certificate Management
+                        </a>
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/admin/events" style="text-decoration: none; color: inherit;">
+                        <span class="material-icons-outlined">event</span> Event Management
+                        </a>
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/admin/attendance" style="text-decoration: none; color: inherit;">
+                        <span class="material-icons-outlined">fact_check</span> Attendance Management
+                        </a>
+                    </li>
+                    <li class="sidebar-list-item active">
+                        <span class="material-icons-outlined">settings</span> Account Settings
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/auth/admin-login" style="text-decoration: none; color: inherit;">
+                            <span class="material-icons-outlined">logout</span> Logout
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+            <!---END SIDEBAR-->
+
+            <!---MAIN-->
+            <main class="main-container">
+                <div class="main-title">
+                  <p class="font-weight-bold">ADMIN ACCOUNT & SECURITY SETTINGS</p>
+                </div>
+
+                <div class="settings-grid">
+                  <!-- Change Password Card -->
+                  <div class="settings-card">
+                    <h3><span class="material-icons-outlined">lock_reset</span> Change Master Password</h3>
+                    <p class="subtitle">Update the login password for your administrator account.</p>
+                    
+                    <form id="changeAdminPassForm">
+                      <div class="form-group">
+                        <label for="currentPassword">Current Password</label>
+                        <input type="password" id="currentPassword" name="currentPassword" required placeholder="Enter current admin password">
+                      </div>
+
+                      <div class="form-group">
+                        <label for="newPassword">New Password</label>
+                        <input type="password" id="newPassword" name="newPassword" required placeholder="Minimum 8 characters">
+                      </div>
+
+                      <div class="form-group">
+                        <label for="confirmPassword">Confirm New Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="Re-type new password">
+                      </div>
+
+                      <button type="submit" class="btn-save" id="savePassBtn">
+                        <span class="material-icons-outlined">security</span> Update Password
+                      </button>
+                    </form>
+                  </div>
+
+                  <!-- Add New Sub-Admin Card -->
+                  <div class="settings-card">
+                    <h3><span class="material-icons-outlined">person_add</span> Create New Administrator</h3>
+                    <p class="subtitle">Grant administrative privileges to additional staff or university officers.</p>
+                    
+                    <form id="newAdminForm">
+                      <div class="form-group">
+                        <label for="newAdminId">Administrator ID <span style="font-size:11px;color:#94a3b8;">(optional — auto-generated)</span></label>
+                        <input type="text" id="newAdminId" name="adminId" placeholder="Leave blank for auto ID">
+                      </div>
+
+                      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div class="form-group">
+                          <label for="newFirstName">First Name</label>
+                          <input type="text" id="newFirstName" name="fName" required placeholder="First name">
+                        </div>
+                        <div class="form-group">
+                          <label for="newLastName">Last Name</label>
+                          <input type="text" id="newLastName" name="lName" required placeholder="Last name">
+                        </div>
+                      </div>
+
+                      <div class="form-group">
+                        <label for="newMiddleName">Middle Name (Optional)</label>
+                        <input type="text" id="newMiddleName" name="mName" placeholder="Middle name">
+                      </div>
+
+                      <div class="form-group">
+                        <label for="newAdminEmail">Email Address</label>
+                        <input type="email" id="newAdminEmail" name="email" required placeholder="admin@portify.com">
+                      </div>
+
+                      <div class="form-group">
+                        <label for="newAdminPassword">Initial Password</label>
+                        <input type="password" id="newAdminPassword" name="password" required placeholder="Minimum 8 characters">
+                      </div>
+
+                      <button type="submit" class="btn-save" id="addAdminSubmitBtn">
+                        <span class="material-icons-outlined">add_moderator</span> Create Administrator
+                      </button>
+                    </form>
+                  </div>
+                </div>
+
+                <!-- Active Administrators List -->
+                <div class="settings-card" style="margin-top: 24px;">
+                  <h3><span class="material-icons-outlined">admin_panel_settings</span> Active Administrators</h3>
+                  <p class="subtitle">All accounts with full management rights in PORTIFY.</p>
+                  <div style="overflow-x: auto; -webkit-overflow-scrolling: touch;">
+                    <table class="admin-table">
+                      <thead>
+                        <tr>
+                          <th>Admin ID</th>
+                          <th>Full Name</th>
+                          <th>Role</th>
+                          <th style="width: 100px; text-align: center;">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="adminListBody">
+                        <tr><td colspan="4" style="text-align:center; padding: 20px;">Loading administrator records...</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- System Audit Trail Card -->
+                <div class="settings-card" style="margin-top: 24px;">
+                  <div class="audit-controls">
+                    <div>
+                      <h3 style="margin-bottom: 4px;"><span class="material-icons-outlined">history</span> System Audit Trail</h3>
+                      <p class="subtitle" style="margin-bottom: 0;">Immutable security record of logins, administrative actions, and status updates.</p>
+                    </div>
+                    <div class="audit-filter-group">
+                      <select id="auditActionFilter" class="audit-select">
+                        <option value="">All Actions</option>
+                        <option value="ADMIN_LOGIN">Admin Logins</option>
+                        <option value="FAILED_ADMIN_LOGIN">Failed Logins</option>
+                        <option value="CHANGE_ADMIN_PASSWORD">Password Changes</option>
+                        <option value="CREATE_ADMIN">Admin Created</option>
+                        <option value="CERTIFICATE_STATUS_UPDATE">Certificate Review</option>
+                        <option value="UPDATE_STUDENT">Student Updates</option>
+                        <option value="DELETE_STUDENT">Student Deletions</option>
+                      </select>
+                      <input type="text" id="auditActorFilter" class="audit-search" placeholder="Filter by Actor ID..." />
+                      <button id="refreshAuditBtn" class="audit-btn" title="Refresh Audit Log">
+                        <span class="material-icons-outlined">refresh</span> Refresh
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="audit-table-wrap">
+                    <table class="admin-table" style="margin-top: 0;">
+                      <thead>
+                        <tr>
+                          <th>Timestamp</th>
+                          <th>Actor</th>
+                          <th>Action</th>
+                          <th>Details</th>
+                          <th>IP Address</th>
+                        </tr>
+                      </thead>
+                      <tbody id="auditLogsBody">
+                        <tr><td colspan="5" style="text-align:center; padding: 20px;">Loading audit logs...</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+            </main>
+            <!---END MAIN-->
+        </div>
+
+        <script src="/assets/js/api-config.js"></script>
+        <script src="/assets/js/admin-toast.js?v=1"></script>
+        <script src="/assets/js/admin-theme-bar.js?v=4"></script>
+        <script src="/assets/js/offline-sync.js?v=2"></script>
+        <script src="/assets/js/admin-auth.js?v=15"></script>
+        <script>
+          // Admin Settings Logic
+          document.addEventListener('DOMContentLoaded', function () {
+            loadAdminsList();
+
+            // 1. Change Password
+            const passForm = document.getElementById('changeAdminPassForm');
+            if (passForm) {
+              passForm.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                const newPass = document.getElementById('newPassword').value;
+                const confirmPass = document.getElementById('confirmPassword').value;
+
+                if (newPass.length < 8) {
+                  if (window.showToast) {
+                    window.showToast('New password must be at least 8 characters long.', 'warning');
+                  } else {
+                    alert('New password must be at least 8 characters long.');
+                  }
+                  return;
+                }
+                if (newPass !== confirmPass) {
+                  if (window.showToast) {
+                    window.showToast('New password and confirmation do not match.', 'error');
+                  } else {
+                    alert('New password and confirmation do not match.');
+                  }
+                  return;
+                }
+
+                const btn = document.getElementById('savePassBtn');
+                btn.disabled = true;
+                btn.innerHTML = 'Updating...';
+
+                try {
+                  if (!window.sb) throw new Error('Supabase not loaded');
+                  const { error } = await window.sb.auth.updateUser({ password: newPass });
+                  if (error) throw error;
+                  if (window.showToast) {
+                    window.showToast('Password changed successfully!', 'success');
+                  } else {
+                    alert('Password changed successfully!');
+                  }
+                  passForm.reset();
+                } catch (err) {
+                  console.error(err);
+                  if (window.showToast) {
+                    window.showToast('Error: ' + (err.message || 'Failed to update password.'), 'error');
+                  } else {
+                    alert('Error: ' + (err.message || 'Failed to update password.'));
+                  }
+                } finally {
+                  btn.disabled = false;
+                  btn.innerHTML = '<span class="material-icons-outlined">security</span> Update Password';
+                }
+              });
+            }
+
+            // 2. Add New Admin
+            const newAdminForm = document.getElementById('newAdminForm');
+            if (newAdminForm) {
+              newAdminForm.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                const btn = document.getElementById('addAdminSubmitBtn');
+                btn.disabled = true;
+                btn.innerHTML = 'Creating...';
+
+                try {
+                  if (!window.sb) throw new Error('Supabase not loaded');
+                  const fd = new FormData(newAdminForm);
+                  const email = fd.get('email');
+                  const password = fd.get('password');
+                  const fName = fd.get('fName');
+                  const lName = fd.get('lName');
+                  const mName = fd.get('mName') || null;
+
+                  // Use manually entered ID or auto-generate
+                  const manualID = (fd.get('adminId') || '').trim();
+                  let adminID = manualID;
+                  if (!adminID) {
+                      const n = new Date();
+                      const dd = String(n.getDate()).padStart(2,'0');
+                      const mm = String(n.getMonth()+1).padStart(2,'0');
+                      const yyyy = n.getFullYear();
+                      const seq = String(Math.floor(Math.random()*90)+10);
+                      adminID = `ADM${dd}${mm}${yyyy}${seq}`;
+                  }
+
+                  // Create Supabase Auth user
+                  const { error: signUpError } = await window.sb.auth.signUp({ email, password });
+                  if (signUpError) throw signUpError;
+
+                  // Insert into admin table
+                  const { error: insertError } = await window.sb.from('admin').insert({
+                    adminID, fName, lName, email, password: 'supabase_auth'
+                  });
+                  if (insertError) throw insertError;
+
+                  if (window.showToast) {
+                    window.showToast(`New administrator created! ID: ${adminID}`, 'success');
+                  } else {
+                    alert(`New administrator created! ID: ${adminID}`);
+                  }
+                  newAdminForm.reset();
+                  loadAdminsList();
+                } catch (err) {
+                  console.error(err);
+                  if (window.showToast) {
+                    window.showToast('Error: ' + (err.message || 'Failed to add administrator.'), 'error');
+                  } else {
+                    alert('Error: ' + (err.message || 'Failed to add administrator.'));
+                  }
+                } finally {
+                  btn.disabled = false;
+                  btn.innerHTML = '<span class="material-icons-outlined">add_moderator</span> Create Administrator';
+                }
+              });
+            }
+
+            // 3. Audit Logs controls
+            const auditActionFilter = document.getElementById('auditActionFilter');
+            const auditActorFilter = document.getElementById('auditActorFilter');
+            const refreshAuditBtn = document.getElementById('refreshAuditBtn');
+
+            if (auditActionFilter) auditActionFilter.addEventListener('change', loadAuditLogs);
+            if (auditActorFilter) auditActorFilter.addEventListener('input', debounce(loadAuditLogs, 300));
+            if (refreshAuditBtn) refreshAuditBtn.addEventListener('click', loadAuditLogs);
+
+            loadAuditLogs();
+          });
+
+          function debounce(fn, delay) {
+            let timer = null;
+            return function(...args) {
+              clearTimeout(timer);
+              timer = setTimeout(() => fn.apply(this, args), delay);
+            };
+          }
+
+          function getActionBadge(action) {
+            let cls = 'badge-other';
+            let label = action;
+
+            if (action.includes('LOGIN')) {
+              cls = action.includes('FAILED') ? 'badge-delete' : 'badge-login';
+            } else if (action.includes('CREATE') || action.includes('ADD')) {
+              cls = 'badge-create';
+            } else if (action.includes('UPDATE') || action.includes('CHANGE')) {
+              cls = 'badge-update';
+            } else if (action.includes('DELETE') || action.includes('REMOVE')) {
+              cls = 'badge-delete';
+            } else if (action.includes('CERTIFICATE')) {
+              cls = 'badge-cert';
+            }
+
+            return `<span class="audit-badge ${cls}">${label}</span>`;
+          }
+
+          async function loadAuditLogs() {
+            const tbody = document.getElementById('auditLogsBody');
+            if (!tbody) return;
+            if (!window.sb) return;
+
+            const action = document.getElementById('auditActionFilter')?.value || '';
+            const actor = document.getElementById('auditActorFilter')?.value || '';
+
+            try {
+              let q = window.sb.from('audit_trail')
+                .select('logID, actorID, actorType, action, description, ipAddress, created_at')
+                .order('created_at', { ascending: false })
+                .limit(50);
+
+              if (action) q = q.eq('action', action);
+              if (actor) q = q.ilike('actorID', `%${actor}%`);
+
+              const { data, error } = await q;
+              if (error) throw error;
+
+              if (!data || data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding: 20px; color:#64748b;">No audit records found matching your filters.</td></tr>';
+                return;
+              }
+
+              tbody.innerHTML = '';
+              data.forEach(log => {
+                const tr = document.createElement('tr');
+                tr.className = 'audit-triage-row';
+                const dateStr = log.created_at ? new Date(log.created_at).toLocaleString('en-US', { month:'short', day:'numeric', year:'numeric', hour:'2-digit', minute:'2-digit' }) : 'N/A';
+                tr.innerHTML = `
+                  <td class="cell-audit-actor" data-label="Actor"><strong>${escapeHtml(log.actorID)}</strong> <span style="font-size:0.75rem; color:#94a3b8;">(${escapeHtml(log.actorType || '')})</span></td>
+                  <td class="cell-audit-action" data-label="Action">${getActionBadge(log.action || '')}</td>
+                  <td class="cell-audit-date" data-label="Timestamp" style="white-space:nowrap; color:#475569; font-size:0.85rem;">${dateStr}</td>
+                  <td class="cell-audit-desc" data-label="Details" style="font-size:0.88rem; color:#1e293b;">${escapeHtml(log.description || '')}</td>
+                  <td class="cell-audit-ip" data-label="IP Address" style="font-family:monospace; font-size:0.82rem; color:#64748b;">${escapeHtml(log.ipAddress || '')}</td>
+                `;
+                tbody.appendChild(tr);
+              });
+            } catch (err) {
+              console.error('Error fetching audit logs:', err);
+              tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#dc2626; padding: 20px;">Failed to load audit logs.</td></tr>';
+            }
+          }
+
+          function escapeHtml(str) {
+            if (!str) return '';
+            return String(str)
+              .replace(/&/g, '&amp;')
+              .replace(/</g, '&lt;')
+              .replace(/>/g, '&gt;')
+              .replace(/"/g, '&quot;')
+              .replace(/'/g, '&#039;');
+          }
+
+          async function loadAdminsList() {
+            const tbody = document.getElementById('adminListBody');
+            if (!tbody) return;
+            if (!window.sb) return;
+            const currentAdminUser = sessionStorage.getItem('adminUsername') || '';
+
+            try {
+              const { data, error } = await window.sb.from('admin').select('adminID, fName, lName, email');
+              if (error) throw error;
+
+              if (!data || data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="4">No administrators found.</td></tr>';
+                return;
+              }
+
+              tbody.innerHTML = '';
+              data.forEach(adm => {
+                const isCurrent = adm.adminID === currentAdminUser;
+                const fullName = `${adm.fName || ''} ${adm.lName || ''}`.trim();
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                  <td><strong>${escapeHtml(adm.adminID)}</strong> ${isCurrent ? '<span class="badge-current">You</span>' : ''}</td>
+                  <td>${escapeHtml(fullName)}</td>
+                  <td><span style="color:#2e7d32; font-weight:600;"><span class="material-icons-outlined" style="font-size:16px; vertical-align:middle;">verified_user</span> Master Administrator</span></td>
+                  <td style="text-align: center;">
+                    ${isCurrent ? '<span style="font-size: 12px; color: #94a3b8; font-style: italic;">Protected</span>' : `
+                      <button type="button" class="admin-delete-btn" data-id="${escapeHtml(adm.adminID)}" style="background: rgba(239, 68, 68, 0.08); color: #dc2626; border: 1px solid rgba(239, 68, 68, 0.2); border-radius: 6px; padding: 4px 10px; font-size: 12px; font-weight: 500; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;">
+                        <span class="material-icons-outlined" style="font-size: 15px;">delete</span> Delete
+                      </button>
+                    `}
+                  </td>
+                `;
+                tbody.appendChild(row);
+              });
+
+              // Attach delete handlers
+              tbody.querySelectorAll('.admin-delete-btn').forEach(btn => {
+                btn.addEventListener('click', async function () {
+                  const id = this.getAttribute('data-id');
+                  if (!confirm(`Are you sure you want to permanently delete administrator account "${id}"?`)) return;
+                  try {
+                    const { error } = await window.sb.from('admin').delete().eq('adminID', id);
+                    if (error) throw error;
+                    if (window.showToast) window.showToast('Administrator deleted successfully.', 'success');
+                    loadAdminsList();
+                  } catch (e) {
+                    if (window.showToast) window.showToast('Error: ' + (e.message || 'Failed to delete.'), 'error');
+                  }
+                });
+              });
+            } catch (err) {
+              tbody.innerHTML = '<tr><td colspan="4">Unable to retrieve administrators list.</td></tr>';
+            }
+          }
+        </script>
+        <!-- End Admin Settings Logic -->
+    </body>
+</html>

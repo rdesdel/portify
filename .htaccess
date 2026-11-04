@@ -1,0 +1,85 @@
+# =============================================
+# Portify - Apache Security Configuration
+# Place this in your project root (public_html on production)
+# =============================================
+
+DirectoryIndex index.html index.php views/app-init.html
+
+# Prevent directory listing
+Options -Indexes
+
+# Deny access to sensitive files
+<FilesMatch "\.(sql|log|env|md|json)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Deny access to config.php directly (it should only be included by other PHP files)
+<Files "config.php">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Deny access to temp/test files
+<FilesMatch "^temp_">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Set security headers
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "DENY"
+    Header set X-XSS-Protection "1; mode=block"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Clean URL Routing
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # Block PHP execution in uploads directories
+    RewriteRule ^Upload_Page/uploads/.*\.php$ - [F,L]
+    RewriteRule ^uploads/.*\.php$ - [F,L]
+
+    # Don't rewrite real existing files or directories (assets, images, scripts)
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Clean Public Routes
+    RewriteRule ^app/?$ views/app-init.html [L]
+    RewriteRule ^$ views/app-init.html [L]
+    RewriteRule ^home/?$ views/landing.html [L]
+    RewriteRule ^login/?$ views/auth/login.html [L]
+    RewriteRule ^register/?$ views/auth/register.html [L]
+    RewriteRule ^events/?$ views/events.html [L]
+    RewriteRule ^upload/?$ views/upload.html [L]
+    RewriteRule ^portfolio/?$ views/portfolio.html [L]
+    RewriteRule ^profile/?$ views/profile.html [L]
+
+    # Clean Auth Routes
+    RewriteRule ^auth/login/?$ views/auth/login.html [L]
+    RewriteRule ^auth/register/?$ views/auth/register.html [L]
+    RewriteRule ^auth/admin-login/?$ views/auth/admin-login.html [L]
+    RewriteRule ^auth/organizer-login/?$ views/auth/organizer-login.html [L]
+
+    # Clean Organizer Routes
+    RewriteRule ^organizer/?$ views/organizer/dashboard.html [L]
+    RewriteRule ^organizer/dashboard/?$ views/organizer/dashboard.html [L]
+    RewriteRule ^organizer/events/?$ views/organizer/my-events.html [L]
+    RewriteRule ^organizer/attendance/?$ views/organizer/attendance.html [L]
+    RewriteRule ^organizer/settings/?$ views/organizer/settings.html [L]
+
+    # Clean Admin Routes
+    RewriteRule ^admin/?$ views/admin/dashboard.html [L]
+    RewriteRule ^admin/login/?$ views/auth/admin-login.html [L]
+    RewriteRule ^admin/dashboard/?$ views/admin/dashboard.html [L]
+    RewriteRule ^admin/users/?$ views/admin/user-management.html [L]
+    RewriteRule ^admin/organizers/?$ views/admin/organizer-management.html [L]
+    RewriteRule ^admin/certificates/?$ views/admin/certificate-management.html [L]
+    RewriteRule ^admin/events/?$ views/admin/event-management.html [L]
+    RewriteRule ^admin/attendance/?$ views/admin/attendance-management.html [L]
+    RewriteRule ^admin/settings/?$ views/admin/settings.html [L]
+</IfModule>

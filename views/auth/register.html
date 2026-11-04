@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1E3A5F">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Portify">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | PORTIFY</title>
+    <!-- Remix Icons & Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="/assets/css/auth.css?v=2.0">
+    <script src="/assets/js/supabase.min.js"></script>
+    <script src="/assets/js/supabase-config.js"></script>
+</head>
+<body>
+    <!-- Back to Portal Home Link -->
+    <a href="/" class="auth_return_home" title="Return to Portify Home">
+        <i class="ri-arrow-left-line"></i> Back to Home
+    </a>
+
+    <!-- Register Card -->
+    <div class="auth_card register_card">
+        <div class="auth_header">
+            <a href="/" class="auth_logo">PORTIFY<span>•</span></a>
+            <h1 class="auth_title">Create Student Account</h1>
+            <p class="auth_subtitle">Start tracking your academic milestones and verified achievements</p>
+        </div>
+
+        <form id="form-input" class="auth_form">
+            <!-- Full Name Fields (3 Columns) -->
+            <div class="form_grid_3">
+                <div class="form_field">
+                    <label for="fName"><i class="ri-user-line"></i> First Name</label>
+                    <div class="form_input_wrapper">
+                        <input type="text" id="fName" name="firstName" placeholder="e.g. Juan" required>
+                    </div>
+                </div>
+                <div class="form_field">
+                    <label for="mName">Middle Name <span style="font-size:11px;color:#94a3b8;font-weight:400;">(optional)</span></label>
+                    <div class="form_input_wrapper">
+                        <input type="text" id="mName" name="middleName" placeholder="e.g. Santos">
+                    </div>
+                </div>
+                <div class="form_field">
+                    <label for="lName">Last Name</label>
+                    <div class="form_input_wrapper">
+                        <input type="text" id="lName" name="lastName" placeholder="e.g. Dela Cruz" required>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Academic Info (Course, Year, Section) -->
+            <div class="form_grid_3">
+                <div class="form_field">
+                    <label for="course"><i class="ri-graduation-cap-line"></i> Course</label>
+                    <div class="form_input_wrapper">
+                        <select name="course" id="course" required>
+                            <option value="" disabled selected>Select Course</option>
+                            <option value="BS Information Technology">BS Information Technology</option>
+                            <option value="BS Computer Science">BS Computer Science</option>
+                            <option value="BS Information Systems">BS Information Systems</option>
+                            <option value="BS Computer Engineering">BS Computer Engineering</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form_field">
+                    <label for="year"><i class="ri-calendar-line"></i> Year Level</label>
+                    <div class="form_input_wrapper">
+                        <select name="year" id="year" required>
+                            <option value="" disabled selected>Select Year</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form_field">
+                    <label for="section"><i class="ri-team-line"></i> Section</label>
+                    <div class="form_input_wrapper">
+                        <select name="section" id="section" required>
+                            <option value="" disabled selected>Select Section</option>
+                            <option value="A">Section A</option>
+                            <option value="B">Section B</option>
+                            <option value="C">Section C</option>
+                            <option value="D">Section D</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Identifiers (Student ID & Email) -->
+            <div class="form_grid_2">
+                <div class="form_field">
+                    <label for="idNum"><i class="ri-id-card-line"></i> Student ID Number</label>
+                    <div class="form_input_wrapper">
+                        <input type="text" id="idNum" name="idNumber" placeholder="e.g. 2023-00123" required>
+                        <i class="ri-hashtag field_icon"></i>
+                    </div>
+                </div>
+                <div class="form_field">
+                    <label for="email"><i class="ri-mail-line"></i> Institutional / Email</label>
+                    <div class="form_input_wrapper">
+                        <input type="email" id="email" name="email" placeholder="name@chmsu.edu.ph" required>
+                        <i class="ri-at-line field_icon"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Passwords (2 Columns) -->
+            <div class="form_grid_2">
+                <div class="form_field">
+                    <label for="pass"><i class="ri-lock-2-line"></i> Password</label>
+                    <div class="form_input_wrapper">
+                        <input type="password" id="pass" name="password" placeholder="At least 8 characters" autocomplete="new-password" required>
+                        <button type="button" class="password_toggle_btn" id="toggle-reg-pass" aria-label="Toggle password">
+                            <i class="ri-eye-line" id="toggle-reg-icon1"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form_field">
+                    <label for="confirmPass"><i class="ri-shield-keyhole-line"></i> Confirm Password</label>
+                    <div class="form_input_wrapper">
+                        <input type="password" id="confirmPass" name="confirmPassword" placeholder="Re-type password" autocomplete="new-password" required>
+                        <button type="button" class="password_toggle_btn" id="toggle-reg-confirm" aria-label="Toggle password confirmation">
+                            <i class="ri-eye-line" id="toggle-reg-icon2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="auth_submit_btn" id="register-submit-btn">
+                <span>Create Student Account</span>
+                <i class="ri-user-add-line"></i>
+            </button>
+
+            <div class="auth_footer">
+                Already registered? <a href="/login">Log In Here</a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/assets/js/api-config.js"></script>
+    <script src="/assets/js/input-uppercase.js"></script>
+    <script src="/assets/js/sweetalert.min.js"></script>
+    <script src="/assets/js/register.js?v=2" defer></script>
+    <script>
+        // Password toggler helpers
+        document.addEventListener("DOMContentLoaded", function () {
+            function setupToggle(btnId, inputId, iconId) {
+                const btn = document.getElementById(btnId);
+                const input = document.getElementById(inputId);
+                const icon = document.getElementById(iconId);
+                if (btn && input && icon) {
+                    btn.addEventListener("click", function () {
+                        const isPass = input.type === "password";
+                        input.type = isPass ? "text" : "password";
+                        icon.className = isPass ? "ri-eye-off-line" : "ri-eye-line";
+                    });
+                }
+            }
+            setupToggle("toggle-reg-pass", "pass", "toggle-reg-icon1");
+            setupToggle("toggle-reg-confirm", "confirmPass", "toggle-reg-icon2");
+        });
+    </script>
+</body>
+</html>

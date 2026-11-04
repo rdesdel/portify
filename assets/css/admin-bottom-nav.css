@@ -1,0 +1,575 @@
+/* ==========================================================================
+   PORTIFY ADMIN - MOBILE BOTTOM NAVIGATION & BOTTOM SHEET DRAWER
+   Hybrid Bottom Bar + Quick-Action Scanner + Bottom Sheet Drawer
+   Active on screens <= 992px; hidden on desktop screens.
+   ========================================================================== */
+
+/* --- Default: completely hidden on desktop (> 992px) --- */
+.admin_mobile_bottom_nav,
+.admin_bottom_sheet_backdrop,
+.admin_bottom_sheet {
+    display: none !important;
+}
+
+/* --- Mobile / Tablet (<= 992px) --- */
+@media screen and (max-width: 992px) {
+    /* Show mobile bottom nav and bottom sheet drawer only on <= 992px */
+    .admin_mobile_bottom_nav {
+        display: flex !important;
+    }
+
+    .admin_bottom_sheet_backdrop {
+        display: block !important;
+    }
+
+    .admin_bottom_sheet {
+        display: flex !important;
+    }
+
+    /* Hide top menu hamburger since bottom bar handles navigation */
+    .header .menu-icon {
+        display: none !important;
+    }
+
+    /* Provide bottom breathing room so content is not clipped by fixed bottom bar */
+    body {
+        padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+        overflow-x: hidden !important;
+    }
+
+    /* Single scroll root: window/body scrolls, hide nested scroll track */
+    .grid-container {
+        height: auto !important;
+        min-height: 100vh !important;
+        overflow: visible !important;
+    }
+
+    .main-container {
+        overflow-y: visible !important;
+        scrollbar-width: none !important; /* Firefox */
+        -ms-overflow-style: none !important; /* IE/Edge */
+    }
+
+    .main-container::-webkit-scrollbar {
+        display: none !important; /* Chrome / Safari / Edge */
+        width: 0 !important;
+        height: 0 !important;
+    }
+
+    /* Header styling on mobile & tablet: clean layout, no cramped text */
+    .header {
+        padding: 0 16px !important;
+        height: 60px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+    }
+
+    .header-left {
+        min-width: 0;
+        flex: 1 1 auto;
+        overflow: hidden;
+    }
+
+    .header-left > span {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        max-width: 100% !important;
+        width: 100% !important;
+    }
+
+    .header-left > span > span:not(.material-icons-outlined) {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .header-right {
+        flex: 0 0 auto !important;
+        margin-left: 8px !important;
+        max-width: 200px !important;
+    }
+
+    /* Organizer / Admin badge on mobile */
+    .organizer-header-badge,
+    .header-right > .admin-profile-pill {
+        padding: 5px 8px !important;
+        font-size: 11.5px !important;
+        max-width: 200px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .organizer-header-badge .badge-text {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        max-width: 100px;
+        display: inline-block;
+        vertical-align: middle;
+    }
+
+    /* Shrink badge icon on very narrow screens */
+    .organizer-header-badge .material-icons-outlined {
+        font-size: 15px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .main-container {
+        padding: 20px 16px calc(24px + env(safe-area-inset-bottom, 0px)) 16px !important;
+    }
+}
+
+/* Extra-narrow phones (≤ 400px) — hide the org unit from badge, show only name */
+@media screen and (max-width: 400px) {
+    .header-right {
+        max-width: 160px !important;
+    }
+
+    .organizer-header-badge,
+    .header-right > .admin-profile-pill {
+        max-width: 160px !important;
+        padding: 4px 7px !important;
+        font-size: 11px !important;
+    }
+
+    .organizer-header-badge .badge-text {
+        max-width: 80px !important;
+    }
+
+    /* Hide the " · OrgName" unit on tiny screens to save space */
+    .organizer-header-badge .badge-org-unit {
+        display: none !important;
+    }
+}
+
+/* ==========================================================================
+   1. FIXED MOBILE BOTTOM NAVIGATION BAR
+   ========================================================================== */
+.admin_mobile_bottom_nav {
+    position: fixed !important;
+    top: auto !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    height: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 0 0.5rem env(safe-area-inset-bottom, 0px) 0.5rem !important;
+    background: rgba(15, 23, 42, 0.94) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.25) !important;
+    z-index: 1030 !important;
+    align-items: center;
+    justify-content: space-around;
+    margin: 0 !important;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    overflow: visible;
+}
+
+/* Standard Tab Item (identical to student .bottom_nav_item) */
+.admin_nav_item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #94a3b8;
+    padding: 0.45rem 0.2rem;
+    border-radius: 12px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+    min-width: 0;
+    height: 100%;
+}
+
+.admin_nav_item .material-icons-outlined {
+    font-size: 1.4rem;
+    line-height: 1;
+    margin-bottom: 3px;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.admin_nav_item .admin_nav_label {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.2px;
+    transition: color 0.2s ease;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+
+/* Active Tab Glow & Indicator (identical to student side) */
+.admin_nav_item.active {
+    color: #ffffff;
+}
+
+.admin_nav_item.active .material-icons-outlined {
+    color: #38bdf8;
+    transform: translateY(-2px);
+    filter: none;
+}
+
+.admin_nav_item.active .admin_nav_label {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+.admin_nav_item.active::after {
+    content: '';
+    position: absolute;
+    bottom: 4px;
+    width: 4px;
+    height: 4px;
+    background: #38bdf8;
+    border-radius: 50%;
+    box-shadow: 0 0 8px #38bdf8;
+}
+
+.admin_nav_item:active .material-icons-outlined {
+    transform: scale(0.9);
+}
+
+/* ==========================================================================
+   2. CENTER FLOATING QUICK-ACTION BUTTON (Identical to student .bottom_nav_action)
+   ========================================================================== */
+.admin_nav_action_slot {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    position: relative;
+    padding-bottom: 2px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    height: 100%;
+}
+
+.admin_scanner_circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
+    border: 3.5px solid #0f172a;
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translateY(-16px);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    color: #ffffff;
+}
+
+.admin_scanner_circle .material-icons-outlined {
+    font-size: 1.55rem;
+    line-height: 1;
+    color: #ffffff;
+}
+
+.admin_nav_action_label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    margin-top: -12px;
+    letter-spacing: 0.2px;
+    font-family: inherit;
+    position: static;
+}
+
+.admin_nav_action_slot:active .admin_scanner_circle {
+    transform: translateY(-13px) scale(0.92);
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.4);
+}
+
+.admin_nav_action_slot.active .admin_scanner_circle {
+    background: linear-gradient(135deg, #38bdf8, #2563eb);
+    box-shadow: 0 6px 20px rgba(56, 189, 248, 0.55);
+}
+
+.admin_nav_action_slot.active .admin_nav_action_label {
+    color: #38bdf8;
+}
+
+/* ==========================================================================
+   3. BOTTOM SHEET DRAWER ("MORE")
+   ========================================================================== */
+.admin_bottom_sheet_backdrop {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.65);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: 10000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.admin_bottom_sheet_backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.admin_bottom_sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    max-height: 82vh;
+    background: #0f172a;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px 24px 0 0;
+    z-index: 10001;
+    transform: translateY(100%);
+    transition: transform 0.35s cubic-bezier(0.32, 1, 0.23, 1);
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    padding-bottom: calc(55px + env(safe-area-inset-bottom, 0px));
+    overflow: hidden;
+    color: #e2e8f0;
+    font-family: 'Poppins', sans-serif;
+}
+
+.admin_bottom_sheet.open {
+    transform: translateY(0);
+}
+
+/* Sheet Drag Handle */
+.admin_sheet_handle_bar {
+    width: 100%;
+    padding: 12px 0 8px 0;
+    display: flex;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.admin_sheet_handle {
+    width: 44px;
+    height: 5px;
+    background: rgba(255, 255, 255, 0.25);
+    border-radius: 3px;
+}
+
+/* Sheet Header */
+.admin_sheet_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 20px 14px 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.admin_sheet_title {
+    font-size: 15px;
+    font-weight: 600;
+    color: #f8fafc;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.admin_sheet_title span.brand-dot {
+    color: #38bdf8;
+}
+
+.admin_sheet_close {
+    background: rgba(255, 255, 255, 0.08);
+    border: none;
+    color: #94a3b8;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.admin_sheet_close:active {
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+}
+
+/* Sheet Content / Menu */
+.admin_sheet_menu {
+    list-style: none;
+    margin: 0;
+    padding: 10px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow-y: auto;
+}
+
+.admin_sheet_item {
+    margin: 0;
+}
+
+.admin_sheet_link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    color: #cbd5e1;
+    font-size: 14px;
+    font-weight: 500;
+    background: transparent;
+    transition: background 0.15s ease, color 0.15s ease;
+    border: none;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.admin_sheet_link .material-icons-outlined {
+    font-size: 22px;
+    color: #94a3b8;
+    transition: color 0.15s;
+}
+
+.admin_sheet_link .admin_sheet_link_desc {
+    font-size: 11px;
+    color: #64748b;
+    margin-top: 1px;
+}
+
+.admin_sheet_link_text {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.admin_sheet_link .sheet_chevron {
+    font-size: 18px;
+    color: #475569;
+}
+
+.admin_sheet_link:active,
+.admin_sheet_link.active {
+    background: rgba(255, 255, 255, 0.07);
+    color: #38bdf8;
+}
+
+.admin_sheet_link:active .material-icons-outlined,
+.admin_sheet_link.active .material-icons-outlined {
+    color: #38bdf8;
+}
+
+/* Logout Item styling */
+.admin_sheet_link.logout-item {
+    color: #f87171;
+    margin-top: 6px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    padding-top: 14px;
+    border-radius: 0 0 12px 12px;
+}
+
+.admin_sheet_link.logout-item .material-icons-outlined {
+    color: #f87171;
+}
+
+.admin_sheet_link.logout-item:active {
+    background: rgba(239, 68, 68, 0.12);
+    color: #fca5a5;
+}
+
+/* ==========================================================================
+   4. OFFLINE SYNC FLOATING STATUS PILL
+   ========================================================================== */
+.portify-offline-sync-pill {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    display: none;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 11.5px;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    z-index: 2050;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    transition: all 0.25s ease;
+    user-select: none;
+    animation: pillSlideDown 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes pillSlideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.portify-offline-sync-pill .material-icons-outlined {
+    font-size: 16px;
+    line-height: 1;
+}
+
+.portify-offline-sync-pill.offline {
+    background: rgba(245, 158, 11, 0.92);
+    color: #ffffff;
+    border: 1px solid rgba(251, 191, 36, 0.4);
+}
+
+.portify-offline-sync-pill.syncing {
+    background: rgba(37, 99, 235, 0.92);
+    color: #ffffff;
+    border: 1px solid rgba(96, 165, 250, 0.4);
+}
+
+.portify-offline-sync-pill.success {
+    background: rgba(16, 185, 129, 0.92);
+    color: #ffffff;
+    border: 1px solid rgba(52, 211, 153, 0.4);
+}
+
+.spin-icon {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en"> 
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Certificate Management | PORTIFY</title>
+
+        
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+        
+        <!--CSS -->
+        <link rel="stylesheet" href="/assets/css/admin-certificates.css?v=17">
+        <link rel="stylesheet" href="/assets/css/admin-bottom-nav.css?v=9">
+        <link rel="stylesheet" href="/assets/css/admin-toast.css?v=1">
+        <link rel="stylesheet" href="/assets/css/admin-theme-bar.css?v=5">
+    </head>
+    <body>
+        <div class="grid-container">
+
+            <!---HEADER-->
+            <header class="header">
+    <script src="/assets/js/supabase.min.js"></script>
+    <script src="/assets/js/supabase-config.js"></script>
+                <div class="menu-icon" onclick="openSidebar()">
+                    <span class="material-icons-outlined">menu</span>
+                </div>
+            </header>
+            <!---END HEADER-->
+
+            <!---SIDEBAR-->
+            <aside id="sidebar">
+                <div class="sidebar-title">
+                    <div class="sidebar-brand">
+                        PORTIFY•
+                    </div>
+                  <span class="material-icons-outlined"  onclick="closeSidebar()">close</span>
+                </div>
+
+                <ul class="sidebar-list">
+                    <li class="sidebar-list-item">
+                        <a href="/admin/dashboard" style="text-decoration: none; color: inherit;">
+                        <span class="material-icons-outlined">space_dashboard</span> Dashboard
+                        </a>
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/admin/users" style="text-decoration: none; color: inherit;">
+                            <span class="material-icons-outlined">people</span> User Management
+                          </a>
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/admin/organizers" style="text-decoration: none; color: inherit;">
+                            <span class="material-icons-outlined">badge</span> Organizer Management
+                        </a>
+                    </li>
+                    <li class="sidebar-list-item active">
+                        <span class="material-icons-outlined">description</span> Certificate Management
+                    </li>
+                    <li class="sidebar-list-item">
+                      <a href="/admin/events" style="text-decoration: none; color: inherit;">
+                        <span class="material-icons-outlined">event</span> Event Management
+                        </a>
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/admin/attendance" style="text-decoration: none; color: inherit;">
+                        <span class="material-icons-outlined">fact_check</span> Attendance Management
+                        </a>
+                    </li>
+
+
+                    <li class="sidebar-list-item">
+                        <a href="/admin/settings" style="text-decoration: none; color: inherit;">
+                        <span class="material-icons-outlined">settings</span> Account Settings
+                        </a>
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/auth/admin-login" style="text-decoration: none; color: inherit;">
+                            <span class="material-icons-outlined">logout</span> Logout
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+            <!---END SIDEBAR-->
+
+            <!---MAIN-->
+            <main class="main-container">
+                <div class="main-title">
+                  <p class="font-weight-bold">CERTIFICATE MANAGEMENT</p>
+                </div>
+
+                <div class="event-controls" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+                  <div class="search-wrapper">
+                      <span class="material-icons-outlined search-icon">search</span>
+                      <input type="text" placeholder="Search certificates..." class="event-search" id="userSearch" />
+                  </div>
+
+                  <!-- Batch Action Bar (Floating Dock on Mobile, Toolbar on Desktop) -->
+                  <div id="batchActionBar" class="batch-action-bar" style="display: none;">
+                    <div class="batch-left-info">
+                      <span class="batch-count-pill">
+                        <span class="material-icons-outlined" style="font-size: 16px;">checklist</span>
+                        <strong id="selectedCertCount">0</strong> selected
+                      </span>
+                      <button type="button" id="batchClearBtn" class="batch-clear-btn" title="Clear selection">
+                        <span class="material-icons-outlined" style="font-size: 16px;">close</span>
+                        <span>Clear</span>
+                      </button>
+                    </div>
+                    <div class="batch-btn-group">
+                      <button type="button" id="batchApproveBtn" class="action-btn batch-approve-btn">
+                        <span class="material-icons-outlined">check_circle</span> Approve Selected
+                      </button>
+                      <button type="button" id="batchRejectBtn" class="action-btn batch-reject-btn">
+                        <span class="material-icons-outlined">cancel</span> Reject Selected
+                      </button>
+                    </div>
+                  </div>
+              </div>
+              
+                <div class="certificate-table-card">
+                <p class="chart-title">REGISTERED CERTIFICATES</p>
+                  <div class="table-container">
+                    <table class="certificate-table">
+                      <thead>
+                        <tr>
+                          <th style="width: 40px; text-align: center;">
+                            <input type="checkbox" id="selectAllCerts" title="Select all on this page" style="width: 17px; height: 17px; cursor: pointer; vertical-align: middle;" />
+                          </th>
+                          <th>Certificate ID</th>
+                          <th>Student Name</th>
+                          <th>Issuing Organization</th>
+                          <th>Certificate Name</th>
+                          <th>Issued Date</th>
+                          <th>Status</th>
+                          <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <!-- Pagination Controls -->
+                  <div class="table-pagination" id="certPagination">
+                    <div class="pagination-info">
+                      Showing <span id="certPaginationRange">0-0</span> of <span id="certPaginationTotal">0</span> certificates
+                    </div>
+                    <div class="pagination-actions">
+                      <div class="page-size-selector">
+                        <label for="certPageSize">Per page:</label>
+                        <select id="certPageSize" class="page-size-select">
+                          <option value="10">10</option>
+                          <option value="25" selected>25</option>
+                          <option value="50">50</option>
+                        </select>
+                      </div>
+                      <div class="pagination-nav">
+                        <button type="button" class="page-nav-btn" id="certPrevPage" title="Previous Page">
+                          <span class="material-icons-outlined">chevron_left</span>
+                        </button>
+                        <span class="page-number-indicator" id="certPageIndicator">Page 1 of 1</span>
+                        <button type="button" class="page-nav-btn" id="certNextPage" title="Next Page">
+                          <span class="material-icons-outlined">chevron_right</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- View Certificate Modal -->
+                <div id="viewCertModal" class="modal cert-review-modal">
+                  <div class="modal-content cert-review-modal-content">
+                    <div class="cert-modal-header">
+                      <h2>Certificate Review</h2>
+                      <span class="close-btn">&times;</span>
+                    </div>
+
+                    <div class="cert-modal-body">
+                      <!-- Dynamic preview area (handles Images, PDFs, and Word docs) -->
+                      <div class="cert-preview-wrapper">
+                        <div id="cert-preview-container" class="cert-preview-box">
+                          <img id="cert-image" src="" alt="Certificate Preview">
+                        </div>
+                        <!-- Quick Controls Bar -->
+                        <div id="cert-quick-controls" class="cert-quick-controls">
+                          <button type="button" class="cert-ctrl-btn" id="ctrl-zoom-btn" title="Zoom In / Fullscreen">
+                            <span class="material-icons-outlined">zoom_in</span> Zoom
+                          </button>
+                          <button type="button" class="cert-ctrl-btn" id="ctrl-rotate-btn" title="Rotate Document">
+                            <span class="material-icons-outlined">rotate_right</span> Rotate
+                          </button>
+                          <a id="ctrl-download-btn" href="#" download class="cert-ctrl-btn" title="Download Document">
+                            <span class="material-icons-outlined">download</span> Download
+                          </a>
+                        </div>
+                      </div>
+
+                      <!-- Compact 2-Column Metadata Grid -->
+                      <div class="cert-metadata-card">
+                        <div class="cert-meta-grid">
+                          <!-- Column 1 -->
+                          <div class="cert-meta-item">
+                            <span class="meta-label">Student Name</span>
+                            <span class="meta-val" id="cert-studentId">-</span>
+                          </div>
+                          <!-- Column 2 -->
+                          <div class="cert-meta-item">
+                            <span class="meta-label">Certificate ID</span>
+                            <span class="meta-val" id="cert-display-id">-</span>
+                          </div>
+                          <!-- Column 1 -->
+                          <div class="cert-meta-item">
+                            <span class="meta-label">Certificate Name</span>
+                            <span class="meta-val" id="cert-name">-</span>
+                          </div>
+                          <!-- Column 2 -->
+                          <div class="cert-meta-item">
+                            <span class="meta-label">Issuing Org</span>
+                            <span class="meta-val" id="cert-org">-</span>
+                          </div>
+                          <!-- Column 1 -->
+                          <div class="cert-meta-item">
+                            <span class="meta-label">Issue Date</span>
+                            <span class="meta-val" id="cert-date">-</span>
+                          </div>
+                          <!-- Column 2 -->
+                          <div class="cert-meta-item">
+                            <span class="meta-label">Status</span>
+                            <span class="meta-val" id="cert-current-status">-</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <!-- Sticky Bottom Action Bar -->
+                    <div class="cert-modal-footer">
+                      <form id="certActionForm" class="cert-sticky-actions">
+                        <input type="hidden" id="cert-id" name="certificationID">
+                        <button type="button" class="action-btn cert-reject-btn" id="reject-cert-btn">
+                          <span class="material-icons-outlined">close</span> Reject
+                        </button>
+                        <button type="button" class="action-btn cert-approve-btn" id="approve-cert-btn">
+                          <span class="material-icons-outlined">check</span> Approve
+                        </button>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+                <!-- END View Certificate Modal -->
+
+                <!-- Fullscreen Zoom Lightbox Overlay -->
+                <div id="certZoomOverlay" class="cert-zoom-overlay">
+                  <span class="cert-zoom-close" id="certZoomClose">&times;</span>
+                  <div class="cert-zoom-img-container">
+                    <img id="certZoomImage" src="" alt="Certificate Zoomed">
+                  </div>
+                </div>
+
+                <!-- Confirm Approve Modal -->
+                <div id="confirmApproveModal" class="modal">
+                  <div class="modal-content" style="max-width: 440px; text-align: center; border-radius: 14px; padding: 26px 22px;">
+                    <span class="close-btn" id="close-approve-btn">&times;</span>
+                    <h2 id="confirm-approve-title" style="color: #10b981; margin-top: 0; font-size: 1.35rem; font-weight: 700;">Approve Certificate</h2>
+                    <p id="confirm-approve-text" style="margin-bottom: 22px; color: #475569; font-size: 0.95rem; line-height: 1.5;">Are you sure you want to <strong>verify and approve</strong> this student certificate? It will officially appear on their public portfolio.</p>
+                    <div style="display: flex; justify-content: center; gap: 12px;">
+                        <button type="button" class="action-btn" id="cancel-approve-btn" style="background-color: #94a3b8; color: white; border: none; padding: 11px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 14px; flex: 1; min-height: 44px;">Cancel</button>
+                        <button type="button" class="action-btn" id="confirm-approve-action-btn" style="background-color: #10b981; color: white; border: none; padding: 11px 20px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 14px; flex: 1; min-height: 44px;">Yes, Approve</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Confirm Reject Modal with Structured Reason Bottom Sheet -->
+                <div id="confirmRejectModal" class="modal cert-reject-sheet-modal">
+                  <div class="modal-content cert-reject-sheet-content">
+                    <div class="cert-reject-header">
+                      <div class="sheet-drag-handle"></div>
+                      <h2 id="confirm-reject-title" style="color: #ef4444; margin: 0; font-weight: 700;">Reject Certificate</h2>
+                      <span class="close-btn" id="close-reject-btn">&times;</span>
+                    </div>
+                    
+                    <p id="confirm-reject-subtext" class="reject-subtext">Select or provide a reason so the student understands why it was declined:</p>
+                    
+                    <!-- Preset Reason Chips -->
+                    <div class="reject-reasons-chips-container">
+                      <span class="chips-title">Common Reasons:</span>
+                      <div class="reject-chips-grid">
+                        <button type="button" class="reason-chip" data-reason="Image or document is blurry / illegible.">Blurry / Illegible</button>
+                        <button type="button" class="reason-chip" data-reason="Recipient name does not match student records.">Name Mismatch</button>
+                        <button type="button" class="reason-chip" data-reason="Invalid or unverified certificate credential ID.">Invalid Credential ID</button>
+                        <button type="button" class="reason-chip" data-reason="Missing official signatures or organization seal.">Missing Signatures / Seal</button>
+                        <button type="button" class="reason-chip" data-reason="Certificate has expired or falls outside eligible academic period.">Expired / Ineligible</button>
+                        <button type="button" class="reason-chip" data-reason="other">Custom Reason</button>
+                      </div>
+                    </div>
+
+                    <div class="reject-custom-group">
+                      <label for="reject-reason-custom">Feedback / Note to Student:</label>
+                      <textarea id="reject-reason-custom" rows="3" placeholder="Provide details explaining what the student needs to correct..."></textarea>
+                    </div>
+
+                    <div class="reject-sheet-actions">
+                        <button type="button" class="action-btn cancel-btn" id="cancel-reject-btn">Cancel</button>
+                        <button type="button" class="action-btn confirm-reject-btn" id="confirm-reject-action-btn">Confirm Rejection</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Result Modal (Success/Error) -->
+                <div id="resultModal" class="modal">
+                  <div class="modal-content" style="max-width: 400px; text-align: center;">
+                    <span class="close-btn" id="close-result-btn">&times;</span>
+                    <h2 id="resultModalTitle">Success</h2>
+                    <p id="resultModalMessage" style="margin-bottom: 20px;"></p>
+                    <button type="button" class="action-btn" id="ok-result-btn" style="background-color: #1E3A5F; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-weight: 500; font-size: 14px; width: 100%;">OK</button>
+                  </div>
+                </div>
+
+              </main>
+              
+            <!---END MAIN-->
+
+        </div>
+
+        <!-----SCRIPTS----->
+        <script src="/assets/js/api-config.js"></script>
+        <script src="/assets/js/admin-toast.js?v=1"></script>
+        <script src="/assets/js/admin-theme-bar.js?v=4"></script>
+        <script src="/assets/js/sweetalert.min.js"></script>
+        <script src="/assets/js/offline-sync.js?v=1"></script>
+        <script src="/assets/js/admin-auth.js?v=15"></script>
+        <!--JAVA SCRIPT-->
+        <script src="/assets/js/admin-certificates.js?v=18"></script>
+    </body>
+</html>

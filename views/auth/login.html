@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1E3A5F">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Portify">
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | PORTIFY</title>
+    <!-- Remix Icons & Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="/assets/css/auth.css?v=2.0">
+    <script src="/assets/js/supabase.min.js"></script>
+    <script src="/assets/js/supabase-config.js"></script>
+</head>
+<body>
+    <!-- Back to Portal Home Link -->
+    <a href="/" class="auth_return_home" title="Return to Portify Home">
+        <i class="ri-arrow-left-line"></i> Back to Home
+    </a>
+
+    <!-- Login Card -->
+    <div class="auth_card">
+        <div class="auth_header">
+            <a href="/" class="auth_logo">PORTIFY<span>•</span></a>
+            <h1 class="auth_title">Welcome Back</h1>
+            <p class="auth_subtitle">Sign in to manage your portfolio and achievements</p>
+        </div>
+
+        <form id="form-input" class="auth_form">
+            <div class="form_field">
+                <label for="idNum"><i class="ri-id-card-line"></i> Student ID Number</label>
+                <div class="form_input_wrapper">
+                    <input type="text" id="idNum" placeholder="e.g. 2023-12345" autocomplete="username" required>
+                    <i class="ri-user-line field_icon"></i>
+                </div>
+            </div>
+
+            <div class="form_field">
+                <label for="pass"><i class="ri-lock-2-line"></i> Password</label>
+                <div class="form_input_wrapper">
+                    <input type="password" id="pass" placeholder="Enter your password" autocomplete="current-password" required>
+                    <button type="button" class="password_toggle_btn" id="toggle-password" aria-label="Toggle password visibility">
+                        <i class="ri-eye-line" id="toggle-password-icon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="auth_submit_btn" id="login-submit-btn">
+                <span>Sign In</span>
+                <i class="ri-arrow-right-line"></i>
+            </button>
+
+            <div class="auth_footer">
+                Don't have an account yet? <a href="/register">Create Account</a>
+            </div>
+
+            <div class="auth_role_switch" style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                <a href="/auth/organizer-login">
+                    <i class="ri-calendar-event-line"></i>
+                    <span>Organizer Login</span>
+                </a>
+                <a href="/admin/login">
+                    <i class="ri-shield-user-line"></i>
+                    <span>Admin Login</span>
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/assets/js/api-config.js"></script>
+    <script src="/assets/js/input-uppercase.js"></script>
+    <script src="/assets/js/sweetalert.min.js"></script>
+    <script src="/assets/js/offline-auth.js"></script>
+    <script src="/assets/js/login.js?v=3" defer></script>
+    <script>
+        // Password visibility toggler
+        document.addEventListener("DOMContentLoaded", function () {
+            const toggleBtn = document.getElementById("toggle-password");
+            const passInput = document.getElementById("pass");
+            const icon = document.getElementById("toggle-password-icon");
+
+            if (toggleBtn && passInput) {
+                toggleBtn.addEventListener("click", function () {
+                    const isPassword = passInput.type === "password";
+                    passInput.type = isPassword ? "text" : "password";
+                    icon.className = isPassword ? "ri-eye-off-line" : "ri-eye-line";
+                });
+            }
+        });
+    </script>
+</body>
+</html>

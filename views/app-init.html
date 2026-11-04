@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portify</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #0f172a;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #6366f1;
+        }
+        .spinner {
+            width: 42px;
+            height: 42px;
+            border: 3px solid rgba(255, 255, 255, 0.15);
+            border-top-color: #6366f1;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+    <script src="/assets/js/supabase.min.js"></script>
+    <script src="/assets/js/supabase-config.js"></script>
+</head>
+<body>
+    <div class="logo">PORTIFY•</div>
+    <div class="spinner"></div>
+
+    <script src="/assets/js/api-config.js"></script>
+    <script src="/assets/js/offline-sync.js?v=1"></script>
+    <script>
+        (async function checkSessionAndRoute() {
+            try {
+                // Use Supabase Auth session instead of PHP check_session.php
+                if (!window.sb) throw new Error('Supabase not loaded');
+
+                const { data: { session } } = await window.sb.auth.getSession();
+
+                if (session) {
+                    const meta = session.user.user_metadata || {};
+
+                    // Determine role from metadata or localStorage flags
+                    if (meta.role === 'admin' || localStorage.getItem('isAdminLoggedIn') === 'true') {
+                        localStorage.setItem('isAdminLoggedIn', 'true');
+                        window.location.replace('/admin/dashboard');
+                    } else if (localStorage.getItem('isOrganizerLoggedIn') === 'true') {
+                        window.location.replace('/organizer/dashboard');
+                    } else {
+                        localStorage.setItem('isLoggedIn', 'true');
+                        window.location.replace('/home');
+                    }
+                } else {
+                    // No Supabase session — check localStorage flags
+                    if (localStorage.getItem('isOrganizerLoggedIn') === 'true') {
+                        window.location.replace('/organizer/dashboard');
+                    } else if (localStorage.getItem('isAdminLoggedIn') === 'true') {
+                        window.location.replace('/admin/dashboard');
+                    } else if (localStorage.getItem('isLoggedIn') === 'true') {
+                        window.location.replace('/home');
+                    } else {
+                        window.location.replace('/login');
+                    }
+                }
+            } catch (err) {
+                console.warn("Session check error:", err);
+                // Fallback to localStorage
+                if (localStorage.getItem('isOrganizerLoggedIn') === 'true' || sessionStorage.getItem('isOrganizerLoggedIn') === 'true') {
+                    window.location.replace('/organizer/dashboard');
+                } else if (localStorage.getItem('isAdminLoggedIn') === 'true' || sessionStorage.getItem('isAdminLoggedIn') === 'true') {
+                    window.location.replace('/admin/dashboard');
+                } else if (localStorage.getItem('isLoggedIn') === 'true' || sessionStorage.getItem('isLoggedIn') === 'true') {
+                    window.location.replace('/home');
+                } else {
+                    window.location.replace('/login');
+                }
+            }
+        })();
+    </script>
+</body>
+</html>

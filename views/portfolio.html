@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1E3A5F">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Portify">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/css/landing.css?v=2">
+    <link rel="stylesheet" href="/assets/css/portfolio.css?v=4">
+    <link rel="stylesheet" href="/assets/css/navbar.css?v=3.0">
+    <title>Student Portfolio - My Portfolio</title>
+</head>
+<body>
+    <nav>   
+        <div class="nav_header">
+            <div class="nav_logo"> 
+                <a href="/" class="logo">PORTIFY•</a>
+            </div>
+            <div class="nav_menu_btn" id="menu-btn">
+                <i class="ri-menu-line"></i>
+            </div>
+        </div>
+        <ul class="nav_links" id="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/upload">Upload Certificates</a></li>
+            <li><a href="/portfolio" class="active">Portfolio</a></li>
+            <li><a href="/events">Events</a></li>
+            <li><a href="/profile">Profile</a></li>
+        </ul>
+        <div class="nav_btns">
+            <div class="login-btn">
+                <a href="/login"><button class="btn">LOGIN</button></a>
+            </div>
+            <div class="user-profile">
+                <span id="username-display"></span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="portfolio_header">
+    <script src="/assets/js/supabase.min.js"></script>
+    <script src="/assets/js/supabase-config.js"></script>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1E3A5F">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Portify">
+        <h1>My Personal Portfolio</h1>
+        <p>A showcase of your verified achievements and event participations</p>
+    </header>
+
+    <section class="portfolio_section">
+        <div class="portfolio_section_header">
+            <h2>My Certificates</h2>
+            <div class="portfolio_filter_bar">
+                <div class="portfolio_search_box">
+                    <i class="ri-search-line"></i>
+                    <input type="text" id="cert-search-input" placeholder="Search certificates or organizations...">
+                </div>
+                <div class="portfolio_filter_chips">
+                    <button class="filter-chip active" data-filter="all">All</button>
+                    <button class="filter-chip" data-filter="approved">Approved</button>
+                    <button class="filter-chip" data-filter="pending">Pending</button>
+                    <button class="filter-chip" data-filter="rejected">Rejected</button>
+                </div>
+            </div>
+        </div>
+        <div class="portfolio_grid" id="certificates-container">
+            <div class="loading">Loading certificates...</div>
+        </div>
+    </section>
+
+    <section class="portfolio_section">
+        <h2>Events Attended</h2>
+        <div class="portfolio_grid" id="events-container">
+            <div class="loading">Loading events...</div>
+        </div>
+    </section>
+
+    <!-- Certificate Preview Modal -->
+    <div class="cert-preview-modal" id="cert-preview-modal" role="dialog" aria-modal="true" aria-labelledby="modal-cert-title">
+        <div class="cert-preview-content">
+            <div class="cert-preview-header">
+                <h3 id="modal-cert-title">Certificate Preview</h3>
+                <button class="cert-preview-close" id="close-cert-modal" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="cert-preview-body">
+                <img id="modal-cert-img" src="" alt="Certificate Preview">
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer_bar" style="text-align: center; padding: 1.5rem; color: #767268; font-size: 0.9rem;">
+            Copyright Â© 2025 PORTIFY. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/assets/js/api-config.js"></script>
+    <script src="/assets/js/sweetalert.min.js"></script>
+    <script src="/assets/js/session.js?v=2"></script>    <script src="/assets/js/offline-sync.js?v=1"></script>
+    <script src="/assets/js/landing.js?v=3.4"></script>
+    <script src="/assets/js/portfolio.js?v=4"></script>
+</body>
+</html>

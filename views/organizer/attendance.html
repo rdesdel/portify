@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Organizer Attendance Scanner | PORTIFY</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <link rel="stylesheet" href="/assets/css/admin-attendance.css?v=36">
+    <link rel="stylesheet" href="/assets/css/admin-bottom-nav.css?v=8">
+
+    <!-- Mobile overrides ? inlined to bypass cache -->
+    <style>
+    /* ============================================
+       MOBILE-FIRST: base styles apply to all sizes.
+       Desktop layout only kicks in at >= 993px.
+       This avoids ANY dependency on cached CSS.
+       ============================================ */
+
+    /* 1. Kill horizontal overflow everywhere */
+    html { overflow-x: hidden; }
+    body { overflow-x: hidden; max-width: 100vw; }
+
+    /* 2. Grid: single-column by default (mobile-first) */
+    .grid-container {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        grid-template-rows: 1fr !important;
+        grid-template-areas: "main" !important;
+        height: auto !important;
+        min-height: 100vh !important;
+        overflow: visible !important;
+        width: 100% !important;
+    }
+
+    /* 3. Hide sidebar on mobile */
+    #sidebar { display: none !important; }
+
+    /* 4. Main container fits viewport */
+    .main-container {
+        grid-area: main !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        overflow-x: hidden !important;
+        overflow-y: visible !important;
+        padding: 20px 14px 110px 14px !important;
+    }
+
+    /* 5. Header fits viewport */
+    .header {
+        grid-area: header !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        padding: 0 14px !important;
+        height: 60px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+    }
+    .header-left { min-width: 0; flex: 1 1 auto; overflow: hidden; }
+    .header-left > span { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; width: 100% !important; display: inline-flex !important; align-items: center !important; gap: 6px !important; font-size: 13px !important; }
+    .header-left > span > span:not(.material-icons-outlined) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1 1 auto; }
+    .header-right { flex: 0 0 auto !important; max-width: 140px !important; margin-left: 8px !important; }
+    .organizer-header-badge { max-width: 140px !important; overflow: hidden !important; white-space: nowrap !important; text-overflow: ellipsis !important; width: 100% !important; box-sizing: border-box !important; font-size: 11.5px !important; padding: 5px 8px !important; }
+    .organizer-header-badge .badge-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100px; display: inline-block; }
+
+    /* 6. Stat cards: 2-column grid */
+    .stats-cards {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 10px !important;
+        width: 100% !important;
+        margin-bottom: 16px !important;
+    }
+    .stats-cards .stat-card:last-child { grid-column: 1 / -1 !important; }
+    .stat-card { padding: 14px 12px !important; gap: 10px !important; min-width: 0 !important; box-sizing: border-box !important; }
+    .stat-icon { width: 42px !important; height: 42px !important; font-size: 20px !important; flex-shrink: 0 !important; }
+    .stat-info { min-width: 0 !important; overflow: hidden !important; }
+    .stat-info h3 { font-size: 22px !important; margin: 0 0 2px 0 !important; line-height: 1.2 !important; }
+    .stat-info span { font-size: 11.5px !important; display: block !important; white-space: normal !important; line-height: 1.3 !important; }
+
+    /* 7. Controls: stacked full-width */
+    .attendance-controls {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+        padding: 14px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .controls-left { display: flex !important; flex-direction: column !important; width: 100% !important; gap: 8px !important; }
+    .search-wrapper { min-width: 0 !important; max-width: 100% !important; width: 100% !important; box-sizing: border-box !important; }
+    .attendance-search { width: 100% !important; box-sizing: border-box !important; }
+    .filter-select { max-width: 100% !important; width: 100% !important; box-sizing: border-box !important; }
+    .filter-reset-btn { width: 100% !important; box-sizing: border-box !important; }
+
+    /* 8. Action buttons: stacked full-width */
+    .attendance-action-btns {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 8px !important;
+        margin-bottom: 16px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+    .attendance-action-btns .scan-qr-btn,
+    .attendance-action-btns .export-btn {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: center !important;
+        min-height: 46px !important;
+        box-sizing: border-box !important;
+        font-size: 14px !important;
+    }
+
+    /* 9. Table card wrapper */
+    .card { width: 100% !important; box-sizing: border-box !important; overflow: hidden !important; }
+    .table-responsive { width: 100% !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch !important; }
+    .attendance-table { min-width: 0 !important; }
+    .main-title > p { font-size: 18px !important; }
+
+    /* 10. DESKTOP: restore sidebar layout at >= 993px */
+    @media screen and (min-width: 993px) {
+        html, body { overflow-x: auto; max-width: none; }
+        .grid-container {
+            grid-template-columns: 270px 1fr !important;
+            grid-template-rows: 1fr !important;
+            grid-template-areas: "sidebar main" !important;
+            height: 100vh !important;
+            overflow: hidden !important;
+        }
+        #sidebar { display: block !important; }
+        .main-container { padding: 24px 28px 48px !important; height: auto; overflow-y: auto !important; }
+        .header { padding: 0 28px !important; height: 70px !important; }
+        .header-right { max-width: none !important; }
+        .organizer-header-badge { max-width: none !important; font-size: 0.85rem !important; padding: 6px 14px !important; }
+        .stats-cards { grid-template-columns: repeat(3, 1fr) !important; gap: 18px !important; }
+        .stats-cards .stat-card:last-child { grid-column: auto !important; }
+        .stat-card { padding: 20px !important; gap: 16px !important; }
+        .stat-icon { width: 52px !important; height: 52px !important; font-size: 26px !important; }
+        .stat-info h3 { font-size: 28px !important; }
+        .stat-info span { font-size: 13px !important; }
+        .attendance-controls { flex-direction: row !important; padding: 16px 20px !important; }
+        .controls-left { flex-direction: row !important; flex-wrap: wrap !important; }
+        .search-wrapper { min-width: 280px !important; max-width: 420px !important; width: auto !important; }
+        .filter-select { max-width: 240px !important; width: auto !important; }
+        .filter-reset-btn { width: auto !important; }
+        .attendance-action-btns { flex-direction: row !important; }
+        .attendance-action-btns .scan-qr-btn, .attendance-action-btns .export-btn { width: auto !important; }
+        .card { overflow: visible !important; }
+        .attendance-table { min-width: 820px !important; }
+        .main-title > p { font-size: 22px !important; }
+    }
+    /* SweetAlert v2 mobile fix */
+    .swal-overlay { align-items: center !important; display: flex !important; justify-content: center !important; padding: 16px !important; box-sizing: border-box !important; }
+    .swal-modal { max-height: calc(100vh - 100px) !important; overflow-y: auto !important; margin: 0 !important; width: calc(100vw - 40px) !important; max-width: 400px !important; box-sizing: border-box !important; }
+    @media screen and (max-width: 576px) {
+        .swal-title { font-size: 20px !important; padding: 10px 12px !important; }
+        .swal-text { font-size: 14px !important; }
+        .swal-icon { width: 60px !important; height: 60px !important; margin: 16px auto 12px !important; }
+        .swal-footer { padding: 10px 12px !important; }
+        .swal-button { padding: 10px 20px !important; font-size: 14px !important; min-width: 90px !important; }
+    }
+    /* MOBILE HEADER: hide page title, show only organizer name */
+    .header-left { display: none !important; }
+    .header-right { flex: 1 1 auto !important; display: flex !important; align-items: center !important; justify-content: flex-start !important; max-width: 100% !important; margin-left: 0 !important; }
+    .organizer-header-badge { font-size: 14px !important; padding: 6px 12px !important; gap: 8px !important; max-width: 100% !important; background: transparent !important; border: none !important; font-weight: 600 !important; color: #1E3A5F !important; }
+    .organizer-header-badge .material-icons-outlined { font-size: 20px !important; color: #3b82f6 !important; }
+    .badge-org-name { font-size: 15px !important; font-weight: 700 !important; color: #1E3A5F !important; }
+    .badge-org-unit { display: none !important; }
+    /* DESKTOP: restore page title, pill badge */
+    @media screen and (min-width: 993px) {
+        .header-left { display: block !important; }
+        .header-right { flex: 0 0 auto !important; justify-content: flex-end !important; max-width: 220px !important; margin-left: auto !important; }
+        .organizer-header-badge { font-size: 0.85rem !important; padding: 6px 14px !important; gap: 8px !important; max-width: 220px !important; background: #f1f5f9 !important; border: 1px solid #e2e8f0 !important; font-weight: 500 !important; color: #1E3A5F !important; }
+        .organizer-header-badge .material-icons-outlined { font-size: 18px !important; color: #1E3A5F !important; }
+        .badge-org-name { font-size: inherit !important; font-weight: 600 !important; }
+        .badge-org-unit { display: inline !important; }
+    }
+    </style>
+    <script src="/assets/js/supabase.min.js"></script>
+    <script src="/assets/js/supabase-config.js"></script>
+</head>
+<body>
+    <div class="grid-container">
+
+
+        <!---SIDEBAR-->
+        <aside id="sidebar">
+            <div class="sidebar-title">
+                <div class="sidebar-brand">
+                    PORTIFY<span>?</span>
+                </div>
+                <span class="material-icons-outlined" onclick="closeSidebar()">close</span>
+            </div>
+
+            <ul class="sidebar-list">
+                <li class="sidebar-list-item">
+                    <a href="/organizer/dashboard">
+                        <span class="material-icons-outlined">space_dashboard</span> Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-list-item">
+                    <a href="/organizer/events">
+                        <span class="material-icons-outlined">event</span> My Events
+                    </a>
+                </li>
+                <li class="sidebar-list-item active">
+                    <span class="material-icons-outlined">qr_code_scanner</span> Event Attendance
+                </li>
+                <li class="sidebar-list-item">
+                    <a href="/organizer/settings">
+                        <span class="material-icons-outlined">settings</span> Account Settings
+                    </a>
+                </li>
+                <li class="sidebar-list-item">
+                    <a href="javascript:void(0)" onclick="logoutOrganizer()">
+                        <span class="material-icons-outlined">logout</span> Logout
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        <!---END SIDEBAR-->
+
+        <!---MAIN-->
+        <main class="main-container">
+            <div class="main-title">
+                <p>EVENT ATTENDANCE & QR SCANNER</p>
+            </div>
+
+            <!-- Stats summary cards -->
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <span class="material-icons-outlined">fact_check</span>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="statTotalRecords">0</h3>
+                        <span>Total Attendance Logs</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <span class="material-icons-outlined">group</span>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="statTotalStudents">0</h3>
+                        <span>Students Checked In</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon purple">
+                        <span class="material-icons-outlined">event_available</span>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="statTotalEvents">0</h3>
+                        <span>Events with Attendees</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search and Filters -->
+            <div class="attendance-controls">
+                <div class="controls-left">
+                    <div class="search-wrapper">
+                        <span class="material-icons-outlined search-icon">search</span>
+                        <input type="text" id="attendanceSearch" placeholder="Search by Student ID, Name, Event..." class="attendance-search" />
+                    </div>
+                    <select id="eventFilter" class="filter-select">
+                        <option value="">All My Events</option>
+                    </select>
+                    <button id="resetFiltersBtn" class="filter-reset-btn" title="Reset Filters">
+                        <span class="material-icons-outlined">restart_alt</span> Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Action Buttons Row (always visible, full-width on mobile) -->
+            <div class="attendance-action-btns">
+                <button id="openScannerBtn" class="scan-qr-btn">
+                    <span class="material-icons-outlined">qr_code_scanner</span> Scan QR Attendance
+                </button>
+                <button id="exportCsvBtn" class="export-btn">
+                    <span class="material-icons-outlined">file_download</span> Export CSV
+                </button>
+            </div>
+
+            <!-- Attendance Table -->
+            <div class="card">
+                <div class="table-responsive">
+                    <table class="attendance-table">
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Student Name</th>
+                                <th>Course & Year</th>
+                                <th>Event Name</th>
+                                <th>Check-In Time</th>
+                                <th>Role</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceTableBody">
+                            <tr>
+                                <td colspan="6" style="text-align:center; padding: 40px; color: var(--text-secondary);">
+                                    Loading attendance records...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+        <!---END MAIN-->
+
+    </div>
+
+    <!-- Live QR Attendance Scanner Modal -->
+    <div id="scannerModal" class="modal-overlay">
+        <div class="modal-content scanner-modal-content">
+            <div class="modal-header">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span class="material-icons-outlined" style="color: var(--accent-blue); font-size: 26px;">qr_code_scanner</span>
+                    <h3 style="font-size: 18px; margin: 0; font-weight: 700;">Live Attendance Scanner</h3>
+                </div>
+                <button class="modal-close" id="closeScannerBtn">&times;</button>
+            </div>
+            <div class="modal-body" style="padding: 16px 20px 20px 20px; display: flex; flex-direction: column; gap: 14px;">
+                <!-- Event Selector for check-in -->
+                <div class="scanner-event-select-wrap">
+                    <label for="scannerEventSelect" style="display: flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 600;">
+                        <span class="material-icons-outlined" style="font-size: 16px; color: var(--accent-blue);">event_available</span>
+                        <span>Target Event (Select your event to mark attendance):</span>
+                    </label>
+                    <select id="scannerEventSelect" class="filter-select" style="width: 100%; max-width: none; margin-top: 6px; font-weight: 500;">
+                        <option value="">-- Choose Event to Check Into --</option>
+                    </select>
+                </div>
+
+                <!-- Camera Viewfinder -->
+                <div class="scanner-camera-box">
+                    <div id="qr-reader" style="width: 100%; border-radius: 14px; overflow: hidden;"></div>
+                    <!-- Custom scan reticle — replaces the html5-qrcode white rectangle -->
+                    <div class="scan-reticle" aria-hidden="true">
+                        <span class="reticle-corner tl"></span>
+                        <span class="reticle-corner tr"></span>
+                        <span class="reticle-corner bl"></span>
+                        <span class="reticle-corner br"></span>
+                    </div>
+
+                    <div id="scannerStatusText" class="scanner-status" style="margin-top: 8px;">
+                        Point camera at student QR code
+                    </div>
+                </div>
+
+                <!-- Live Scan Result Feedback Banner -->
+                <div id="scannerFeedback" class="scanner-feedback-box" style="display: none;">
+                    <div class="feedback-icon-wrap" id="feedbackIconWrap">
+                        <span class="material-icons-outlined" id="feedbackIcon">check_circle</span>
+                    </div>
+                    <div class="feedback-details">
+                        <h4 id="feedbackTitle">Attendance Recorded</h4>
+                        <p id="feedbackMessage">Student check-in completed successfully.</p>
+                    </div>
+                </div>
+
+                <!-- Manual input fallback -->
+                <div class="manual-checkin-wrap">
+                    <div class="manual-input-row" style="display: flex; gap: 8px; width: 100%;">
+                        <div style="position: relative; flex: 1;">
+                            <span class="material-icons-outlined" style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 19px; color: #94a3b8; pointer-events: none;">badge</span>
+                            <input type="text" id="manualStudentID" placeholder="Or enter Student ID manually" class="attendance-search" style="width: 100%; padding-left: 38px; height: 44px; box-sizing: border-box; font-size: 13.5px;">
+                        </div>
+                        <button id="manualCheckinBtn" class="view-btn" style="padding: 0 20px; height: 44px; font-weight: 600; font-size: 14px; white-space: nowrap; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;">
+                            <span class="material-icons-outlined" style="font-size: 18px;">check</span> Mark
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/assets/js/api-config.js"></script>
+    <script src="https://unpkg.com/html5-qrcode"></script>
+    <script src="/assets/js/sweetalert.min.js"></script>
+    <script src="/assets/js/organizer-auth.js?v=10"></script>
+    <script src="/assets/js/organizer-attendance.js?v=9"></script>
+</body>
+</html>

@@ -1,0 +1,615 @@
+/* ===================================
+   PORTIFY ADMIN - GLOBAL HEADER BAR & COMMAND PALETTE
+   Universal Top Bar, Search & Notifications (Mobile-First)
+   =================================== */
+
+/* Header Action Controls */
+.header-actions-container {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+}
+
+.header-search-trigger {
+    display: none;
+    align-items: center;
+    gap: 6px;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 13px;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    user-select: none;
+    height: 36px;
+}
+
+.header-search-trigger:hover {
+    background: #e2e8f0;
+    color: #1e293b;
+}
+
+.header-search-kbd {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: #475569;
+}
+
+.header-icon-btn {
+    position: relative;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.header-icon-btn:hover {
+    background: #f8fafc;
+    color: #1e3a5f;
+}
+
+.notif-badge-count {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: #ef4444;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 1px 4px;
+    border-radius: 10px;
+    min-width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+}
+
+/* Command Palette Modal */
+.cmd-palette-backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    z-index: 99999;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 8vh;
+}
+
+.cmd-palette-backdrop.active {
+    display: flex;
+}
+
+.cmd-palette-modal {
+    width: 100%;
+    max-width: 600px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    max-height: 80vh;
+}
+
+.cmd-input-container {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid #e2e8f0;
+    gap: 10px;
+}
+
+.cmd-input-container .material-icons-outlined {
+    font-size: 22px;
+    color: #64748b;
+}
+
+.cmd-search-input {
+    flex: 1;
+    border: none !important;
+    outline: none !important;
+    font-size: 15px;
+    color: #1e293b;
+    background: transparent !important;
+    font-family: inherit;
+}
+
+.cmd-results-list {
+    overflow-y: auto;
+    padding: 8px;
+    max-height: 60vh;
+}
+
+.cmd-group-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #94a3b8;
+    padding: 8px 12px 4px;
+    letter-spacing: 0.5px;
+}
+
+.cmd-result-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 9px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #1e293b;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+
+.cmd-result-item:hover,
+.cmd-result-item.selected {
+    background: #f1f5f9;
+}
+
+.cmd-result-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.cmd-result-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.cmd-result-title {
+    font-size: 13.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cmd-result-meta {
+    font-size: 12px;
+    color: #64748b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Notification Dropdown */
+.notif-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 45px;
+    right: 0;
+    width: 300px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    border: 1px solid #e2e8f0;
+    z-index: 10000;
+    overflow: hidden;
+}
+
+.notif-dropdown-menu.active {
+    display: block;
+}
+
+.notif-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.notif-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    text-decoration: none;
+    color: #1e293b;
+    border-bottom: 1px solid #f1f5f9;
+    transition: background 0.15s;
+}
+
+.notif-item:hover {
+    background: #f8fafc;
+}
+
+/* ===================================
+   RESPONSIVE DESIGN (MOBILE ADAPTATION)
+   =================================== */
+@media screen and (max-width: 768px) {
+    .header {
+        padding: 0 12px !important;
+        height: 60px !important;
+    }
+
+    .header-actions-container {
+        gap: 6px !important;
+    }
+
+    /* Search trigger: hide on mobile */
+    .header-search-trigger {
+        display: none !important;
+    }
+
+    .header-search-kbd,
+    .header-search-text {
+        display: none !important;
+    }
+
+    .header-search-trigger .material-icons-outlined {
+        font-size: 20px !important;
+        margin: 0 !important;
+    }
+
+    /* Notification Bell & Dropdown */
+    .header-notif-btn {
+        width: 38px !important;
+        height: 38px !important;
+        min-width: 38px !important;
+        min-height: 38px !important;
+        border-radius: 8px !important;
+    }
+
+    .notif-dropdown-menu {
+        position: fixed !important;
+        top: 66px !important;
+        left: 10px !important;
+        right: 10px !important;
+        width: auto !important;
+        max-width: calc(100vw - 20px) !important;
+        max-height: 75vh !important;
+        border-radius: 12px !important;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2) !important;
+        z-index: 1100 !important;
+    }
+
+    .notif-body {
+        max-height: 52vh !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    /* Command Palette Modal on mobile */
+    .cmd-palette-backdrop {
+        padding-top: 15px !important;
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+        align-items: flex-start !important;
+    }
+
+    .cmd-palette-modal {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 85vh !important;
+        border-radius: 12px !important;
+    }
+
+    .cmd-palette-input {
+        font-size: 16px !important; /* Prevents auto-zoom on iOS */
+    }
+
+    /* Generic Controls Toolbar Mobile Stacking (Organizer, Users, Events, Certs, Attendance) */
+    .event-controls,
+    .attendance-controls {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        gap: 10px !important;
+        box-sizing: border-box !important;
+    }
+
+    .event-controls .controls-left,
+    .attendance-controls .controls-left {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        gap: 8px !important;
+    }
+
+    .event-controls .controls-left .search-wrapper,
+    .attendance-controls .controls-left .search-wrapper,
+    .search-wrapper {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .event-controls .controls-left input,
+    .attendance-controls .controls-left input,
+    .search-wrapper input,
+    .event-search,
+    .user-search,
+    .attendance-search {
+        width: 100% !important;
+        box-sizing: border-box !important;
+        min-height: 42px !important;
+        font-size: 14px !important;
+    }
+
+    /* Select and filter controls full width on mobile with compact standard height */
+    .event-controls .controls-left select,
+    .event-controls .controls-left .filter-select,
+    .event-controls select,
+    .filter-select,
+    .event-filter-select,
+    #filterOrgStatus {
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        height: 42px !important;
+        min-height: 42px !important;
+        max-height: 42px !important;
+        padding: 8px 14px !important;
+        font-size: 13.5px !important;
+        line-height: 1.4 !important;
+        background-color: #ffffff !important;
+    }
+
+    .event-controls .controls-right,
+    .attendance-controls .controls-right {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        width: 100% !important;
+        gap: 8px !important;
+    }
+
+    .event-controls .controls-right button,
+    .event-controls .controls-right .add-admin-btn,
+    .attendance-controls .controls-right button,
+    .add-admin-btn,
+    .export-btn,
+    .export-csv-btn {
+        width: 100% !important;
+        justify-content: center !important;
+        min-height: 44px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* ========================================================
+       OPTION A: FLOATING BOTTOM ACTION DOCK (MOBILE ≤ 768px)
+       ======================================================== */
+    #batchActionBar,
+    .batch-action-bar {
+        position: fixed !important;
+        bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important; /* Floats above mobile bottom nav bar */
+        left: 12px !important;
+        right: 12px !important;
+        width: auto !important;
+        max-width: 520px !important;
+        margin: 0 auto !important;
+        background: #0f172a !important; /* Sleek dark slate dock */
+        color: #ffffff !important;
+        border-radius: 16px !important;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1) !important;
+        padding: 10px 14px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        z-index: 1040 !important;
+        animation: floatDockIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+
+    @keyframes floatDockIn {
+        from {
+            opacity: 0;
+            transform: translateY(24px) scale(0.96);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .batch-left-info {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        width: 100% !important;
+        padding-bottom: 2px !important;
+    }
+
+    .batch-count-pill {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        background: rgba(16, 185, 129, 0.16) !important;
+        color: #34d399 !important;
+        border: 1px solid rgba(16, 185, 129, 0.3) !important;
+        padding: 4px 10px !important;
+        border-radius: 20px !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+    }
+
+    .batch-clear-btn {
+        background: rgba(255, 255, 255, 0.08) !important;
+        border: 1px solid rgba(255, 255, 255, 0.12) !important;
+        color: #94a3b8 !important;
+        border-radius: 8px !important;
+        padding: 6px 12px !important;
+        font-size: 12px !important;
+        font-weight: 500 !important;
+        cursor: pointer !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 4px !important;
+        transition: all 0.15s ease !important;
+    }
+
+    .batch-clear-btn:hover {
+        background: rgba(255, 255, 255, 0.16) !important;
+        color: #f8fafc !important;
+    }
+
+    .batch-btn-group {
+        display: flex !important;
+        gap: 8px !important;
+        width: 100% !important;
+    }
+
+    .batch-approve-btn {
+        flex: 1 !important;
+        background: #10b981 !important;
+        color: #ffffff !important;
+        border: none !important;
+        border-radius: 10px !important;
+        padding: 10px 14px !important;
+        font-size: 13.5px !important;
+        font-weight: 600 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 6px !important;
+        cursor: pointer !important;
+        box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3) !important;
+        min-height: 44px !important;
+        transition: all 0.15s ease !important;
+    }
+
+    .batch-approve-btn:active {
+        transform: scale(0.98) !important;
+        background: #059669 !important;
+    }
+
+    .batch-reject-btn {
+        flex: 1 !important;
+        background: #ef4444 !important;
+        color: #ffffff !important;
+        border: none !important;
+        border-radius: 10px !important;
+        padding: 10px 14px !important;
+        font-size: 13.5px !important;
+        font-weight: 600 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 6px !important;
+        cursor: pointer !important;
+        box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3) !important;
+        min-height: 44px !important;
+        transition: all 0.15s ease !important;
+    }
+
+    .batch-reject-btn:active {
+        transform: scale(0.98) !important;
+        background: #dc2626 !important;
+    }
+}
+
+/* ========================================================
+   DESKTOP BATCH ACTION BAR STYLES (> 768px)
+   ======================================================== */
+@media screen and (min-width: 769px) {
+    #batchActionBar,
+    .batch-action-bar {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: #f8fafc;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 6px 14px;
+    }
+
+    .batch-left-info {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .batch-count-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #166534;
+        background: #dcfce7;
+        padding: 3px 8px;
+        border-radius: 12px;
+    }
+
+    .batch-clear-btn {
+        background: transparent;
+        border: none;
+        color: #64748b;
+        cursor: pointer;
+        font-size: 12.5px;
+        display: inline-flex;
+        align-items: center;
+        gap: 2px;
+        text-decoration: underline;
+    }
+
+    .batch-clear-btn:hover {
+        color: #0f172a;
+    }
+
+    .batch-btn-group {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .batch-approve-btn {
+        background-color: #10b981;
+        color: white;
+        border: none;
+        padding: 7px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 12.5px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .batch-reject-btn {
+        background-color: #ef4444;
+        color: white;
+        border: none;
+        padding: 7px 12px;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 12.5px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+}

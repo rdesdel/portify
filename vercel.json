@@ -1,0 +1,34 @@
+{
+  "rewrites": [
+    { "source": "/",                        "destination": "/views/app-init.html" },
+    { "source": "/app",                     "destination": "/views/app-init.html" },
+    { "source": "/home",                    "destination": "/views/landing.html" },
+    { "source": "/login",                   "destination": "/views/auth/login.html" },
+    { "source": "/register",                "destination": "/views/auth/register.html" },
+    { "source": "/events",                  "destination": "/views/events.html" },
+    { "source": "/upload",                  "destination": "/views/upload.html" },
+    { "source": "/portfolio",               "destination": "/views/portfolio.html" },
+    { "source": "/profile",                 "destination": "/views/profile.html" },
+
+    { "source": "/auth/login",              "destination": "/views/auth/login.html" },
+    { "source": "/auth/register",           "destination": "/views/auth/register.html" },
+    { "source": "/auth/admin-login",        "destination": "/views/auth/admin-login.html" },
+    { "source": "/auth/organizer-login",    "destination": "/views/auth/organizer-login.html" },
+
+    { "source": "/organizer",               "destination": "/views/organizer/dashboard.html" },
+    { "source": "/organizer/dashboard",     "destination": "/views/organizer/dashboard.html" },
+    { "source": "/organizer/events",        "destination": "/views/organizer/my-events.html" },
+    { "source": "/organizer/attendance",    "destination": "/views/organizer/attendance.html" },
+    { "source": "/organizer/settings",      "destination": "/views/organizer/settings.html" },
+
+    { "source": "/admin",                   "destination": "/views/admin/dashboard.html" },
+    { "source": "/admin/login",             "destination": "/views/auth/admin-login.html" },
+    { "source": "/admin/dashboard",         "destination": "/views/admin/dashboard.html" },
+    { "source": "/admin/users",             "destination": "/views/admin/user-management.html" },
+    { "source": "/admin/organizers",        "destination": "/views/admin/organizer-management.html" },
+    { "source": "/admin/certificates",      "destination": "/views/admin/certificate-management.html" },
+    { "source": "/admin/events",            "destination": "/views/admin/event-management.html" },
+    { "source": "/admin/attendance",        "destination": "/views/admin/attendance-management.html" },
+    { "source": "/admin/settings",          "destination": "/views/admin/settings.html" }
+  ]
+}

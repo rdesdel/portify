@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Portal Login | PORTIFY</title>
+    <!-- Remix Icons & Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="/assets/css/auth.css?v=2.0">
+    <script src="/assets/js/supabase.min.js"></script>
+    <script src="/assets/js/supabase-config.js"></script>
+</head>
+<body>
+    <!-- Back to Portal Home Link -->
+    <a href="/" class="auth_return_home" title="Return to Portify Home">
+        <i class="ri-arrow-left-line"></i> Back to Home
+    </a>
+
+    <!-- Admin Login Card -->
+    <div class="auth_card">
+        <div class="auth_header">
+            <a href="/" class="auth_logo">PORTIFY<span>•</span></a>
+            <h1 class="auth_title">Admin Management</h1>
+            <p class="auth_subtitle">Restricted access portal for university administrators</p>
+        </div>
+
+        <div id="session-timeout-banner" style="display: none; background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; font-size: 13px; color: #92400e; display: flex; align-items: center; gap: 8px;">
+            <i class="ri-time-line" style="font-size: 18px; color: #d97706; flex-shrink: 0;"></i>
+            <span>Your session timed out due to inactivity. Please sign in again.</span>
+        </div>
+
+        <form id="admin-form-input" class="auth_form">
+            <div class="form_field">
+                <label for="adminID"><i class="ri-shield-keyhole-line"></i> Administrator ID</label>
+                <div class="form_input_wrapper">
+                    <input type="text" id="adminID" placeholder="e.g. ADM-001" required>
+                    <i class="ri-shield-user-line field_icon"></i>
+                </div>
+            </div>
+
+            <div class="form_field">
+                <label for="pass"><i class="ri-lock-2-line"></i> Master Password</label>
+                <div class="form_input_wrapper">
+                    <input type="password" id="pass" placeholder="Enter administrative password" required>
+                    <button type="button" class="password_toggle_btn" id="toggle-admin-pass" aria-label="Toggle password">
+                        <i class="ri-eye-line" id="toggle-admin-icon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="auth_submit_btn" id="admin-login-btn">
+                <span>Sign In as Admin</span>
+                <i class="ri-login-circle-line"></i>
+            </button>
+
+            <div class="auth_role_switch" style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
+                <a href="/auth/login">
+                    <i class="ri-user-line"></i>
+                    <span>Student Login</span>
+                </a>
+                <a href="/auth/organizer-login">
+                    <i class="ri-calendar-event-line"></i>
+                    <span>Organizer Login</span>
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/assets/js/sweetalert.min.js"></script>
+    <script src="/assets/js/offline-auth.js"></script>
+    <script src="/assets/js/admin-login.js?v=3" defer></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const toggleBtn = document.getElementById("toggle-admin-pass");
+            const passInput = document.getElementById("pass");
+            const icon = document.getElementById("toggle-admin-icon");
+
+            if (toggleBtn && passInput) {
+                toggleBtn.addEventListener("click", function () {
+                    const isPassword = passInput.type === "password";
+                    passInput.type = isPassword ? "text" : "password";
+                    icon.className = isPassword ? "ri-eye-off-line" : "ri-eye-line";
+                });
+            }
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const banner = document.getElementById("session-timeout-banner");
+            if (urlParams.get("timeout") === "1" && banner) {
+                banner.style.display = "flex";
+            } else if (banner) {
+                banner.style.display = "none";
+            }
+        });
+    </script>
+</body>
+</html>

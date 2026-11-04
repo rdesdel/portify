@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1E3A5F">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Portify">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    <link rel="stylesheet" href="/assets/css/landing.css?v=2">
+    <link rel="stylesheet" href="/assets/css/events.css?v=5">
+    <link rel="stylesheet" href="/assets/css/navbar.css?v=3.0">
+    <title>Student Portfolio - Events</title>
+    <script src="/assets/js/supabase.min.js"></script>
+    <script src="/assets/js/supabase-config.js"></script>
+</head>
+<body>
+    <nav>   
+        <div class="nav_header">
+            <div class="nav_logo"> 
+                <a href="/" class="logo">PORTIFY•</a>
+            </div>
+            <div class="nav_menu_btn" id="menu-btn">
+                <i class="ri-menu-line"></i>
+            </div>
+        </div>
+        <ul class="nav_links" id="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/upload">Upload Certificates</a></li>
+            <li><a href="/portfolio">Portfolio</a></li>
+            <li><a href="/events" class="active">Events</a></li>
+            <li><a href="/profile">Profile</a></li>
+        </ul>
+        <div class="nav_btns">
+            <div class="login-btn">
+                <a href="/login"><button class="btn">LOGIN</button></a>
+            </div>
+            <div class="user-profile">
+                <span id="username-display"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section_container" id="events">
+        <h2 class="section_header">Upcoming Events</h2>
+        <p class="section_description">
+            Explore and participate in our exciting events to enhance your skills and network
+        </p>
+        
+        <div class="event-tabs">
+            <div class="event-tab active" data-tab="upcoming">Upcoming</div>
+            <div class="event-tab" data-tab="ongoing">Ongoing</div>
+            <div class="event-tab" data-tab="concluded">Concluded</div>
+        </div>
+        
+        <div class="event-cards-container active" id="upcoming-events">
+            <div class="loading">Loading upcoming events...</div>
+        </div>
+        
+        <div class="event-cards-container" id="ongoing-events">
+            <div class="loading">Loading ongoing events...</div>
+        </div>
+        
+        <div class="event-cards-container" id="concluded-events">
+            <div class="loading">Loading concluded events...</div>
+        </div>
+    </section>
+
+    <!-- Event Details Modal -->
+    <div class="event-details-modal" id="event-modal">
+        <div class="modal-content">
+            <span class="modal-close" onclick="closeModal()">&times;</span>
+            <img src="" alt="Event Image" class="modal-image" id="modal-image">
+            <div class="modal-body-content">
+                <h2 class="modal-title" id="modal-title">Event Title</h2>
+                <div class="modal-meta">
+                    <div class="modal-meta-item">
+                        <i class="ri-calendar-line"></i>
+                        <span id="modal-date">June 15-17, 2023</span>
+                    </div>
+                    <div class="modal-meta-item">
+                        <i class="ri-time-line"></i>
+                        <span id="modal-time">10:00 AM - 4:00 PM</span>
+                    </div>
+                    <div class="modal-meta-item">
+                        <i class="ri-map-pin-line"></i>
+                        <span id="modal-location">Online / Campus Hall A</span>
+                    </div>
+                    <div class="modal-meta-item">
+                        <i class="ri-user-line"></i>
+                        <span id="modal-speaker">Prof. John Smith</span>
+                    </div>
+                </div>
+                <div class="modal-description" id="modal-description">
+                    Detailed event description will appear here...
+                </div>
+                <div class="modal-actions">
+                    <button class="btn secondary" onclick="closeModal()">Close</button>
+                    <button class="btn primary" id="modal-primary-btn">Reserve Spot</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="event-details-modal" id="attendance-modal">
+        <div class="modal-content attendance-confirmation">
+            <span class="modal-close" onclick="closeAttendanceModal()">&times;</span>
+            <div class="attendance-icon">
+                <i class="ri-calendar-check-line"></i>
+            </div>
+            <h2 class="modal-title">Mark Attendance</h2>
+            <p class="attendance-message">
+                Are you sure you want to mark attendance for <strong id="attendance-event-name">this event</strong>?
+            </p>
+            <div class="modal-actions attendance-actions">
+                <button class="btn secondary" onclick="closeAttendanceModal()">Cancel</button>
+                <button class="btn primary" id="confirm-attendance-btn">Confirm</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="event-details-modal" id="status-modal">
+        <div class="modal-content status-modal-content">
+            <span class="modal-close" onclick="closeStatusModal()">&times;</span>
+            <div class="status-modal-icon" id="status-modal-icon">
+                <i class="ri-information-line"></i>
+            </div>
+            <h2 class="modal-title" id="status-modal-title">Notice</h2>
+            <p class="status-modal-message" id="status-modal-message">Message</p>
+            <div class="modal-actions attendance-actions">
+                <button class="btn primary" id="status-modal-ok-btn">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <div class="section_container footer_container">
+            <div class="footer_col">
+                <div class="footer_logo">
+                    <a href="#" class="logo">PORTIFY•</a>
+                </div>
+                <p>
+                    Explore the seamless way to manage your academic journey with PORTIFY.This platform allows students to track their achievements, 
+                    upload and verify certificates, and stay updated with upcoming events.
+                </p>
+                <ul class="footer_socials">
+                    <li>
+                        <a href="#"><i class="ri-facebook-fill"></i></a>
+                    </li>
+                    <li>
+                        <a href="#"><i class="ri-instagram-line"></i></a>
+                    </li>
+                    <li>
+                        <a href="#"><i class="ri-youtube-line"></i></a>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer_col">
+                <h4>Quick Links</h4>
+                <ul class="footer_links">
+                    <li><a href="../Landing_Page/IndexLanding.html">Home</a></li>
+                    <li><a href="../Upload_Page/UploadIndex.html">Upload Certificates</a></li>
+                    <li><a href="../Portfolio_Page/PortfolioIndex.html">Portfolio</a></li>
+                    <li><a href="Event.html">Events</a></li>
+                </ul>
+            </div>
+            <div class="footer_col">
+                <h4>Contact Us</h4>
+                <ul class="footer_links">
+                    <li>
+                        <a href="#">
+                            <span><i class="ri-phone-fill"></i></span> 09123456789
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <span><i class="ri-record-mail-line"></i></span> info@portify
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <span><i class="ri-map-pin-2-fill"></i></span> Carlos Hilado Memorial State University
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer_col">
+                <h4>Stay Informed</h4>
+                <form action="/">
+                    <input type="text" placeholder="Enter your email">
+                    <button class="btn">Get Notified</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer_bar">
+            Copyright Â© 2025 PORTIFY. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Digital QR Attendance Pass Modal -->
+    <div class="event-details-modal" id="qr-ticket-modal">
+        <div class="modal-content qr-ticket-modal-content">
+            <span class="modal-close" onclick="closeQrModal()">&times;</span>
+            <div class="ticket-header">
+                <div class="ticket-badge">OFFICIAL EVENT PASS</div>
+                <h3 id="qr-event-title" class="ticket-event-title">Event Title</h3>
+                <p id="qr-event-meta" class="ticket-event-meta"><i class="ri-calendar-line"></i> Date &bull; <i class="ri-map-pin-line"></i> Venue</p>
+            </div>
+            
+            <div class="ticket-divider">
+                <span class="notch left"></span>
+                <span class="notch right"></span>
+            </div>
+
+            <div class="ticket-body">
+                <div class="ticket-student-info">
+                    <div class="student-label">Attendee</div>
+                    <div id="qr-student-name" class="student-name">Student Name</div>
+                    <div id="qr-student-id" class="student-id">ID: 0000-0000</div>
+                </div>
+
+                <div class="qr-code-wrapper">
+                    <div id="qrcode-container" class="qrcode-box"></div>
+                    <p class="qr-instructions">Present this QR code to the event coordinator/admin at the venue entrance to verify your attendance.</p>
+                </div>
+            </div>
+
+            <div class="ticket-footer-action">
+                <button class="btn-close-pass" onclick="closeQrModal()">Close Pass</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/assets/js/api-config.js"></script>
+    <script src="https://unpkg.com/scrollreveal"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="/assets/js/offline-sync.js?v=1"></script>
+    <script src="/assets/js/landing.js?v=3.4"></script>
+    <script src="/assets/js/events.js?v=7"></script>
+</body>
+</html>

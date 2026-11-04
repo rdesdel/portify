@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en"> 
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Event Management | PORTIFY</title>
+
+        
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+        
+        <!--CSS -->
+        <link rel="stylesheet" href="/assets/css/admin-events.css?v=16">
+        <link rel="stylesheet" href="/assets/css/admin-bottom-nav.css?v=9">
+        <link rel="stylesheet" href="/assets/css/admin-toast.css?v=1">
+        <link rel="stylesheet" href="/assets/css/admin-theme-bar.css?v=5">
+    </head>
+    <body>
+        <div class="grid-container">
+
+            <!---HEADER-->
+            <header class="header">
+    <script src="/assets/js/supabase.min.js"></script>
+    <script src="/assets/js/supabase-config.js"></script>
+                <div class="menu-icon" onclick="openSidebar()">
+                    <span class="material-icons-outlined">menu</span>
+                </div>
+            </header>
+            <!---END HEADER-->
+
+            <!---SIDEBAR-->
+            <aside id="sidebar">
+                <div class="sidebar-title">
+                    <div class="sidebar-brand">
+                        PORTIFY•
+                    </div>
+                  <span class="material-icons-outlined"  onclick="closeSidebar()">close</span>
+                </div>
+
+                <ul class="sidebar-list">
+                    <li class="sidebar-list-item">
+                        <a href="/admin/dashboard" style="text-decoration: none; color: inherit;">
+                        <span class="material-icons-outlined">space_dashboard</span> Dashboard
+                        </a>
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/admin/users" style="text-decoration: none; color: inherit;">
+                            <span class="material-icons-outlined">people</span> User Management
+                          </a>
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/admin/organizers" style="text-decoration: none; color: inherit;">
+                            <span class="material-icons-outlined">badge</span> Organizer Management
+                        </a>
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/admin/certificates" style="text-decoration: none; color: inherit;">
+                        <span class="material-icons-outlined">description</span> Certificate Management
+                        </a>
+                    </li>
+                    <li class="sidebar-list-item active">
+                        <span class="material-icons-outlined">event</span> Event Management
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/admin/attendance" style="text-decoration: none; color: inherit;">
+                        <span class="material-icons-outlined">fact_check</span> Attendance Management
+                        </a>
+                    </li>
+
+
+                    <li class="sidebar-list-item">
+                        <a href="/admin/settings" style="text-decoration: none; color: inherit;">
+                        <span class="material-icons-outlined">settings</span> Account Settings
+                        </a>
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/auth/admin-login" style="text-decoration: none; color: inherit;">
+                            <span class="material-icons-outlined">logout</span> Logout
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+            <!---END SIDEBAR-->
+
+            <!---MAIN-->
+            <main class="main-container">
+                <div class="main-title">
+                  <p class="font-weight-bold">EVENT MANAGEMENT</p>
+                </div>
+
+                <div class="event-controls">
+                    <div class="search-wrapper">
+                      <span class="material-icons-outlined search-icon">search</span>
+                      <input type="text" placeholder="Search events..." class="event-search" />
+                    </div>
+                    <div class="event-filter-group">
+                      <select id="filterEventStatus" class="event-filter-select">
+                        <option value="">All Statuses</option>
+                        <option value="upcoming">Upcoming</option>
+                        <option value="active">Active / Ongoing</option>
+                        <option value="inactive">Concluded / Inactive</option>
+                      </select>
+                      <select id="filterEventOrg" class="event-filter-select">
+                        <option value="">All Organizers</option>
+                      </select>
+                      <input type="date" id="filterEventDate" class="event-filter-date" title="Filter by Event Date" />
+                      <button type="button" id="resetEventFiltersBtn" class="event-filter-reset-btn" title="Reset Filters">
+                        <span class="material-icons-outlined">restart_alt</span> Reset
+                      </button>
+                    </div>
+                  </div>
+                  
+              
+                <div class="charts-card">
+                  <p class="chart-title">ALL EVENTS</p>
+                  <div class="table-container">
+                    <table class="event-table">
+                      <thead>
+                        <tr>
+                            <th>Event Id</th>
+                            <th>Title</th>
+                            <th>Venue</th>
+                            <th>Date</th>
+                            <th>Organizer</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody id="eventTableBody">
+                      </tbody>
+                    </table>
+                  </div>
+
+                  <!-- Event Pagination Controls -->
+                  <div class="table-pagination" id="eventPagination">
+                    <div class="pagination-info">
+                      Showing <span id="eventPaginationRange">0-0</span> of <span id="eventPaginationTotal">0</span> events
+                    </div>
+                    <div class="pagination-actions">
+                      <div class="page-size-selector">
+                        <label for="eventPageSize">Per page:</label>
+                        <select id="eventPageSize" class="page-size-select">
+                          <option value="10" selected>10</option>
+                          <option value="25">25</option>
+                          <option value="50">50</option>
+                        </select>
+                      </div>
+                      <div class="pagination-nav">
+                        <button type="button" class="page-nav-btn" id="eventPrevPage" title="Previous Page">
+                          <span class="material-icons-outlined">chevron_left</span>
+                        </button>
+                        <span class="page-number-indicator" id="eventPageIndicator">Page 1 of 1</span>
+                        <button type="button" class="page-nav-btn" id="eventNextPage" title="Next Page">
+                          <span class="material-icons-outlined">chevron_right</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- View Event Details Modal -->
+                <div id="viewEventModal" class="modal">
+                  <div class="modal-content view-event-modal-content">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 16px;">
+                      <h2 style="margin: 0; color: #1E3A5F; font-size: 1.25rem; display: flex; align-items: center; gap: 8px;">
+                        <span class="material-icons-outlined" style="color: #3b82f6;">event</span> Event Details
+                      </h2>
+                      <span class="close-btn" id="closeViewEventModal" style="cursor: pointer; font-size: 24px; color: #64748b;">&times;</span>
+                    </div>
+
+                    <!-- Event Banner Preview -->
+                    <div id="viewEventBannerContainer" style="display: none; margin-bottom: 16px; border-radius: 10px; overflow: hidden; max-height: 220px; background: #0f172a08; border: 1px solid #e2e8f0; text-align: center;">
+                      <img id="viewEventBanner" src="" alt="Event Banner" style="width: 100%; max-height: 220px; object-fit: cover;">
+                    </div>
+
+                    <!-- Metadata Grid -->
+                    <div class="modal-grid-2col" style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; margin-bottom: 16px;">
+                      <div>
+                        <span style="font-size: 11.5px; text-transform: uppercase; color: #64748b; font-weight: 600; display: block;">Event ID</span>
+                        <span id="viewEventId" style="font-size: 13.5px; color: #111827; font-weight: 600;">-</span>
+                      </div>
+                      <div>
+                        <span style="font-size: 11.5px; text-transform: uppercase; color: #64748b; font-weight: 600; display: block;">Status</span>
+                        <span id="viewEventStatus" style="font-size: 13.5px;">-</span>
+                      </div>
+                      <div style="grid-column: span 2;">
+                        <span style="font-size: 11.5px; text-transform: uppercase; color: #64748b; font-weight: 600; display: block;">Event Title</span>
+                        <span id="viewEventTitle" style="font-size: 14px; color: #111827; font-weight: 600;">-</span>
+                      </div>
+                      <div>
+                        <span style="font-size: 11.5px; text-transform: uppercase; color: #64748b; font-weight: 600; display: block;">Date</span>
+                        <span id="viewEventDate" style="font-size: 13.5px; color: #111827; font-weight: 500;">-</span>
+                      </div>
+                      <div>
+                        <span style="font-size: 11.5px; text-transform: uppercase; color: #64748b; font-weight: 600; display: block;">Venue</span>
+                        <span id="viewEventVenue" style="font-size: 13.5px; color: #111827; font-weight: 500;">-</span>
+                      </div>
+                      <div>
+                        <span style="font-size: 11.5px; text-transform: uppercase; color: #64748b; font-weight: 600; display: block;">Host Organization</span>
+                        <span id="viewEventOrg" style="font-size: 13.5px; color: #111827; font-weight: 500;">-</span>
+                      </div>
+                      <div>
+                        <span style="font-size: 11.5px; text-transform: uppercase; color: #64748b; font-weight: 600; display: block;">Organizer ID</span>
+                        <span id="viewEventOrganizerId" style="font-size: 13.5px; color: #111827; font-weight: 500;">-</span>
+                      </div>
+                    </div>
+
+                    <!-- Target Audience -->
+                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 12px 16px; margin-bottom: 16px;">
+                      <span style="font-size: 11.5px; text-transform: uppercase; color: #64748b; font-weight: 600; display: block; margin-bottom: 4px;">Target Audience</span>
+                      <div style="font-size: 13px; color: #334155;">
+                        <span id="viewEventTarget">All students</span>
+                      </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div style="margin-bottom: 16px;">
+                      <span style="font-size: 11.5px; text-transform: uppercase; color: #64748b; font-weight: 600; display: block; margin-bottom: 6px;">Description</span>
+                      <div id="viewEventDescription" style="font-size: 13.5px; color: #334155; line-height: 1.5; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; min-height: 60px; max-height: 150px; overflow-y: auto;">
+                        No description provided.
+                      </div>
+                    </div>
+
+                    <div style="display: flex; justify-content: flex-end; border-top: 1px solid #e2e8f0; padding-top: 14px;">
+                      <button type="button" class="action-btn" id="closeViewEventBtn" style="background-color: #1E3A5F; color: white; border: none; padding: 9px 20px; border-radius: 6px; cursor: pointer; font-weight: 500; font-size: 13.5px;">Close</button>
+                    </div>
+                  </div>
+                </div>
+
+</main>
+              
+            <!---END MAIN-->
+
+        </div>
+
+        <!-----SCRIPTS----->
+        <script src="/assets/js/api-config.js"></script>
+        <script src="/assets/js/admin-toast.js?v=1"></script>
+        <script src="/assets/js/admin-theme-bar.js?v=4"></script>
+        <script src="/assets/js/sweetalert.min.js"></script>
+        <script src="/assets/js/offline-sync.js?v=2"></script>
+        <script src="/assets/js/admin-auth.js?v=15"></script>
+        <!--JAVA SCRIPT-->
+        <script src="/assets/js/admin-dashboard.js?v=17"></script>
+    </body>
+</html>

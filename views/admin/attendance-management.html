@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en"> 
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Attendance Management | PORTIFY</title>
+        
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+        
+        <link rel="stylesheet" href="/assets/css/admin-attendance.css?v=30">
+        <link rel="stylesheet" href="/assets/css/admin-bottom-nav.css?v=9">
+        <link rel="stylesheet" href="/assets/css/admin-toast.css?v=1">
+        <link rel="stylesheet" href="/assets/css/admin-theme-bar.css?v=5">
+    </head>
+    <body>
+        <div class="grid-container">
+
+            <!---HEADER-->
+            <header class="header">
+    <script src="/assets/js/supabase.min.js"></script>
+    <script src="/assets/js/supabase-config.js"></script>
+                <div class="menu-icon" onclick="openSidebar()">
+                    <span class="material-icons-outlined">menu</span>
+                </div>
+            </header>
+            <!---END HEADER-->
+
+            <!---SIDEBAR-->
+            <aside id="sidebar">
+                <div class="sidebar-title">
+                    <div class="sidebar-brand">
+                        PORTIFY•
+                    </div>
+                    <span class="material-icons-outlined" onclick="closeSidebar()">close</span>
+                </div>
+
+                <ul class="sidebar-list">
+                    <li class="sidebar-list-item">
+                        <a href="/admin/dashboard">
+                            <span class="material-icons-outlined">space_dashboard</span> Dashboard
+                        </a>
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/admin/users">
+                            <span class="material-icons-outlined">people</span> User Management
+                        </a>
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/admin/organizers">
+                            <span class="material-icons-outlined">badge</span> Organizer Management
+                        </a>
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/admin/certificates">
+                            <span class="material-icons-outlined">description</span> Certificate Management
+                        </a>
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/admin/events">
+                            <span class="material-icons-outlined">event</span> Event Management
+                        </a>
+                    </li>
+                    <li class="sidebar-list-item active">
+                        <span class="material-icons-outlined">fact_check</span> Attendance Management
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/admin/settings">
+                            <span class="material-icons-outlined">settings</span> Account Settings
+                        </a>
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/auth/admin-login">
+                            <span class="material-icons-outlined">logout</span> Logout
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+            <!---END SIDEBAR-->
+
+            <!---MAIN-->
+            <main class="main-container">
+                <div class="main-title">
+                    <p>ATTENDANCE MANAGEMENT</p>
+                </div>
+
+                <!-- Stats summary cards -->
+                <div class="stats-cards">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <span class="material-icons-outlined">fact_check</span>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="statTotalRecords">0</h3>
+                            <span>Total Attendance Logs</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <span class="material-icons-outlined">group</span>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="statTotalStudents">0</h3>
+                            <span>Students Attended</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <span class="material-icons-outlined">event_available</span>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="statTotalEvents">0</h3>
+                            <span>Events with Attendees</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search and Filters -->
+                <div class="attendance-controls">
+                    <div class="controls-left">
+                        <div class="search-wrapper">
+                            <span class="material-icons-outlined search-icon">search</span>
+                            <input type="text" id="attendanceSearch" placeholder="Search by Student ID, Name, Course, Email..." class="attendance-search" />
+                        </div>
+                        <select id="eventFilter" class="filter-select">
+                            <option value="">All Events</option>
+                        </select>
+                        <button id="resetFiltersBtn" class="filter-reset-btn" title="Reset Filters">
+                            <span class="material-icons-outlined">restart_alt</span> Reset
+                        </button>
+                    </div>
+                    <div class="controls-right" style="display: flex; align-items: center; gap: 10px;">
+                        <button id="exportCsvBtn" class="export-btn">
+                            <span class="material-icons-outlined">file_download</span> Export CSV
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Attendance Table -->
+                <div class="card">
+                    <div class="table-responsive">
+                        <table class="attendance-table">
+                            <thead>
+                                <tr>
+                                    <th>Student ID</th>
+                                    <th>Student Name</th>
+                                    <th>Course & Year</th>
+                                    <th>Email</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendanceTableBody">
+                                <tr>
+                                    <td colspan="5" style="text-align:center; padding: 40px;">
+                                        Loading attendance records...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+            <!---END MAIN-->
+
+        </div>
+
+        <!-- Student Attendance Detail Modal -->
+        <div id="studentDetailModal" class="modal-overlay">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Student Attendance History</h3>
+                    <button class="modal-close" onclick="closeStudentModal()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="student-profile-header">
+                        <div>
+                            <h4 id="modalStudentName">-</h4>
+                            <p id="modalStudentDetails">-</p>
+                        </div>
+                        <span id="modalTotalEventsBadge" class="badge-role" style="font-size: 13px; padding: 6px 14px;">0 Events</span>
+                    </div>
+
+                    <h5 style="margin: 0 0 12px 0; font-size: 14px; color: var(--text-secondary); text-transform: uppercase;">Attended Events</h5>
+                    <div id="modalAttendanceList">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scripts -->
+        <script src="/assets/js/api-config.js"></script>
+        <script src="/assets/js/admin-toast.js?v=1"></script>
+        <script src="/assets/js/admin-theme-bar.js?v=4"></script>
+        <script src="/assets/js/offline-sync.js?v=2"></script>
+        <script src="/assets/js/admin-auth.js?v=15"></script>
+        <script src="/assets/js/admin-attendance.js?v=29"></script>
+    </body>
+</html>

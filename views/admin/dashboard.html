@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en"> 
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1.0">
+        <title>Dashboard | PORTIFY</title>
+
+        
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+        <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+        <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+        
+        <!--CSS -->
+        <link rel="stylesheet" href="/assets/css/admin-dashboard.css?v=11">
+        <link rel="stylesheet" href="/assets/css/admin-bottom-nav.css?v=9">
+        <link rel="stylesheet" href="/assets/css/admin-toast.css?v=1">
+        <link rel="stylesheet" href="/assets/css/admin-theme-bar.css?v=5">
+    </head>
+    <body>
+        <div class="grid-container">
+
+            <!---HEADER-->
+            <header class="header">
+    <script src="/assets/js/supabase.min.js"></script>
+    <script src="/assets/js/supabase-config.js"></script>
+                <div class="menu-icon" onclick="openSidebar()">
+                    <span class="material-icons-outlined">menu</span>
+                </div>
+            </header>
+            <!---END HEADER-->
+
+            <!---SIDEBAR-->
+            <aside id="sidebar">
+                <div class="sidebar-title">
+                    <div class="sidebar-brand">
+                        PORTIFY•
+                    </div>
+                  <span class="material-icons-outlined"  onclick="closeSidebar()">close</span>
+                </div>
+
+                <ul class="sidebar-list">
+                    <li class="sidebar-list-item active">
+                        <span class="material-icons-outlined">space_dashboard</span> Dashboard
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/admin/users" style="text-decoration: none; color: inherit;">
+                            <span class="material-icons-outlined">people</span> User Management
+                          </a>
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/admin/organizers" style="text-decoration: none; color: inherit;">
+                            <span class="material-icons-outlined">badge</span> Organizer Management
+                        </a>
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/admin/certificates" style="text-decoration: none; color: inherit;">
+                        <span class="material-icons-outlined">description</span> Certificate Management
+                        </a>
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/admin/events" style="text-decoration: none; color: inherit;">
+                        <span class="material-icons-outlined">event</span> Event Management
+                        </a>
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/admin/attendance" style="text-decoration: none; color: inherit;">
+                        <span class="material-icons-outlined">fact_check</span> Attendance Management
+                        </a>
+                    </li>
+
+
+                    <li class="sidebar-list-item">
+                        <a href="/admin/settings" style="text-decoration: none; color: inherit;">
+                        <span class="material-icons-outlined">settings</span> Account Settings
+                        </a>
+                    </li>
+                    <li class="sidebar-list-item">
+                        <a href="/auth/admin-login" style="text-decoration: none; color: inherit;">
+                            <span class="material-icons-outlined">logout</span> Logout
+                        </a>
+                    </li>
+                </ul>
+            </aside>
+            <!---END SIDEBAR-->
+
+            <!---MAIN-->
+            <main class="main-container">
+                <div class="main-title">
+                    <p class="font-weight-bold">DASHBOARD</p>
+                </div>
+
+                <div class="main-cards">
+
+                    <div class="card">
+                        <div class="card-inner">
+                            <p class="text-primary">TOTAL USERS</p>
+                            <span class="material-icons-outlined text-blue">person</span>
+                        </div>
+                        <span id="stat-total-users" class="text-primary font-weight-bold">—</span>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-inner">
+                            <p class="text-primary">CERTIFICATES UPLOADED</p>
+                            <span class="material-icons-outlined text-orange">workspace_premium</span>
+                        </div>
+                        <span id="stat-total-certs" class="text-primary font-weight-bold">—</span>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-inner">
+                            <p class="text-primary">UPCOMING EVENTS</p>
+                            <span class="material-icons-outlined text-green">calendar_today</span>
+                        </div>
+                        <span id="stat-upcoming-events" class="text-primary font-weight-bold">—</span>
+                    </div>
+
+                    <a href="/admin/certificates" class="card card-link" style="text-decoration: none; color: inherit;">
+                        <div class="card-inner">
+                            <p class="text-primary">PENDING CERTIFICATIONS</p>
+                            <span class="material-icons-outlined text-red">pending_actions</span>
+                        </div>
+                        <span id="stat-pending-certs" class="text-primary font-weight-bold">—</span>
+                    </a>
+
+                </div>
+
+                <!-- Quick Actions Grid -->
+                <div class="quick-actions-bar" style="margin: 0 0 20px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px;">
+                    <a href="/admin/certificates" style="text-decoration: none; display: flex; align-items: center; gap: 12px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; color: #1e293b; transition: all 0.2s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.05);" onmouseover="this.style.borderColor='#3b82f6'; this.style.transform='translateY(-2px)';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.transform='none';">
+                        <div style="width: 40px; height: 40px; border-radius: 8px; background: rgba(59, 130, 246, 0.1); color: #2563eb; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <span class="material-icons-outlined" style="font-size: 22px;">rate_review</span>
+                        </div>
+                        <div>
+                            <span style="display: block; font-size: 13.5px; font-weight: 600; color: #0f172a;">Review Certificates</span>
+                            <span style="font-size: 12px; color: #64748b;">Pending submissions</span>
+                        </div>
+                    </a>
+
+                    <a href="/admin/organizers" style="text-decoration: none; display: flex; align-items: center; gap: 12px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; color: #1e293b; transition: all 0.2s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.05);" onmouseover="this.style.borderColor='#10b981'; this.style.transform='translateY(-2px)';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.transform='none';">
+                        <div style="width: 40px; height: 40px; border-radius: 8px; background: rgba(16, 185, 129, 0.1); color: #059669; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <span class="material-icons-outlined" style="font-size: 22px;">person_add</span>
+                        </div>
+                        <div>
+                            <span style="display: block; font-size: 13.5px; font-weight: 600; color: #0f172a;">Manage Organizers</span>
+                            <span style="font-size: 12px; color: #64748b;">Add or suspend accounts</span>
+                        </div>
+                    </a>
+
+                    <a href="/admin/users" style="text-decoration: none; display: flex; align-items: center; gap: 12px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; color: #1e293b; transition: all 0.2s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.05);" onmouseover="this.style.borderColor='#f59e0b'; this.style.transform='translateY(-2px)';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.transform='none';">
+                        <div style="width: 40px; height: 40px; border-radius: 8px; background: rgba(245, 158, 11, 0.1); color: #d97706; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <span class="material-icons-outlined" style="font-size: 22px;">group</span>
+                        </div>
+                        <div>
+                            <span style="display: block; font-size: 13.5px; font-weight: 600; color: #0f172a;">Student Directory</span>
+                            <span style="font-size: 12px; color: #64748b;">Profiles & credentials</span>
+                        </div>
+                    </a>
+
+                    <a href="/admin/attendance" style="text-decoration: none; display: flex; align-items: center; gap: 12px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px 16px; color: #1e293b; transition: all 0.2s ease; box-shadow: 0 1px 3px rgba(0,0,0,0.05);" onmouseover="this.style.borderColor='#8b5cf6'; this.style.transform='translateY(-2px)';" onmouseout="this.style.borderColor='#e2e8f0'; this.style.transform='none';">
+                        <div style="width: 40px; height: 40px; border-radius: 8px; background: rgba(139, 92, 246, 0.1); color: #7c3aed; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                            <span class="material-icons-outlined" style="font-size: 22px;">download</span>
+                        </div>
+                        <div>
+                            <span style="display: block; font-size: 13.5px; font-weight: 600; color: #0f172a;">Export Attendance</span>
+                            <span style="font-size: 12px; color: #64748b;">Filtered CSV logs</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="filter-container" style="display: flex; justify-content: flex-end; margin-bottom: 15px; padding: 0 20px;">
+                    <select id="chart-period-filter" onchange="updateDashboardFilter()" style="padding: 8px; border-radius: 5px; border: 1px solid #ccc; font-family: 'Poppins', sans-serif;">
+                        <!-- Options will be dynamically populated by JavaScript -->
+                    </select>
+                </div>
+
+                <div class="charts" style="margin-bottom: 20px;">
+                    <div class="charts-card">
+                        <p class="chart-title">CERTIFICATE UPLOAD SUMMARY</p>
+                        <div id="bar-chart"></div>
+                    </div>
+
+                    <div class="charts-card">
+                        <p class="chart-title">CERTIFICATE APPROVAL & REJECTION SUMMARY</p>
+                        <div id="pie-chart"></div>
+                    </div>
+                </div>
+
+                <div class="charts" style="margin-bottom: 20px;">
+                    <div class="charts-card">
+                        <p class="chart-title">CERTIFICATES BY STUDENT COURSE</p>
+                        <div id="course-chart"></div>
+                    </div>
+
+                    <div class="charts-card">
+                        <p class="chart-title">EVENT PARTICIPATION & ATTENDANCE</p>
+                        <div id="area-chart"></div>
+                    </div>
+                </div>
+            </main>
+            <!---END MAIN-->
+
+        </div>
+
+        <!-----SCRIPTS----->
+        <!-----APEX CHARTS------->
+        <script src="/assets/js/api-config.js"></script>
+        <script src="/assets/js/admin-toast.js?v=1"></script>
+        <script src="/assets/js/admin-theme-bar.js?v=4"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/4.5.0/apexcharts.min.js" integrity="sha512-yMnvLee1a5S9nemgCoMth5YvOchnQMFMOSao/bH6SLAXZnauuHs1gd92DnE9+sVQ5aglei3LZDelg8LauSlWkw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+        <script src="/assets/js/offline-sync.js?v=2"></script>
+        <script src="/assets/js/admin-auth.js?v=15"></script>
+        <script src="/assets/js/admin-dashboard.js?v=23"></script>
+    </body>
+</html>

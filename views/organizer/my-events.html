@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Events | PORTIFY Organizer</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/assets/css/admin-events.css?v=18">
+    <link rel="stylesheet" href="/assets/css/admin-bottom-nav.css?v=8">
+
+    <style>
+    /* SweetAlert v2 mobile fix */
+    .swal-overlay { align-items: center !important; display: flex !important; justify-content: center !important; padding: 16px !important; box-sizing: border-box !important; }
+    .swal-modal { max-height: calc(100vh - 100px) !important; overflow-y: auto !important; margin: 0 !important; width: calc(100vw - 40px) !important; max-width: 400px !important; box-sizing: border-box !important; }
+    @media screen and (max-width: 576px) {
+        .swal-title { font-size: 20px !important; padding: 10px 12px !important; }
+        .swal-text { font-size: 14px !important; }
+        .swal-icon { width: 60px !important; height: 60px !important; margin: 16px auto 12px !important; }
+        .swal-footer { padding: 10px 12px !important; }
+        .swal-button { padding: 10px 20px !important; font-size: 14px !important; min-width: 90px !important; }
+    }
+
+    /* =============================================
+       MOBILE-FIRST layout ? no dependency on cached CSS.
+       Desktop restored at min-width: 993px.
+       ============================================= */
+    html { overflow-x: hidden; }
+    body { overflow-x: hidden; max-width: 100vw; }
+
+    .grid-container {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        grid-template-rows: 1fr !important;
+        grid-template-areas: "main" !important;
+        height: auto !important;
+        min-height: 100vh !important;
+        overflow: visible !important;
+        width: 100% !important;
+    }
+    #sidebar { display: none !important; }
+    .main-container {
+        grid-area: main !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        overflow-x: hidden !important;
+        overflow-y: visible !important;
+        padding: 20px 14px 110px 14px !important;
+    }
+    .header {
+        grid-area: header !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        padding: 0 14px !important;
+        height: 60px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 10px !important;
+    }
+    .header-left { min-width: 0; flex: 1 1 auto; overflow: hidden; }
+    .header-left > span { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; width: 100% !important; display: inline-flex !important; align-items: center !important; gap: 6px !important; font-size: 13px !important; }
+    .header-left > span > span:not(.material-icons-outlined) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1 1 auto; }
+    .header-right { flex: 0 0 auto !important; max-width: 140px !important; margin-left: 8px !important; }
+    .organizer-header-badge { max-width: 140px !important; overflow: hidden !important; white-space: nowrap !important; text-overflow: ellipsis !important; width: 100% !important; box-sizing: border-box !important; font-size: 11.5px !important; padding: 5px 8px !important; }
+
+    /* Events page specifics */
+    .event-controls { flex-direction: column !important; gap: 8px !important; width: 100% !important; }
+    .event-controls .event-search-input { width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; }
+    .add-event-btn { width: 100% !important; justify-content: center !important; box-sizing: border-box !important; }
+    .table-container { width: 100% !important; overflow-x: visible !important; }
+    .event-table { min-width: 0 !important; width: 100% !important; }
+    .charts-card { width: 100% !important; box-sizing: border-box !important; overflow: hidden !important; }
+    /* Empty state cell: always wrap and center */
+    .event-table td[colspan] {
+        white-space: normal !important;
+        word-break: break-word !important;
+        text-align: center !important;
+        padding: 30px 16px !important;
+        display: table-cell !important;
+        width: 100% !important;
+        font-size: 14px !important;
+    }
+
+    /* Desktop restore at >= 993px */
+    @media screen and (min-width: 993px) {
+        html, body { overflow-x: auto; max-width: none; }
+        .grid-container { grid-template-columns: 270px 1fr !important; grid-template-rows: 1fr !important; grid-template-areas: "sidebar main" !important; height: 100vh !important; overflow: hidden !important; }
+        #sidebar { display: block !important; }
+        .main-container { padding: 24px 28px 48px !important; overflow-y: auto !important; height: auto !important; }
+        .header { padding: 0 28px !important; height: 70px !important; }
+        .header-right { max-width: none !important; }
+        .organizer-header-badge { max-width: none !important; font-size: 0.85rem !important; padding: 6px 14px !important; }
+        .event-controls { flex-direction: row !important; }
+        .add-event-btn { width: auto !important; }
+        .event-table { min-width: 700px !important; }
+    }
+    /* MOBILE HEADER: hide page title, show only organizer name */
+    .header-left { display: none !important; }
+    .header-right { flex: 1 1 auto !important; display: flex !important; align-items: center !important; justify-content: flex-start !important; max-width: 100% !important; margin-left: 0 !important; }
+    .organizer-header-badge { font-size: 14px !important; padding: 6px 12px !important; gap: 8px !important; max-width: 100% !important; background: transparent !important; border: none !important; font-weight: 600 !important; color: #1E3A5F !important; }
+    .organizer-header-badge .material-icons-outlined { font-size: 20px !important; color: #3b82f6 !important; }
+    .badge-org-name { font-size: 15px !important; font-weight: 700 !important; color: #1E3A5F !important; }
+    .badge-org-unit { display: none !important; }
+    /* DESKTOP: restore page title, pill badge */
+    @media screen and (min-width: 993px) {
+        .header-left { display: block !important; }
+        .header-right { flex: 0 0 auto !important; justify-content: flex-end !important; max-width: 220px !important; margin-left: auto !important; }
+        .organizer-header-badge { font-size: 0.85rem !important; padding: 6px 14px !important; gap: 8px !important; max-width: 220px !important; background: #f1f5f9 !important; border: 1px solid #e2e8f0 !important; font-weight: 500 !important; color: #1E3A5F !important; }
+        .organizer-header-badge .material-icons-outlined { font-size: 18px !important; color: #1E3A5F !important; }
+        .badge-org-name { font-size: inherit !important; font-weight: 600 !important; }
+        .badge-org-unit { display: inline !important; }
+    }
+    /* Uppercase inputs in event modals — exclude date, time, readonly */
+    #addEventModal input[type="text"]:not([readonly]),
+    #addEventModal textarea,
+    #editEventModal input[type="text"]:not([readonly]),
+    #editEventModal textarea {
+        text-transform: uppercase;
+    }
+    #addEventModal input[type="text"]:not([readonly])::placeholder,
+    #addEventModal textarea::placeholder,
+    #editEventModal input[type="text"]:not([readonly])::placeholder,
+    #editEventModal textarea::placeholder {
+        text-transform: none;
+    }
+    </style>
+    <script src="/assets/js/supabase.min.js"></script>
+    <script src="/assets/js/supabase-config.js"></script>
+</head>
+<body>
+    <div class="grid-container">
+
+
+        <!---SIDEBAR-->
+        <aside id="sidebar">
+            <div class="sidebar-title">
+                <div class="sidebar-brand">
+                    PORTIFY<span>?</span>
+                </div>
+                <span class="material-icons-outlined" onclick="closeSidebar()">close</span>
+            </div>
+
+            <ul class="sidebar-list">
+                <li class="sidebar-list-item">
+                    <a href="/organizer/dashboard">
+                        <span class="material-icons-outlined">space_dashboard</span> Dashboard
+                    </a>
+                </li>
+                <li class="sidebar-list-item active">
+                    <span class="material-icons-outlined">event</span> My Events
+                </li>
+                <li class="sidebar-list-item">
+                    <a href="/organizer/attendance">
+                        <span class="material-icons-outlined">qr_code_scanner</span> Event Attendance
+                    </a>
+                </li>
+                <li class="sidebar-list-item">
+                    <a href="/organizer/settings">
+                        <span class="material-icons-outlined">settings</span> Account Settings
+                    </a>
+                </li>
+                <li class="sidebar-list-item">
+                    <a href="javascript:void(0)" onclick="logoutOrganizer()">
+                        <span class="material-icons-outlined">logout</span> Logout
+                    </a>
+                </li>
+            </ul>
+        </aside>
+        <!---END SIDEBAR-->
+
+        <!---MAIN-->
+        <main class="main-container">
+            <div class="main-title">
+                <p class="font-weight-bold">MY ORGANIZED EVENTS</p>
+            </div>
+
+            <div class="event-controls">
+                <div class="search-wrapper">
+                    <span class="material-icons-outlined search-icon">search</span>
+                    <input type="text" id="eventSearchInput" placeholder="Search my events..." class="event-search" />
+                </div>
+                <button class="add-event-btn" id="openAddEventModalBtn">
+                    <span class="material-icons-outlined">add</span> Create Event
+                </button>
+            </div>
+            
+            <div class="charts-card">
+                <p class="chart-title">EVENTS LIST</p>
+                <div class="table-container">
+                    <table class="event-table">
+                        <thead>
+                            <tr>
+                                <th>Event ID</th>
+                                <th>Title</th>
+                                <th>Venue</th>
+                                <th>Date & Time</th>
+                                <th>Target</th>
+                                <th>Attendees</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="myEventsTableBody">
+                            <tr>
+                                <td colspan="8" style="text-align: center; padding: 40px; color: var(--text-secondary);">
+                                    Loading events...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Add Event Modal -->
+            <div id="addEventModal" class="modal">
+                <div class="modal-content">
+                    <span class="close-btn" id="closeAddEvent">&times;</span>
+                    <h2>Create New Event</h2>
+                    <form id="addEventForm" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label for="eventId">Event ID (optional)</label>
+                            <input type="text" id="eventId" name="eventId" placeholder="Leave empty for auto-generated ID" />
+                        </div>
+                        <div class="form-group">
+                            <label for="eventName">Event Name</label>
+                            <input type="text" id="eventName" name="eventName" placeholder="e.g. IT Annual Tech Summit 2026" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="eventDate">Date</label>
+                            <input type="date" id="eventDate" name="eventDate" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="eventTime">Time (optional)</label>
+                            <input type="time" id="eventTime" name="eventTime" />
+                        </div>
+                        <div class="form-group">
+                            <label for="eventVenue">Venue</label>
+                            <input type="text" id="eventVenue" name="eventVenue" placeholder="e.g. University Gymnasium" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="eventStatus">Status</label>
+                            <select id="eventStatus" name="eventStatus" required>
+                                <option value="upcoming">Upcoming</option>
+                                <option value="active">Ongoing</option>
+                                <option value="inactive">Concluded</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="hostOrg" style="display: flex; align-items: center; gap: 6px;">
+                                <span class="material-icons-outlined" style="font-size: 16px; color: var(--accent-blue);">lock</span>
+                                Organization / Host Department
+                            </label>
+                            <input type="text" id="hostOrg" name="hostOrg" readonly style="background-color: #f1f5f9; cursor: not-allowed; font-weight: 500;" />
+                            <small style="color: var(--text-secondary); font-size: 11.5px; margin-top: 4px;">Automatically set from your organizer account</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="eventDescription">Event Description</label>
+                            <textarea id="eventDescription" name="eventDescription" rows="3" placeholder="Provide event details, schedule or notes for attendees..." style="width: 100%; padding: 10px; border-radius: 6px; border: 1.5px solid #cbd5e1; font-family: inherit; font-size: 14px; outline: none; resize: vertical;"></textarea>
+                        </div>
+
+                        <!-- Target Year Levels -->
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 6px;">
+                                <span class="material-icons-outlined" style="font-size: 16px; color: var(--accent-blue);">school</span>
+                                Target Year Levels
+                            </label>
+                            <div id="yearLevelCheckboxes" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; padding: 10px; border: 1.5px solid #e2e8f0; border-radius: 8px; background: #f8fafc;">
+                                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 13.5px; font-weight: 500;">
+                                    <input type="checkbox" id="ylAll" name="targetYearLevels[]" value="all" checked style="accent-color: var(--accent-blue);"> All Year Levels
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 13.5px;">
+                                    <input type="checkbox" class="yl-individual" name="targetYearLevels[]" value="1" disabled style="accent-color: var(--accent-blue);"> 1st Year
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 13.5px;">
+                                    <input type="checkbox" class="yl-individual" name="targetYearLevels[]" value="2" disabled style="accent-color: var(--accent-blue);"> 2nd Year
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 13.5px;">
+                                    <input type="checkbox" class="yl-individual" name="targetYearLevels[]" value="3" disabled style="accent-color: var(--accent-blue);"> 3rd Year
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 13.5px;">
+                                    <input type="checkbox" class="yl-individual" name="targetYearLevels[]" value="4" disabled style="accent-color: var(--accent-blue);"> 4th Year
+                                </label>
+                            </div>
+                            <small style="color: var(--text-secondary); font-size: 11.5px; margin-top: 4px;">Select which year levels are required to attend</small>
+                        </div>
+
+                        <!-- Target Sections -->
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 6px;">
+                                <span class="material-icons-outlined" style="font-size: 16px; color: var(--accent-blue);">groups</span>
+                                Target Sections
+                            </label>
+                            <div id="sectionCheckboxes" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; padding: 10px; border: 1.5px solid #e2e8f0; border-radius: 8px; background: #f8fafc;">
+                                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 13.5px; font-weight: 500;">
+                                    <input type="checkbox" id="secAll" name="targetSections[]" value="all" checked style="accent-color: var(--accent-blue);"> All Sections
+                                </label>
+                                <span id="sectionList" style="display: flex; flex-wrap: wrap; gap: 10px;"></span>
+                            </div>
+                            <small style="color: var(--text-secondary); font-size: 11.5px; margin-top: 4px;">Sections load dynamically based on selected year levels</small>
+                        </div>
+
+                        <!-- Target Courses -->
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 6px;">
+                                <span class="material-icons-outlined" style="font-size: 16px; color: var(--accent-blue);">school</span>
+                                Target Courses
+                            </label>
+                            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; padding: 10px; border: 1.5px solid #e2e8f0; border-radius: 8px; background: #f8fafc;">
+                                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 13.5px; font-weight: 500;">
+                                    <input type="checkbox" id="courseAll" name="targetCourses[]" value="all" checked style="accent-color: var(--accent-blue);" onchange="toggleCourseCheckboxes('courseAll', 'course-individual')"> All Courses
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 13.5px;">
+                                    <input type="checkbox" class="course-individual" name="targetCourses[]" value="BS INFORMATION TECHNOLOGY" disabled style="accent-color: var(--accent-blue);"> BSIT
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 13.5px;">
+                                    <input type="checkbox" class="course-individual" name="targetCourses[]" value="BS COMPUTER SCIENCE" disabled style="accent-color: var(--accent-blue);"> BSCS
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 13.5px;">
+                                    <input type="checkbox" class="course-individual" name="targetCourses[]" value="BS COMPUTER ENGINEERING" disabled style="accent-color: var(--accent-blue);"> BSCpE
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 13.5px;">
+                                    <input type="checkbox" class="course-individual" name="targetCourses[]" value="BS INFORMATION SYSTEMS" disabled style="accent-color: var(--accent-blue);"> BSIS
+                                </label>
+                            </div>
+                            <small style="color: var(--text-secondary); font-size: 11.5px; margin-top: 4px;">Select which courses are required to attend</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="eventBanner">Event Poster / Banner (Optional)</label>
+                            <input type="file" id="eventBanner" name="eventBanner" accept="image/*" style="width: 100%; padding: 8px 0; font-size: 13.5px;" />
+                        </div>
+                        <button type="submit" class="action-btn edit" style="width: 100%; padding: 12px; margin-top: 10px;">Create Event</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Edit Event Modal -->
+            <div id="editEventModal" class="modal">
+                <div class="modal-content">
+                    <span class="close-btn" id="closeEditEvent">&times;</span>
+                    <h2>Edit Event</h2>
+                    <form id="editEventForm" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label for="editEventId">Event ID</label>
+                            <input type="text" id="editEventId" name="editEventId" readonly style="background-color: #f1f5f9;" />
+                        </div>
+                        <div class="form-group">
+                            <label for="editEventTitle">Title</label>
+                            <input type="text" id="editEventTitle" name="editEventName" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="editVenue">Venue</label>
+                            <input type="text" id="editVenue" name="editEventVenue" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="editDate">Date</label>
+                            <input type="date" id="editDate" name="editEventDate" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="editTime">Time</label>
+                            <input type="time" id="editTime" name="editEventTime" />
+                        </div>
+                        <div class="form-group">
+                            <label for="editOrganizer" style="display: flex; align-items: center; gap: 6px;">
+                                <span class="material-icons-outlined" style="font-size: 16px; color: var(--accent-blue);">lock</span>
+                                Host Organization
+                            </label>
+                            <input type="text" id="editOrganizer" name="editHostOrg" readonly style="background-color: #f1f5f9; cursor: not-allowed; font-weight: 500;" />
+                            <small style="color: var(--text-secondary); font-size: 11.5px; margin-top: 4px;">Automatically set from your organizer account</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="editStatus">Status</label>
+                            <select id="editStatus" name="editEventStatus">
+                                <option value="upcoming">Upcoming</option>
+                                <option value="active">Ongoing</option>
+                                <option value="inactive">Concluded</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="editEventDescription">Description</label>
+                            <textarea id="editEventDescription" name="editEventDescription" rows="3" style="width: 100%; padding: 10px; border-radius: 6px; border: 1.5px solid #cbd5e1; font-family: inherit; font-size: 14px; outline: none; resize: vertical;"></textarea>
+                        </div>
+
+                        <!-- Edit Target Year Levels -->
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 6px;">
+                                <span class="material-icons-outlined" style="font-size: 16px; color: var(--accent-blue);">school</span>
+                                Target Year Levels
+                            </label>
+                            <div id="editYearLevelCheckboxes" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; padding: 10px; border: 1.5px solid #e2e8f0; border-radius: 8px; background: #f8fafc;">
+                                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 13.5px; font-weight: 500;">
+                                    <input type="checkbox" id="editYlAll" name="editTargetYearLevels[]" value="all" checked style="accent-color: var(--accent-blue);"> All Year Levels
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 13.5px;">
+                                    <input type="checkbox" class="edit-yl-individual" name="editTargetYearLevels[]" value="1" disabled style="accent-color: var(--accent-blue);"> 1st Year
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 13.5px;">
+                                    <input type="checkbox" class="edit-yl-individual" name="editTargetYearLevels[]" value="2" disabled style="accent-color: var(--accent-blue);"> 2nd Year
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 13.5px;">
+                                    <input type="checkbox" class="edit-yl-individual" name="editTargetYearLevels[]" value="3" disabled style="accent-color: var(--accent-blue);"> 3rd Year
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 13.5px;">
+                                    <input type="checkbox" class="edit-yl-individual" name="editTargetYearLevels[]" value="4" disabled style="accent-color: var(--accent-blue);"> 4th Year
+                                </label>
+                            </div>
+                            <small style="color: var(--text-secondary); font-size: 11.5px; margin-top: 4px;">Select which year levels are required to attend</small>
+                        </div>
+
+                        <!-- Edit Target Sections -->
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 6px;">
+                                <span class="material-icons-outlined" style="font-size: 16px; color: var(--accent-blue);">groups</span>
+                                Target Sections
+                            </label>
+                            <div id="editSectionCheckboxes" style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; padding: 10px; border: 1.5px solid #e2e8f0; border-radius: 8px; background: #f8fafc;">
+                                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 13.5px; font-weight: 500;">
+                                    <input type="checkbox" id="editSecAll" name="editTargetSections[]" value="all" checked style="accent-color: var(--accent-blue);"> All Sections
+                                </label>
+                                <span id="editSectionList" style="display: flex; flex-wrap: wrap; gap: 10px;"></span>
+                            </div>
+                            <small style="color: var(--text-secondary); font-size: 11.5px; margin-top: 4px;">Sections load dynamically based on selected year levels</small>
+                        </div>
+
+                        <!-- Edit Target Courses -->
+                        <div class="form-group">
+                            <label style="display: flex; align-items: center; gap: 6px;">
+                                <span class="material-icons-outlined" style="font-size: 16px; color: var(--accent-blue);">school</span>
+                                Target Courses
+                            </label>
+                            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; padding: 10px; border: 1.5px solid #e2e8f0; border-radius: 8px; background: #f8fafc;">
+                                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 13.5px; font-weight: 500;">
+                                    <input type="checkbox" id="editCourseAll" name="editTargetCourses[]" value="all" checked style="accent-color: var(--accent-blue);" onchange="toggleCourseCheckboxes('editCourseAll', 'edit-course-individual')"> All Courses
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 13.5px;">
+                                    <input type="checkbox" class="edit-course-individual" name="editTargetCourses[]" value="BS INFORMATION TECHNOLOGY" disabled style="accent-color: var(--accent-blue);"> BSIT
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 13.5px;">
+                                    <input type="checkbox" class="edit-course-individual" name="editTargetCourses[]" value="BS COMPUTER SCIENCE" disabled style="accent-color: var(--accent-blue);"> BSCS
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 13.5px;">
+                                    <input type="checkbox" class="edit-course-individual" name="editTargetCourses[]" value="BS COMPUTER ENGINEERING" disabled style="accent-color: var(--accent-blue);"> BSCpE
+                                </label>
+                                <label style="display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 13.5px;">
+                                    <input type="checkbox" class="edit-course-individual" name="editTargetCourses[]" value="BS INFORMATION SYSTEMS" disabled style="accent-color: var(--accent-blue);"> BSIS
+                                </label>
+                            </div>
+                            <small style="color: var(--text-secondary); font-size: 11.5px; margin-top: 4px;">Select which courses are required to attend</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="editEventBanner">Change Banner (Optional)</label>
+                            <input type="file" id="editEventBanner" name="eventBanner" accept="image/*" style="width: 100%; padding: 8px 0; font-size: 13.5px;" />
+                        </div>
+                        <button type="submit" class="edit" style="width: 100%; padding: 12px; margin-top: 10px;">Save Changes</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Confirm Delete Modal -->
+            <div id="confirmDeleteModal" class="modal">
+                <div class="modal-content" style="max-width: 400px; text-align: center;">
+                    <span class="close-btn" id="closeDeleteModal">&times;</span>
+                    <h2>Confirm Deletion</h2>
+                    <p style="margin-bottom: 20px;">Are you sure you want to delete this event? All associated check-in records will also be removed.</p>
+                    <div style="display: flex; justify-content: center; gap: 15px;">
+                        <button type="button" class="action-btn" id="cancelDeleteBtn" style="background-color: #6c757d; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; width: 45%;">Cancel</button>
+                        <button type="button" class="action-btn" id="confirmDeleteBtn" style="background-color: #d9534f; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; width: 45%;">Yes, Delete</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Implementation Plan Modal -->
+            <div id="planModal" class="modal">
+                <div class="modal-content" style="max-width: 750px; max-height: 85vh; overflow-y: auto;">
+                    <span class="close-btn" id="closePlanModal">&times;</span>
+                    <h2 style="display: flex; align-items: center; gap: 8px;">
+                        <span class="material-icons-outlined" style="color: var(--accent-blue);">description</span>
+                        Implementation Plan
+                        <span id="planEventLabel" style="font-size: 13px; color: var(--text-secondary); font-weight: 400; margin-left: 8px;"></span>
+                    </h2>
+                    <input type="hidden" id="planEventId" />
+
+                    <!-- Plan Tabs -->
+                    <div id="planTabs" style="display: flex; flex-wrap: wrap; gap: 4px; margin: 16px 0 12px; border-bottom: 2px solid #e2e8f0; padding-bottom: 0;">
+                        <button type="button" class="plan-tab active" data-tab="objectives" style="padding: 8px 16px; border: none; background: none; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 600; color: var(--text-secondary); border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s;">Objectives</button>
+                        <button type="button" class="plan-tab" data-tab="timeline" style="padding: 8px 16px; border: none; background: none; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 600; color: var(--text-secondary); border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s;">Timeline</button>
+                        <button type="button" class="plan-tab" data-tab="committees" style="padding: 8px 16px; border: none; background: none; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 600; color: var(--text-secondary); border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s;">Committees</button>
+                        <button type="button" class="plan-tab" data-tab="budget" style="padding: 8px 16px; border: none; background: none; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 600; color: var(--text-secondary); border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s;">Budget</button>
+                        <button type="button" class="plan-tab" data-tab="program" style="padding: 8px 16px; border: none; background: none; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 600; color: var(--text-secondary); border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s;">Program Flow</button>
+                        <button type="button" class="plan-tab" data-tab="notes" style="padding: 8px 16px; border: none; background: none; cursor: pointer; font-family: inherit; font-size: 13px; font-weight: 600; color: var(--text-secondary); border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all 0.2s;">Notes</button>
+                    </div>
+
+                    <!-- Tab: Objectives -->
+                    <div class="plan-panel" id="panel-objectives">
+                        <label style="font-weight: 600; font-size: 14px; margin-bottom: 6px; display: block;">Event Objectives / Rationale</label>
+                        <textarea id="planObjectives" rows="6" placeholder="Describe the goals, objectives, and rationale for this event..." style="width: 100%; padding: 10px; border-radius: 6px; border: 1.5px solid #cbd5e1; font-family: inherit; font-size: 14px; outline: none; resize: vertical;"></textarea>
+                    </div>
+
+                    <!-- Tab: Timeline -->
+                    <div class="plan-panel" id="panel-timeline" style="display: none;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <label style="font-weight: 600; font-size: 14px;">Activity Timeline</label>
+                            <button type="button" onclick="window.addTimelineRow()" style="padding: 5px 12px; border: none; background: var(--accent-blue); color: white; border-radius: 5px; cursor: pointer; font-size: 12px; font-weight: 600;">+ Add Row</button>
+                        </div>
+                        <div style="overflow-x: auto;">
+                            <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                                <thead>
+                                    <tr style="background: #f1f5f9;">
+                                        <th style="padding: 8px; text-align: left; border: 1px solid #e2e8f0; width: 25%;">Time</th>
+                                        <th style="padding: 8px; text-align: left; border: 1px solid #e2e8f0; width: 45%;">Activity</th>
+                                        <th style="padding: 8px; text-align: left; border: 1px solid #e2e8f0; width: 25%;">Person-in-Charge</th>
+                                        <th style="padding: 8px; text-align: center; border: 1px solid #e2e8f0; width: 5%;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="timelineBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Committees -->
+                    <div class="plan-panel" id="panel-committees" style="display: none;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <label style="font-weight: 600; font-size: 14px;">Committees</label>
+                            <button type="button" onclick="window.addCommitteeRow()" style="padding: 5px 12px; border: none; background: var(--accent-blue); color: white; border-radius: 5px; cursor: pointer; font-size: 12px; font-weight: 600;">+ Add Row</button>
+                        </div>
+                        <div style="overflow-x: auto;">
+                            <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                                <thead>
+                                    <tr style="background: #f1f5f9;">
+                                        <th style="padding: 8px; text-align: left; border: 1px solid #e2e8f0; width: 30%;">Committee Name</th>
+                                        <th style="padding: 8px; text-align: left; border: 1px solid #e2e8f0; width: 30%;">Head</th>
+                                        <th style="padding: 8px; text-align: left; border: 1px solid #e2e8f0; width: 35%;">Members</th>
+                                        <th style="padding: 8px; text-align: center; border: 1px solid #e2e8f0; width: 5%;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="committeesBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Budget -->
+                    <div class="plan-panel" id="panel-budget" style="display: none;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <label style="font-weight: 600; font-size: 14px;">Budget Estimate</label>
+                            <button type="button" onclick="window.addBudgetRow()" style="padding: 5px 12px; border: none; background: var(--accent-blue); color: white; border-radius: 5px; cursor: pointer; font-size: 12px; font-weight: 600;">+ Add Row</button>
+                        </div>
+                        <div style="overflow-x: auto;">
+                            <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                                <thead>
+                                    <tr style="background: #f1f5f9;">
+                                        <th style="padding: 8px; text-align: left; border: 1px solid #e2e8f0; width: 40%;">Item</th>
+                                        <th style="padding: 8px; text-align: center; border: 1px solid #e2e8f0; width: 15%;">Qty</th>
+                                        <th style="padding: 8px; text-align: center; border: 1px solid #e2e8f0; width: 20%;">Unit Cost (?)</th>
+                                        <th style="padding: 8px; text-align: center; border: 1px solid #e2e8f0; width: 20%;">Total (?)</th>
+                                        <th style="padding: 8px; text-align: center; border: 1px solid #e2e8f0; width: 5%;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="budgetBody"></tbody>
+                                <tfoot>
+                                    <tr style="background: #f8fafc; font-weight: 700;">
+                                        <td colspan="3" style="padding: 8px; border: 1px solid #e2e8f0; text-align: right;">Grand Total:</td>
+                                        <td id="budgetGrandTotal" style="padding: 8px; border: 1px solid #e2e8f0; text-align: center; color: var(--accent-blue);">? 0.00</td>
+                                        <td style="border: 1px solid #e2e8f0;"></td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Program Flow -->
+                    <div class="plan-panel" id="panel-program" style="display: none;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                            <label style="font-weight: 600; font-size: 14px;">Program Flow</label>
+                            <button type="button" onclick="window.addProgramRow()" style="padding: 5px 12px; border: none; background: var(--accent-blue); color: white; border-radius: 5px; cursor: pointer; font-size: 12px; font-weight: 600;">+ Add Row</button>
+                        </div>
+                        <div style="overflow-x: auto;">
+                            <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
+                                <thead>
+                                    <tr style="background: #f1f5f9;">
+                                        <th style="padding: 8px; text-align: left; border: 1px solid #e2e8f0; width: 30%;">Time</th>
+                                        <th style="padding: 8px; text-align: left; border: 1px solid #e2e8f0; width: 65%;">Activity</th>
+                                        <th style="padding: 8px; text-align: center; border: 1px solid #e2e8f0; width: 5%;"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="programBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Tab: Notes -->
+                    <div class="plan-panel" id="panel-notes" style="display: none;">
+                        <label style="font-weight: 600; font-size: 14px; margin-bottom: 6px; display: block;">Additional Notes</label>
+                        <textarea id="planNotes" rows="5" placeholder="Any additional notes, reminders, or supporting details..." style="width: 100%; padding: 10px; border-radius: 6px; border: 1.5px solid #cbd5e1; font-family: inherit; font-size: 14px; outline: none; resize: vertical; margin-bottom: 12px;"></textarea>
+                        <label style="font-weight: 600; font-size: 14px; margin-bottom: 6px; display: block;">Attachment (PDF/DOCX, optional)</label>
+                        <input type="file" id="planAttachment" accept=".pdf,.doc,.docx" style="font-size: 13px; padding: 6px 0;" />
+                        <div id="existingAttachment" style="display: none; margin-top: 8px; font-size: 13px; color: var(--accent-blue);"></div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div style="display: flex; gap: 10px; margin-top: 20px;">
+                        <button type="button" id="savePlanBtn" class="action-btn edit" style="flex: 1; padding: 12px;">
+                            <span class="material-icons-outlined" style="font-size: 16px; vertical-align: middle; margin-right: 4px;">save</span> Save Plan
+                        </button>
+                        <button type="button" id="deletePlanBtn" class="action-btn delete" style="padding: 12px 20px;">
+                            <span class="material-icons-outlined" style="font-size: 16px; vertical-align: middle; margin-right: 4px;">delete</span> Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+        <!---END MAIN-->
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="/assets/js/api-config.js"></script>
+    <script src="/assets/js/sweetalert.min.js"></script>
+    <script src="/assets/js/organizer-auth.js?v=10"></script>
+    <script src="/assets/js/organizer-events.js?v=8"></script>
+    <script src="/assets/js/organizer-plan.js?v=3"></script>
+
+    <script>
+    // Force uppercase on input for event modal text fields and textareas
+    (function() {
+        const selector = [
+            '#addEventModal input[type="text"]:not([readonly])',
+            '#addEventModal textarea',
+            '#editEventModal input[type="text"]:not([readonly])',
+            '#editEventModal textarea'
+        ].join(', ');
+
+        document.addEventListener('input', function(e) {
+            const el = e.target;
+            if (!el.matches(selector)) return;
+            const start = el.selectionStart;
+            const end   = el.selectionEnd;
+            el.value = el.value.toUpperCase();
+            // Restore cursor position
+            if (typeof el.setSelectionRange === 'function') {
+                try { el.setSelectionRange(start, end); } catch(e) {}
+            }
+        });
+    })();
+    </script>
+</body>
+</html>

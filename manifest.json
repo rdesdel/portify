@@ -1,0 +1,21 @@
+{
+  "name": "Portify - Student Portfolio",
+  "short_name": "Portify",
+  "description": "Track your academic achievements, certificates, and events with Portify.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#1E3A5F",
+  "icons": [
+    {
+      "src": "/assets/img/portify2.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [],
+  "categories": ["education", "productivity"],
+  "lang": "en"
+}

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1E3A5F">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Portify">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+    <link rel="stylesheet" href="/assets/css/landing.css?v=2">
+    <link rel="stylesheet" href="/assets/css/upload.css?v=2">
+    <link rel="stylesheet" href="/assets/css/navbar.css?v=3.0">
+    <title>Upload Certificates | PORTIFY</title>
+    <script src="/assets/js/supabase.min.js"></script>
+    <script src="/assets/js/supabase-config.js"></script>
+</head>
+<body>
+    <nav>
+        <div class="nav_header">
+            <div class="nav_logo"> 
+                <a href="/" class="logo">PORTIFY•</a>
+            </div>
+            <div class="nav_menu_btn" id="menu-btn">
+                <i class="ri-menu-line"></i>
+            </div>
+        </div>
+        <ul class="nav_links" id="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/upload" class="active">Upload Certificates</a></li>
+            <li><a href="/portfolio">Portfolio</a></li>
+            <li><a href="/events">Events</a></li>
+            <li><a href="/profile">Profile</a></li>
+        </ul>
+        <div class="nav_btns">
+            <div class="login-btn">
+                <a href="/login"><button class="btn">LOGIN</button></a>
+            </div>
+            <div class="user-profile">
+                <span id="username-display"></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="sectionsub_container">
+        <div class="section_header">Upload Certificate</div>
+        <div class="section_description">Please fill in the details below before uploading your certificate photo.</div>
+        <!-- Form Section -->
+        <form id="certificate_form" class="certificate_form">
+            <div class="form_group">
+                <label for="certificate_id" id="certID"><i class="ri-hashtag"></i> Certificate ID <span style="font-size:11px; color:#94a3b8; font-weight:400;">(auto-generated)</span></label>
+                <input type="text" id="certificate_id" name="certificate_id" placeholder="Auto-generated on submit" readonly style="background:#f8fafc; color:#94a3b8; cursor:default;">
+            </div>
+            <div class="form_group">
+                <label for="certificate_name" id="certName"><i class="ri-award-line"></i> Certificate Name</label>
+                <input type="text" id="certificate_name" name="certificate_name" placeholder="e.g. Web Development Bootcamp" required>
+            </div>
+            <div class="form_group">
+                <label for="issuing_organization" id="hostOrg"><i class="ri-building-line"></i> Issuing Organization</label>
+                <input type="text" id="issuing_organization" name="issuing_organization" placeholder="e.g. CHMSU College of Computer Studies" required>
+            </div>
+            <div class="form_group">
+                <label for="issued_date" id="issueDate"><i class="ri-calendar-line"></i> Issued Date</label>
+                <input type="date" id="issued_date" name="issued_date" required>
+            </div>
+            <div class="form_group">
+                <label id="fileUpload"><i class="ri-upload-cloud-2-line"></i> Upload Certificate File</label>
+                <div class="dropzone" id="dropzone">
+                    <input type="file" id="certificate_image" name="certificate_image" 
+                           accept="image/*,.pdf,.doc,.docx" required>
+                    <div class="dropzone-prompt">
+                        <i class="ri-upload-cloud-fill dropzone-icon"></i>
+                        <p class="dropzone-text"><strong>Click to browse</strong> or drag and drop your file here</p>
+                        <span class="dropzone-hint">Supports PNG, JPG, WebP, PDF up to 5MB</span>
+                    </div>
+                    <div class="file-preview-card" id="file-preview-card" style="display: none;">
+                        <img id="preview-thumbnail" src="" alt="Thumbnail" class="file-thumb">
+                        <div class="file-info">
+                            <span class="file-name" id="file-name-text">filename.png</span>
+                            <span class="file-size" id="file-size-text">240 KB</span>
+                        </div>
+                        <button type="button" class="remove-file-btn" id="remove-file-btn" aria-label="Remove file">
+                            <i class="ri-close-line"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <button type="submit" class="btnsub" id="upload-submit-btn">
+                <span>Upload Certificate</span>
+            </button>
+        </form>
+    </div>
+
+   
+     <!-- Preview Section -->
+    <!--<div id="preview" class="sectionsub_container">
+        <h2>Preview</h2>
+        <div id="preview_content">
+            <p><strong>Certificate ID:</strong> <span id="preview_certificate_id"></span></p>
+            <p><strong>Student ID:</strong> <span id="preview_student_id"></span></p>
+            <p><strong>Issuing Organization:</strong> <span id="preview_issuing_organization"></span></p>
+            <p><strong>Certificate Name:</strong> <span id="preview_certificate_name"></span></p>
+            <p><strong>Issued Date:</strong> <span id="preview_issued_date"></span></p>
+            <p><strong>Certificate Image:</strong> <br><img id="preview_image" src="" alt="Certificate Image" style="max-width: 100%; height: auto;"></p>
+        </div>
+    </div> -->
+
+
+    <footer id="contact">
+        <div class="section_container footer_container">
+            <div class="footer_col">
+                <div class="footer_logo">
+                    <a href="#" class="logo">PORTIFY•</a>
+                </div>
+                <p>
+                    Explore the seamless way to manage your academic journey with PORTIFY.This platform allows students to track their achievements, 
+                    upload and verify certificates, and stay updated with upcoming events. With an intuitive interface and secure database, 
+                    PORTIFY empowers students to build a credible portfolio for future opportunities while ensuring a hassle-free experience in managing their records.
+                </p>
+                <ul class="footer_socials">
+                    <li>
+                        <a href="#"><i class="ri-facebook-fill"></i></a>
+                    </li>
+                    <li>
+                        <a href="#"><i class="ri-instagram-line"></i></i></a>
+                    </li>
+                    <li>
+                        <a href="#"><i class="ri-youtube-line"></i></i></a>
+                    </li>
+                </ul>
+            </div>
+            <div class="footer_col">
+                <h4>Quick Links</h4>
+                <ul class="footer_links">
+                    <li><a href="../Landing_Page/IndexLanding.html">Home</a></li>
+                    <li><a href="UploadIndex.html">Upload Certificates</a></li>
+                    <li><a href="../Portfolio_Page/PortfolioIndex.html">Portfolio</a></li>
+                    <li><a href="../Events_Page/Event.html">Events</a></li>
+                </ul>
+            </div>
+            <div class="footer_col">
+                <h4>Contact Us</h4>
+                <ul class="footer_links">
+                    <li>
+                      <a href="#">
+                         <span><i class="ri-phone-fill"></i></span> 09123456789
+                      </a>
+                   </li>
+                   <li>
+                    <a href="#">
+                       <span><i class="ri-record-mail-line"></i></span> info@portify
+                    </a>
+                 </li>
+                 <li>
+                    <a href="#">
+                       <span><i class="ri-map-pin-2-fill"></i></span> Carlos Hilado Memorial State University - Alijis Campus
+                    </a>
+                 </li>
+                </ul>
+            </div>
+            <div class="footer_col">
+                <h4>Stay Informed</h4>
+                <form action="/">
+                    <input type="text" placeholder="Enter your email">
+                    <button class="btn">Get Notified</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer_bar">
+            Copyright Â© 2025 PORTIFY. All rights reserved.
+        </div>
+    </footer>
+    <script src="/assets/js/api-config.js"></script>
+    <script src="/assets/js/sweetalert.min.js"></script>
+    <script src="/assets/js/session.js?v=2"></script>    <script src="/assets/js/landing.js?v=3.4"></script>
+    <script src="/assets/js/upload.js?v=3"></script>
+</body>
+</html>

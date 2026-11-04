@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Portify</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: #0f172a;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            flex-direction: column;
+            gap: 16px;
+            padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+        }
+        .logo { font-size: 2rem; font-weight: 800; letter-spacing: 2px; color: #38bdf8; }
+        .dot { color: #6366f1; }
+        .spinner {
+            width: 42px; height: 42px;
+            border: 3px solid rgba(255,255,255,0.15);
+            border-top-color: #38bdf8;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .status { font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 4px; }
+    </style>
+</head>
+<body>
+    <div class="logo">PORTIFY<span class="dot">&#x2022;</span></div>
+    <div class="spinner"></div>
+    <div class="status" id="statusText">Loading...</div>
+
+    <script src="/assets/js/supabase.min.js"></script>
+    <script src="/assets/js/supabase-config.js"></script>
+    <script src="/assets/js/offline-sync.js?v=2"></script>
+    <script>
+    (async function init() {
+        var statusEl = document.getElementById('statusText');
+
+        function goTo(path) { window.location.replace(path); }
+
+        function offlineRoute() {
+            statusEl.textContent = 'Restoring session...';
+            var isOrganizer = localStorage.getItem('isOrganizerLoggedIn') === 'true';
+            var isAdmin     = localStorage.getItem('isAdminLoggedIn') === 'true';
+            var isStudent   = localStorage.getItem('isLoggedIn') === 'true';
+            if (isOrganizer)    goTo('/views/organizer/dashboard.html');
+            else if (isAdmin)   goTo('/views/admin/dashboard.html');
+            else if (isStudent) goTo('/views/landing.html');
+            else                goTo('/views/auth/login.html');
+        }
+
+        try {
+            statusEl.textContent = 'Checking session...';
+
+            // Wait for Supabase to be ready
+            var attempts = 0;
+            while (!window.sb && attempts < 20) {
+                await new Promise(r => setTimeout(r, 100));
+                attempts++;
+            }
+
+            if (window.sb) {
+                var result = await window.sb.auth.getSession();
+                var session = result && result.data && result.data.session;
+
+                if (session) {
+                    var meta = session.user.user_metadata || {};
+                    var role = meta.role || '';
+                    var email = session.user.email || '';
+
+                    if (role === 'admin' || localStorage.getItem('isAdminLoggedIn') === 'true') {
+                        localStorage.setItem('isAdminLoggedIn', 'true');
+                        goTo('/views/admin/dashboard.html');
+                    } else if (localStorage.getItem('isOrganizerLoggedIn') === 'true') {
+                        goTo('/views/organizer/dashboard.html');
+                    } else {
+                        localStorage.setItem('isLoggedIn', 'true');
+                        goTo('/views/landing.html');
+                    }
+                    return;
+                }
+            }
+
+            // No Supabase session — use localStorage fallback
+            offlineRoute();
+
+        } catch(e) {
+            console.warn('Init error:', e);
+            offlineRoute();
+        }
+    })();
+    </script>
+</body>
+</html>

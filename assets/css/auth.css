@@ -1,0 +1,365 @@
+/* auth.css - Unified, Responsive & Premium Authentication Styles for PORTIFY */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap');
+
+:root {
+    --primary-color: #2e7d32;
+    --primary-color-dark: #217025;
+    --primary-light: #e8f5e9;
+    --text-dark: #1E3A5F;
+    --text-light: #3a5a84;
+    --text-muted: #64748b;
+    --body-bg: #f8fafc;
+    --card-bg: #ffffff;
+    --border-color: #e2e8f0;
+    --border-focus: #1E3A5F;
+    --danger-color: #ef4444;
+    --shadow-soft: 0 10px 25px -5px rgba(30, 58, 95, 0.08), 0 8px 10px -6px rgba(30, 58, 95, 0.04);
+    --shadow-hover: 0 20px 30px -10px rgba(30, 58, 95, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--body-bg);
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(30, 58, 95, 0.06) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(46, 125, 50, 0.08) 0px, transparent 50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1rem;
+    color: var(--text-dark);
+}
+
+/* Floating Return Home Pill */
+.auth_return_home {
+    position: absolute;
+    top: 1.5rem;
+    left: 1.5rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0.6rem 1.2rem;
+    background: #ffffff;
+    border: 1px solid var(--border-color);
+    border-radius: 50px;
+    color: var(--text-dark);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    transition: all 0.25s ease;
+    z-index: 10;
+}
+
+.auth_return_home:hover {
+    color: var(--primary-color);
+    border-color: var(--primary-color);
+    transform: translateX(-3px);
+    box-shadow: 0 4px 12px rgba(46, 125, 50, 0.15);
+}
+
+/* Auth Container Card */
+.auth_card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 2.75rem 2.5rem;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    transition: box-shadow 0.3s ease;
+}
+
+.auth_card.register_card {
+    max-width: 680px;
+    padding: 2.75rem 2.75rem;
+}
+
+.auth_card:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+/* Auth Header */
+.auth_header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.auth_logo {
+    display: inline-block;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.4rem;
+}
+
+.auth_logo span {
+    color: var(--primary-color);
+}
+
+.auth_title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0.35rem;
+}
+
+.auth_subtitle {
+    font-size: 0.92rem;
+    color: var(--text-muted);
+}
+
+/* Form Layout & Grid */
+.auth_form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form_grid_2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.form_grid_3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+}
+
+.form_field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    position: relative;
+}
+
+.form_field label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.form_input_wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.form_input_wrapper input,
+.form_input_wrapper select {
+    width: 100%;
+    height: 48px;
+    padding: 0 42px 0 16px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 12px;
+    background: #ffffff;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.form_input_wrapper select {
+    appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%2364748b' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 11px;
+}
+
+.form_input_wrapper input::placeholder {
+    color: #94a3b8;
+    font-size: 0.9rem;
+}
+
+.form_input_wrapper input:focus,
+.form_input_wrapper select:focus {
+    border-color: var(--border-focus);
+    box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.08);
+}
+
+.form_input_wrapper i.field_icon {
+    position: absolute;
+    right: 14px;
+    color: var(--text-muted);
+    font-size: 1.15rem;
+    pointer-events: none;
+    transition: color 0.2s ease;
+}
+
+.form_input_wrapper input:focus ~ i.field_icon,
+.form_input_wrapper select:focus ~ i.field_icon {
+    color: var(--text-dark);
+}
+
+/* Password Toggle Icon Button */
+.password_toggle_btn {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-size: 1.2rem;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color 0.2s ease;
+}
+
+.password_toggle_btn:hover {
+    color: var(--text-dark);
+}
+
+/* Action Button */
+.auth_submit_btn {
+    margin-top: 0.5rem;
+    width: 100%;
+    height: 50px;
+    border: none;
+    border-radius: 50px;
+    background: var(--text-dark);
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 14px rgba(30, 58, 95, 0.2);
+}
+
+.auth_submit_btn:hover {
+    background: var(--primary-color-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(46, 125, 50, 0.25);
+}
+
+.auth_submit_btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Footer / Switch Links */
+.auth_footer {
+    margin-top: 1.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.auth_footer a {
+    color: var(--text-dark);
+    font-weight: 700;
+    text-decoration: none;
+    margin-left: 4px;
+    transition: color 0.2s ease;
+}
+
+.auth_footer a:hover {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+/* Secondary role link pill (e.g., Admin Login switch) */
+.auth_role_switch {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.auth_role_switch a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 20px;
+    background: #f1f5f9;
+    transition: all 0.2s ease;
+}
+
+.auth_role_switch a:hover {
+    background: #e2e8f0;
+    color: var(--text-dark);
+}
+
+/* SweetAlert Overrides to Match Theme */
+.swal-button--confirm {
+    background-color: var(--text-dark) !important;
+    border-radius: 30px !important;
+}
+
+.swal-button--confirm:hover {
+    background-color: var(--primary-color-dark) !important;
+}
+
+/* ==================== Responsive ==================== */
+@media (max-width: 640px) {
+    .auth_return_home {
+        top: 1rem;
+        left: 1rem;
+        padding: 0.5rem 0.9rem;
+        font-size: 0.8rem;
+    }
+
+    body {
+        padding: 4.5rem 1rem 2rem;
+    }
+
+    .auth_card,
+    .auth_card.register_card {
+        padding: 2rem 1.5rem;
+        border-radius: 20px;
+    }
+
+    .form_grid_2,
+    .form_grid_3 {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .auth_title {
+        font-size: 1.35rem;
+    }
+}
+
+/* ==================== Global Uppercase Inputs ==================== */
+.auth_form input:not([type="password"]):not([type="email"]):not([type="file"]):not([id*="email" i]):not([name*="email" i]):not([id*="pass" i]):not([name*="pass" i]):not([data-no-uppercase]) {
+    text-transform: uppercase;
+}
+
+.auth_form input[type="password"],
+.auth_form input[type="email"],
+.auth_form input[id*="email" i],
+.auth_form input[name*="email" i],
+.auth_form input[id*="pass" i],
+.auth_form input[name*="pass" i] {
+    text-transform: none !important;
+}
+

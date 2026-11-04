@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Organizer Login | PORTIFY</title>
+    <!-- Remix Icons & Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="/assets/css/auth.css?v=2.0">
+    <script src="/assets/js/supabase.min.js"></script>
+    <script src="/assets/js/supabase-config.js"></script>
+</head>
+<body>
+    <!-- Back to Portal Home Link -->
+    <a href="/" class="auth_return_home" title="Return to Portify Home">
+        <i class="ri-arrow-left-line"></i> Back to Home
+    </a>
+
+    <!-- Organizer Login Card -->
+    <div class="auth_card">
+        <div class="auth_header">
+            <a href="/" class="auth_logo">PORTIFY<span>•</span></a>
+            <h1 class="auth_title">Event Organizer Portal</h1>
+            <p class="auth_subtitle">Manage your department and student organization events</p>
+        </div>
+
+        <form id="organizer-form-input" class="auth_form">
+            <div class="form_field">
+                <label for="identifier"><i class="ri-mail-line"></i> Email or Organizer ID</label>
+                <div class="form_input_wrapper">
+                    <input type="text" id="identifier" placeholder="e.g. organizer@portify.com" required autocomplete="username">
+                    <i class="ri-id-card-line field_icon"></i>
+                </div>
+            </div>
+
+            <div class="form_field">
+                <label for="pass"><i class="ri-lock-2-line"></i> Password</label>
+                <div class="form_input_wrapper">
+                    <input type="password" id="pass" placeholder="Enter organizer password" required autocomplete="current-password">
+                    <button type="button" class="password_toggle_btn" id="toggle-organizer-pass" aria-label="Toggle password">
+                        <i class="ri-eye-line" id="toggle-organizer-icon"></i>
+                    </button>
+                </div>
+            </div>
+
+            <button type="submit" class="auth_submit_btn" id="organizer-login-btn">
+                <span>Sign In as Organizer</span>
+                <i class="ri-login-circle-line"></i>
+            </button>
+
+            <div class="auth_role_switch" style="display: flex; justify-content: space-between; margin-top: 15px;">
+                <a href="/auth/login" style="font-size: 13px;">
+                    <i class="ri-user-line"></i> Student Login
+                </a>
+                <a href="/auth/admin-login" style="font-size: 13px;">
+                    <i class="ri-shield-user-line"></i> Admin Login
+                </a>
+            </div>
+        </form>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/assets/js/api-config.js"></script>
+    <script src="/assets/js/sweetalert.min.js"></script>
+    <script src="/assets/js/organizer-login.js?v=3"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const toggleBtn = document.getElementById("toggle-organizer-pass");
+            const passInput = document.getElementById("pass");
+            const icon = document.getElementById("toggle-organizer-icon");
+
+            if (toggleBtn && passInput) {
+                toggleBtn.addEventListener("click", function () {
+                    const isPassword = passInput.type === "password";
+                    passInput.type = isPassword ? "text" : "password";
+                    icon.className = isPassword ? "ri-eye-off-line" : "ri-eye-line";
+                });
+            }
+        });
+    </script>
+</body>
+</html>

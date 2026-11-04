@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1E3A5F">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Portify">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | PORTIFY</title>
+    <!-- Google Fonts & Remix Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/assets/css/landing.css?v=2">
+    <link rel="stylesheet" href="/assets/css/navbar.css?v=3.0">
+    <link rel="stylesheet" href="/assets/css/profile.css?v=1.0">
+    <script src="/assets/js/supabase.min.js"></script>
+    <script src="/assets/js/supabase-config.js"></script>
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav>
+        <div class="nav_header">
+            <div class="nav_logo"> 
+                <a href="/" class="logo">PORTIFY•</a>
+            </div>
+            <div class="nav_menu_btn" id="menu-btn" aria-label="Toggle navigation">
+                <i class="ri-menu-line"></i>
+            </div>
+        </div>
+        <ul class="nav_links" id="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/upload">Upload Certificates</a></li>
+            <li><a href="/portfolio">Portfolio</a></li>
+            <li><a href="/events">Events</a></li>
+            <li><a href="/profile" class="active">Profile</a></li>
+        </ul>
+        <div class="nav_btns">
+            <div class="login-btn">
+                <a href="/login"><button class="btn">LOGIN</button></a>
+            </div>
+            <div class="user-profile">
+                <span id="username-display"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Hero Banner -->
+    <section class="profile_hero">
+        <div class="profile_hero_inner">
+            <div class="profile_hero_left">
+                <div class="profile_avatar_wrapper">
+                    <img id="profile-avatar-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=300&q=80" alt="Profile Avatar" class="profile_avatar_img">
+                    <button type="button" class="avatar_upload_btn" id="avatar_upload_trigger" title="Upload new avatar">
+                        <i class="ri-camera-lens-line"></i>
+                    </button>
+                    <input type="file" id="avatar_file_input" accept="image/jpeg,image/png,image/gif,image/webp">
+                </div>
+                <div class="profile_hero_info">
+                    <h1 id="hero-name">Loading Profile...</h1>
+                    <div class="profile_hero_meta">
+                        <span class="profile_id_chip"><i class="ri-hashtag"></i> <span id="hero-student-id">ID</span></span>
+                        <span><i class="ri-book-open-line"></i> <span id="hero-course">Course</span></span>
+                        <span><i class="ri-mail-line"></i> <span id="hero-email">Email</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievement Statistics Badge -->
+            <div class="profile_stats_bar">
+                <div class="profile_stat_item">
+                    <span class="profile_stat_num" id="stat-certs">0</span>
+                    <span class="profile_stat_lbl">Total Uploads</span>
+                </div>
+                <div class="profile_stat_divider"></div>
+                <div class="profile_stat_item">
+                    <span class="profile_stat_num" id="stat-approved">0</span>
+                    <span class="profile_stat_lbl">Verified Certs</span>
+                </div>
+                <div class="profile_stat_divider"></div>
+                <div class="profile_stat_item">
+                    <span class="profile_stat_num" id="stat-events">0</span>
+                    <span class="profile_stat_lbl">Attended Events</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Profile Content Grid -->
+    <main class="profile_container">
+        <!-- Left Column: Quick Profile Card -->
+        <aside class="profile_sidebar_card">
+            <div>
+                <h3 class="sidebar_section_title"><i class="ri-user-heart-line"></i> About Me</h3>
+                <p class="sidebar_bio_text" id="sidebar-bio">
+                    Loading bio...
+                </p>
+            </div>
+
+            <div>
+                <h3 class="sidebar_section_title"><i class="ri-tools-line"></i> Core Skills</h3>
+                <div class="skills_cloud" id="sidebar-skills">
+                    <!-- Badges populated dynamically -->
+                </div>
+            </div>
+
+            <div>
+                <h3 class="sidebar_section_title"><i class="ri-share-forward-line"></i> Connect & Contact</h3>
+                <div class="social_links_list">
+                    <a href="#" id="sidebar-github" target="_blank" class="social_link_item">
+                        <i class="ri-github-fill"></i>
+                        <span id="sidebar-github-text">GitHub</span>
+                    </a>
+                    <a href="#" id="sidebar-linkedin" target="_blank" class="social_link_item">
+                        <i class="ri-linkedin-box-fill"></i>
+                        <span id="sidebar-linkedin-text">LinkedIn</span>
+                    </a>
+                    <div id="sidebar-phone" class="social_link_item">
+                        <i class="ri-phone-line"></i>
+                        <span id="sidebar-phone-text">Phone</span>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="sidebar_section_title"><i class="ri-user-settings-line"></i> Account</h3>
+                <button type="button" id="profile-page-logout-btn" class="profile_logout_btn" onclick="window.handlePortifyLogout ? window.handlePortifyLogout() : document.getElementById('logout-btn')?.click()">
+                    <i class="ri-logout-box-r-line"></i> Log Out
+                </button>
+            </div>
+        </aside>
+
+        <!-- Right Column: Interactive Tabbed Settings Panels -->
+        <section class="profile_main_card">
+            <div class="profile_tabs">
+                <button type="button" class="tab_btn active" data-tab="tab-personal">
+                    <i class="ri-profile-line"></i> Personal Information
+                </button>
+                <button type="button" class="tab_btn" data-tab="tab-professional">
+                    <i class="ri-briefcase-line"></i> Bio & Skills
+                </button>
+                <button type="button" class="tab_btn" data-tab="tab-security">
+                    <i class="ri-lock-password-line"></i> Security
+                </button>
+            </div>
+
+            <!-- Tab 1: Personal Info -->
+            <div class="tab_pane active" id="tab-personal">
+                <h2 class="form_section_title">Personal & Academic Details</h2>
+                <p class="form_section_desc">Keep your academic registration details accurate for verified certificates and institutional events.</p>
+
+                <form id="general_profile_form" class="profile_form">
+                    <div class="form_row">
+                        <div class="form_group">
+                            <label for="student_id"><i class="ri-hashtag"></i> Student ID</label>
+                            <input type="text" id="student_id" disabled>
+                            <span class="form_hint">Assigned during registration. Contact administration to modify.</span>
+                        </div>
+                        <div class="form_group">
+                            <label for="email"><i class="ri-mail-line"></i> Email Address</label>
+                            <input type="email" id="email" required>
+                        </div>
+                    </div>
+
+                    <div class="form_row">
+                        <div class="form_group">
+                            <label for="fName">First Name</label>
+                            <input type="text" id="fName" required>
+                        </div>
+                        <div class="form_group">
+                            <label for="mName">Middle Name</label>
+                            <input type="text" id="mName">
+                        </div>
+                        <div class="form_group">
+                            <label for="lName">Last Name</label>
+                            <input type="text" id="lName" required>
+                        </div>
+                    </div>
+
+                    <div class="form_row">
+                        <div class="form_group">
+                            <label for="course"><i class="ri-graduation-cap-line"></i> Degree Program / Course</label>
+                            <input type="text" id="course" placeholder="e.g. BS in Information Technology" required>
+                        </div>
+                        <div class="form_group">
+                            <label for="year"><i class="ri-calendar-2-line"></i> Year Level</label>
+                            <select id="year" required>
+                                <option value="">Select Year Level</option>
+                                <option value="1">1st Year</option>
+                                <option value="2">2nd Year</option>
+                                <option value="3">3rd Year</option>
+                                <option value="4">4th Year</option>
+                            </select>
+                        </div>
+                        <div class="form_group">
+                            <label for="section"><i class="ri-team-line"></i> Section</label>
+                            <input type="text" id="section" placeholder="e.g. A or BSIT-3B" required>
+                        </div>
+                    </div>
+
+                    <div class="form_row">
+                        <div class="form_group">
+                            <label for="phone"><i class="ri-phone-line"></i> Contact Number</label>
+                            <input type="tel" id="phone" placeholder="e.g. 0912 345 6789">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn_profile_save">
+                        <i class="ri-save-3-line"></i> Save Personal Details
+                    </button>
+                </form>
+            </div>
+
+            <!-- Tab 2: Professional Bio & Skills -->
+            <div class="tab_pane" id="tab-professional">
+                <h2 class="form_section_title">Professional Bio, Skills & Links</h2>
+                <p class="form_section_desc">Enrich your public student portfolio with your key technical skills, bio, and social profiles.</p>
+
+                <form class="profile_form" onsubmit="event.preventDefault(); document.getElementById('general_profile_form').dispatchEvent(new Event('submit'));">
+                    <div class="form_group">
+                        <label for="bio"><i class="ri-draft-line"></i> About Me / Professional Summary</label>
+                        <textarea id="bio" placeholder="Write a short biography detailing your career goals, academic interests, or achievements..."></textarea>
+                        <span class="form_hint">Appears on your public profile summary and achievements portfolio.</span>
+                    </div>
+
+                    <div class="form_group">
+                        <label for="skills"><i class="ri-code-s-slash-line"></i> Skills (Comma-Separated)</label>
+                        <input type="text" id="skills" placeholder="e.g. Python, UI/UX Design, Web Development, MySQL, Team Leadership">
+                        <span class="form_hint">Separate each skill with a comma (e.g. HTML, CSS, JavaScript, Cloud Computing).</span>
+                    </div>
+
+                    <div class="form_row">
+                        <div class="form_group">
+                            <label for="github_url"><i class="ri-github-fill"></i> GitHub Profile / Portfolio Link</label>
+                            <input type="url" id="github_url" placeholder="https://github.com/username">
+                        </div>
+                        <div class="form_group">
+                            <label for="linkedin_url"><i class="ri-linkedin-box-fill"></i> LinkedIn Profile URL</label>
+                            <input type="url" id="linkedin_url" placeholder="https://linkedin.com/in/username">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn_profile_save">
+                        <i class="ri-save-3-line"></i> Save Bio & Skills
+                    </button>
+                </form>
+            </div>
+
+            <!-- Tab 3: Security & Password -->
+            <div class="tab_pane" id="tab-security">
+                <h2 class="form_section_title">Account Security</h2>
+                <p class="form_section_desc">Update your password to keep your student records and verified certificates safe.</p>
+
+                <form id="security_password_form" class="profile_form">
+                    <div class="form_group" style="max-width: 420px;">
+                        <label for="current_password"><i class="ri-lock-line"></i> Current Password</label>
+                        <input type="password" id="current_password" required placeholder="Enter current password">
+                    </div>
+
+                    <div class="form_group" style="max-width: 420px;">
+                        <label for="new_password"><i class="ri-key-2-line"></i> New Password</label>
+                        <input type="password" id="new_password" required placeholder="Minimum 8 characters">
+                    </div>
+
+                    <div class="form_group" style="max-width: 420px;">
+                        <label for="confirm_password"><i class="ri-check-line"></i> Confirm New Password</label>
+                        <input type="password" id="confirm_password" required placeholder="Re-type new password">
+                    </div>
+
+                    <button type="submit" class="btn_profile_save">
+                        <i class="ri-shield-check-line"></i> Update Password
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div style="text-align: center; padding: 1.5rem; color: #767268; font-size: 0.9rem;">
+            Copyright Â© 2025 PORTIFY. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/assets/js/api-config.js"></script>
+    <script src="/assets/js/sweetalert.min.js"></script>
+    <script src="/assets/js/session.js?v=2"></script>    <script src="/assets/js/offline-sync.js?v=1"></script>
+    <script src="/assets/js/landing.js?v=3.4"></script>
+    <script src="/assets/js/profile.js?v=3"></script>
+</body>
+</html>
