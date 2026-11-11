@@ -25,9 +25,5 @@ supabase/
 test-supabase.html
 rollback-organizer.ps1
 
-# Unused assets
-Portify.svg
-Portify2.svg
-
 # Rate limit storage
 storage/rate_limits/*.json
