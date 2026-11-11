@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <link rel="icon" type="image/svg+xml" href="/Portify.svg">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/Portify.svg">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portify</title>
@@ -43,7 +47,7 @@
     <script src="/assets/js/supabase-config.js"></script>
 </head>
 <body>
-    <div class="logo">PORTIFY•</div>
+    <div class="logo">PORTIFYâ€¢</div>
     <div class="spinner"></div>
 
     <script src="/assets/js/api-config.js"></script>
@@ -70,7 +74,7 @@
                         window.location.replace('/home');
                     }
                 } else {
-                    // No Supabase session — check localStorage flags
+                    // No Supabase session â€” check localStorage flags
                     if (localStorage.getItem('isOrganizerLoggedIn') === 'true') {
                         window.location.replace('/organizer/dashboard');
                     } else if (localStorage.getItem('isAdminLoggedIn') === 'true') {
