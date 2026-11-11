@@ -701,9 +701,14 @@ input[name*="pass" i],
     }
 
     /* Ensure top nav header is simplified */
-    nav {
+    nav:not(.mobile_bottom_nav):not(.admin_mobile_bottom_nav) {
         background-color: var(--text-dark);
         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    html {
+        scrollbar-gutter: auto;
+        overflow-x: hidden;
     }
 
     .nav_header {
@@ -730,6 +735,8 @@ input[name*="pass" i],
         align-items: center;
         justify-content: space-around;
         margin: 0 !important;
+        -webkit-transform: translateZ(0);
+        transform: translateZ(0);
     }
 
     /* Standard Tab Item */

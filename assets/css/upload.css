@@ -754,7 +754,7 @@ footer {
 
 /* Upload Certificate */
 
-@media (width > 540px){
+@media (min-width: 541px){
     .destination_grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -785,7 +785,7 @@ footer {
     }
 }
 
-@media (width > 768px){
+@media (min-width: 769px){
     /* Navigation desktop styles are handled by the unified ../css/navbar.css */
 
     header {
@@ -860,7 +860,7 @@ footer {
     }
 }
 
-@media (width > 1200px){
+@media (min-width: 1201px){
     .header_content {
         padding-inline: 1rem 0;
     }

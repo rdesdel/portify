@@ -589,7 +589,7 @@ footer {
     text-align: center;
 }
 
-@media (width > 540px){
+@media (min-width: 541px){
     .destination_grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -620,7 +620,7 @@ footer {
     }
 }
 
-@media (width > 768px){
+@media (min-width: 769px){
     nav {
         position: static;
         padding: 2rem 1rem;
@@ -729,7 +729,7 @@ footer {
     }
 }
 
-@media (width > 1200px){
+@media (min-width: 1201px){
     .header_content {
         padding-inline: 1rem 0;
     }

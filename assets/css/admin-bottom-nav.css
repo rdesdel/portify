@@ -178,6 +178,8 @@
     margin: 0 !important;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
     overflow: visible;
 }
 

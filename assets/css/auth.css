@@ -26,6 +26,7 @@
 
 body {
     min-height: 100vh;
+    min-height: 100dvh;
     background-color: var(--body-bg);
     background-image: 
         radial-gradient(at 0% 0%, rgba(30, 58, 95, 0.06) 0px, transparent 50%),
@@ -346,6 +347,12 @@ body {
 
     .auth_title {
         font-size: 1.35rem;
+    }
+
+    /* Prevents iOS Safari from auto-zooming the viewport when focusing an input */
+    .form_input_wrapper input,
+    .form_input_wrapper select {
+        font-size: 16px !important;
     }
 }
 
