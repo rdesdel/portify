@@ -1,4 +1,4 @@
-﻿/**
+/**
  * Portify — Organizer Authentication, Session Guard, Mobile Bottom Nav & Bottom Sheet
  * Mirrors the admin-auth.js pattern for the organizer portal.
  */

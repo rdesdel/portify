@@ -25,7 +25,12 @@
     <!-- Organizer Login Card -->
     <div class="auth_card">
         <div class="auth_header">
-            <a href="/" class="auth_logo">PORTIFY<span>•</span></a>
+            <a href="/" class="auth_logo_wrap">
+                <div class="auth_logo_badge">
+                    <img src="/Portify.svg" alt="Portify Logo">
+                </div>
+                <span class="auth_logo_text">PORTIFY<span class="auth_logo_dot">•</span></span>
+            </a>
             <h1 class="auth_title">Event Organizer Portal</h1>
             <p class="auth_subtitle">Manage your department and student organization events</p>
         </div>
@@ -34,7 +39,7 @@
             <div class="form_field">
                 <label for="identifier"><i class="ri-mail-line"></i> Email or Organizer ID</label>
                 <div class="form_input_wrapper">
-                    <input type="text" id="identifier" placeholder="e.g. organizer@portify.com" required autocomplete="username">
+                    <input type="text" id="identifier" placeholder="e.g. organizer@portify.com" required autocomplete="username" data-no-uppercase>
                     <i class="ri-id-card-line field_icon"></i>
                 </div>
             </div>
@@ -54,13 +59,18 @@
                 <i class="ri-login-circle-line"></i>
             </button>
 
-            <div class="auth_role_switch" style="display: flex; justify-content: space-between; margin-top: 15px;">
-                <a href="/auth/login" style="font-size: 13px;">
-                    <i class="ri-user-line"></i> Student Login
-                </a>
-                <a href="/auth/admin-login" style="font-size: 13px;">
-                    <i class="ri-shield-user-line"></i> Admin Login
-                </a>
+            <div class="auth_role_switch">
+                <span class="role_switch_label">Switch Portal</span>
+                <div class="role_switch_grid">
+                    <a href="/auth/login" class="role_switch_btn">
+                        <i class="ri-user-line"></i>
+                        <span>Student Login</span>
+                    </a>
+                    <a href="/auth/admin-login" class="role_switch_btn">
+                        <i class="ri-shield-user-line"></i>
+                        <span>Admin Login</span>
+                    </a>
+                </div>
             </div>
         </form>
     </div>

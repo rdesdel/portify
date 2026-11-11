@@ -1,4 +1,4 @@
-﻿// admin_auth.js - Protect Admin Dashboard and Handle Universal Mobile Sidebar & Secure Logout
+// admin_auth.js - Protect Admin Dashboard and Handle Universal Mobile Sidebar & Secure Logout
 
 (function () {
     // 1. Guard page access — Fast-path: trust localStorage, verify in background

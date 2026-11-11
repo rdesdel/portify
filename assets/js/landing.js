@@ -1,4 +1,4 @@
-﻿// ScriptLanding.js - Shared Navigation, Auth State, and Animations
+// ScriptLanding.js - Shared Navigation, Auth State, and Animations
 
 document.addEventListener("DOMContentLoaded", function () {
     // ==================== Modern Side Drawer Navigation ====================

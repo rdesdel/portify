@@ -95,6 +95,43 @@ body {
     margin-bottom: 2rem;
 }
 
+.auth_logo_wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    margin-bottom: 0.85rem;
+}
+
+.auth_logo_badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(30, 58, 95, 0.08), rgba(46, 125, 50, 0.12));
+    border: 1px solid rgba(30, 58, 95, 0.14);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(30, 58, 95, 0.08);
+}
+
+.auth_logo_badge img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
+
+.auth_logo_text {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    letter-spacing: 0.8px;
+}
+
+.auth_logo_dot {
+    color: var(--primary-color);
+}
+
 .auth_logo {
     display: inline-block;
     font-size: 2rem;
@@ -285,29 +322,52 @@ body {
 
 /* Secondary role link pill (e.g., Admin Login switch) */
 .auth_role_switch {
-    margin-top: 1.25rem;
+    margin-top: 1.5rem;
     padding-top: 1.25rem;
     border-top: 1px solid var(--border-color);
     text-align: center;
 }
 
-.auth_role_switch a {
+.role_switch_label {
+    display: block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    margin-bottom: 0.65rem;
+}
+
+.role_switch_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 8px;
+}
+
+.auth_role_switch a,
+.role_switch_btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     font-weight: 600;
     color: var(--text-muted);
     text-decoration: none;
-    padding: 6px 14px;
-    border-radius: 20px;
+    padding: 8px 12px;
+    border-radius: 12px;
     background: #f1f5f9;
+    border: 1px solid var(--border-color);
     transition: all 0.2s ease;
 }
 
-.auth_role_switch a:hover {
+.auth_role_switch a:hover,
+.role_switch_btn:hover,
+.auth_role_switch a:active,
+.role_switch_btn:active {
     background: #e2e8f0;
     color: var(--text-dark);
+    border-color: #cbd5e1;
 }
 
 /* SweetAlert Overrides to Match Theme */
@@ -322,21 +382,26 @@ body {
 
 /* ==================== Responsive ==================== */
 @media (max-width: 640px) {
-    .auth_return_home {
-        top: 1rem;
-        left: 1rem;
-        padding: 0.5rem 0.9rem;
-        font-size: 0.8rem;
+    body {
+        justify-content: flex-start;
+        padding: calc(1.25rem + env(safe-area-inset-top, 0px)) 1rem calc(2rem + env(safe-area-inset-bottom, 0px));
+        min-height: 100vh;
+        min-height: 100dvh;
     }
 
-    body {
-        padding: 4.5rem 1rem 2rem;
+    .auth_return_home {
+        position: static;
+        margin-bottom: 1.25rem;
+        align-self: flex-start;
+        padding: 0.5rem 0.95rem;
+        font-size: 0.82rem;
     }
 
     .auth_card,
     .auth_card.register_card {
-        padding: 2rem 1.5rem;
+        padding: 2.25rem 1.35rem;
         border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(30, 58, 95, 0.06);
     }
 
     .form_grid_2,
@@ -357,7 +422,7 @@ body {
 }
 
 /* ==================== Global Uppercase Inputs ==================== */
-.auth_form input:not([type="password"]):not([type="email"]):not([type="file"]):not([id*="email" i]):not([name*="email" i]):not([id*="pass" i]):not([name*="pass" i]):not([data-no-uppercase]) {
+.auth_form input:not([type="password"]):not([type="email"]):not([type="file"]):not([id*="email" i]):not([name*="email" i]):not([id*="identifier" i]):not([name*="identifier" i]):not([placeholder*="@"]):not([id*="pass" i]):not([name*="pass" i]):not([data-no-uppercase]) {
     text-transform: uppercase;
 }
 
@@ -365,8 +430,12 @@ body {
 .auth_form input[type="email"],
 .auth_form input[id*="email" i],
 .auth_form input[name*="email" i],
+.auth_form input[id*="identifier" i],
+.auth_form input[name*="identifier" i],
+.auth_form input[placeholder*="@"],
 .auth_form input[id*="pass" i],
-.auth_form input[name*="pass" i] {
+.auth_form input[name*="pass" i],
+.auth_form input[data-no-uppercase] {
     text-transform: none !important;
 }
 

@@ -25,7 +25,12 @@
     <!-- Admin Login Card -->
     <div class="auth_card">
         <div class="auth_header">
-            <a href="/" class="auth_logo">PORTIFY<span>•</span></a>
+            <a href="/" class="auth_logo_wrap">
+                <div class="auth_logo_badge">
+                    <img src="/Portify.svg" alt="Portify Logo">
+                </div>
+                <span class="auth_logo_text">PORTIFY<span class="auth_logo_dot">•</span></span>
+            </a>
             <h1 class="auth_title">Admin Management</h1>
             <p class="auth_subtitle">Restricted access portal for university administrators</p>
         </div>
@@ -59,15 +64,18 @@
                 <i class="ri-login-circle-line"></i>
             </button>
 
-            <div class="auth_role_switch" style="display: flex; justify-content: center; gap: 10px; flex-wrap: wrap;">
-                <a href="/auth/login">
-                    <i class="ri-user-line"></i>
-                    <span>Student Login</span>
-                </a>
-                <a href="/auth/organizer-login">
-                    <i class="ri-calendar-event-line"></i>
-                    <span>Organizer Login</span>
-                </a>
+            <div class="auth_role_switch">
+                <span class="role_switch_label">Switch Portal</span>
+                <div class="role_switch_grid">
+                    <a href="/auth/login" class="role_switch_btn">
+                        <i class="ri-user-line"></i>
+                        <span>Student Login</span>
+                    </a>
+                    <a href="/auth/organizer-login" class="role_switch_btn">
+                        <i class="ri-calendar-event-line"></i>
+                        <span>Organizer Login</span>
+                    </a>
+                </div>
             </div>
         </form>
     </div>
