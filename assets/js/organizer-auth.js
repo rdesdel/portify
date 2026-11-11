@@ -210,6 +210,14 @@
 
         document.body.appendChild(bottomNav);
 
+        // Subtle native haptic feedback on tab click
+        bottomNav.addEventListener('click', function(e) {
+            var btn = e.target.closest('a, button');
+            if (btn && window.navigator && window.navigator.vibrate) {
+                try { window.navigator.vibrate(8); } catch(err) {}
+            }
+        });
+
         // ---- Center Quick Action: Scanner ----
         const scanBtn = document.getElementById('orgMobileScanBtn');
         if (scanBtn) {

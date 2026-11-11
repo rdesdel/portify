@@ -205,16 +205,23 @@
 }
 
 .admin_nav_item .material-icons-outlined {
-    font-size: 1.4rem;
+    font-size: 1.45rem;
     line-height: 1;
     margin-bottom: 3px;
-    transition: transform 0.2s ease, color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 26px;
+    border-radius: 14px;
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .admin_nav_item .admin_nav_label {
     font-size: 0.68rem;
     font-weight: 500;
     letter-spacing: 0.2px;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     transition: color 0.2s ease;
     white-space: nowrap;
     overflow: hidden;
@@ -229,6 +236,8 @@
 
 .admin_nav_item.active .material-icons-outlined {
     color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.22);
     transform: translateY(-2px);
     filter: none;
 }
@@ -299,7 +308,7 @@
     color: #cbd5e1;
     margin-top: -12px;
     letter-spacing: 0.2px;
-    font-family: inherit;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     position: static;
 }
 
@@ -454,7 +463,7 @@
     width: 100%;
     text-align: left;
     cursor: pointer;
-    font-family: inherit;
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     box-sizing: border-box;
 }
 

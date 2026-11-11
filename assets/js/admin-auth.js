@@ -253,6 +253,14 @@
         `;
 
         document.body.appendChild(bottomNav);
+
+        // Subtle native haptic feedback on tab click
+        bottomNav.addEventListener('click', function(e) {
+            var btn = e.target.closest('a, button');
+            if (btn && window.navigator && window.navigator.vibrate) {
+                try { window.navigator.vibrate(8); } catch(err) {}
+            }
+        });
         document.body.appendChild(backdrop);
         document.body.appendChild(bottomSheet);
 
