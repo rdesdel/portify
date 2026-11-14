@@ -248,13 +248,28 @@ document.addEventListener("DOMContentLoaded", function () {
             userProfile.style.display = "flex";
         }
 
+        // Resolve robust student ID / username
+        let effectiveUsername = username;
+        if (!effectiveUsername) {
+            effectiveUsername = sessionStorage.getItem("username") || localStorage.getItem("username") || "";
+        }
+        if (!effectiveUsername) {
+            try {
+                const rawUser = sessionStorage.getItem("userData") || localStorage.getItem("userData");
+                if (rawUser) {
+                    const parsed = JSON.parse(rawUser);
+                    effectiveUsername = parsed.id || parsed.studentID || "";
+                }
+            } catch (e) {}
+        }
+
         // Display username if available and link to profile page
         const userDisplay = document.getElementById("username-display");
-        if (userDisplay && username) {
-            userDisplay.textContent = username;
+        if (userDisplay && effectiveUsername) {
+            userDisplay.textContent = effectiveUsername;
             const parentLink = userDisplay.closest("a");
             if (!parentLink && userDisplay.parentElement) {
-                userDisplay.innerHTML = `<a href="/profile" style="color:inherit; text-decoration:none;">${username}</a>`;
+                userDisplay.innerHTML = `<a href="/profile" style="color:inherit; text-decoration:none;">${effectiveUsername}</a>`;
             }
         }
 
@@ -322,7 +337,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         // Update mobile drawer auth button
-        syncMobileAuth(true, username);
+        syncMobileAuth(true, effectiveUsername || username);
     }
 
     function applyLoggedOutUI() {
@@ -335,9 +350,19 @@ document.addEventListener("DOMContentLoaded", function () {
         syncMobileAuth(false);
     }
 
-    // Immediate check from sessionStorage for instant rendering
-    const cachedLoggedIn = sessionStorage.getItem("isLoggedIn");
-    const cachedUsername = sessionStorage.getItem("username");
+    // Immediate check from sessionStorage or localStorage for instant rendering
+    const cachedLoggedIn = sessionStorage.getItem("isLoggedIn") || localStorage.getItem("isLoggedIn");
+    let cachedUsername = sessionStorage.getItem("username") || localStorage.getItem("username") || "";
+    if (!cachedUsername) {
+        try {
+            const rawUser = sessionStorage.getItem("userData") || localStorage.getItem("userData");
+            if (rawUser) {
+                const parsed = JSON.parse(rawUser);
+                cachedUsername = parsed.id || parsed.studentID || "";
+            }
+        } catch (e) {}
+    }
+
     if (cachedLoggedIn === "true") {
         applyLoggedInUI(cachedUsername);
     } else {
@@ -347,17 +372,52 @@ document.addEventListener("DOMContentLoaded", function () {
     // Verify session with server asynchronously (only when online)
     if (navigator.onLine && window.sb) {
         window.sb.auth.getSession()
-            .then(({ data: { session } }) => {
+            .then(async ({ data: { session } }) => {
                 if (session) {
                     const meta = session.user.user_metadata || {};
-                    const studentID = meta.studentID || '';
+                    let studentID = meta.studentID || sessionStorage.getItem("username") || localStorage.getItem("username") || '';
+
+                    // If studentID is still empty, query student table or parse userData
+                    if (!studentID) {
+                        try {
+                            const raw = sessionStorage.getItem("userData") || localStorage.getItem("userData");
+                            if (raw) {
+                                const parsed = JSON.parse(raw);
+                                studentID = parsed.id || parsed.studentID || '';
+                            }
+                        } catch (e) {}
+                    }
+
+                    if (!studentID && session.user.email) {
+                        try {
+                            const { data: st } = await window.sb
+                                .from('student')
+                                .select('studentID, fName, lName')
+                                .eq('email', session.user.email)
+                                .maybeSingle();
+                            if (st && st.studentID) {
+                                studentID = st.studentID;
+                                const uData = {
+                                    id: st.studentID,
+                                    name: `${st.fName || ''} ${st.lName || ''}`.trim()
+                                };
+                                sessionStorage.setItem("userData", JSON.stringify(uData));
+                                localStorage.setItem("userData", JSON.stringify(uData));
+                            }
+                        } catch (err) {
+                            console.warn("Could not query student record:", err);
+                        }
+                    }
+
                     sessionStorage.setItem("isLoggedIn", "true");
-                    sessionStorage.setItem("username", studentID);
                     localStorage.setItem("isLoggedIn", "true");
-                    localStorage.setItem("username", studentID);
-                    applyLoggedInUI(studentID);
-                } else if (localStorage.getItem("isLoggedIn") === "true") {
-                    const user = localStorage.getItem("username") || cachedUsername;
+                    if (studentID) {
+                        sessionStorage.setItem("username", studentID);
+                        localStorage.setItem("username", studentID);
+                    }
+                    applyLoggedInUI(studentID || cachedUsername);
+                } else if (localStorage.getItem("isLoggedIn") === "true" || sessionStorage.getItem("isLoggedIn") === "true") {
+                    const user = localStorage.getItem("username") || sessionStorage.getItem("username") || cachedUsername;
                     applyLoggedInUI(user);
                 } else {
                     applyLoggedOutUI();
@@ -365,7 +425,7 @@ document.addEventListener("DOMContentLoaded", function () {
             })
             .catch(() => {
                 if (localStorage.getItem("isLoggedIn") === "true" || sessionStorage.getItem("isLoggedIn") === "true") {
-                    applyLoggedInUI(localStorage.getItem("username") || cachedUsername);
+                    applyLoggedInUI(localStorage.getItem("username") || sessionStorage.getItem("username") || cachedUsername);
                 }
             });
     }
