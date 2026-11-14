@@ -1,4 +1,4 @@
-﻿// ==================== Fetch Events from Database ====================
+// ==================== Fetch Events from Database ====================
 function escapeHtml(text) {
     if (!text) return '';
     return String(text)
@@ -152,7 +152,7 @@ function displayEvents(events) {
         container.innerHTML = '';
     });
 
-    // Group events by status
+    // Group events by status dynamically (Solution A)
     const eventsByStatus = {
         upcoming: [],
         active: [],
@@ -160,11 +160,12 @@ function displayEvents(events) {
     };
 
     events.forEach(event => {
-        if (event.eventStatus === 'upcoming') {
+        const comp = window.getComputedEventStatus ? window.getComputedEventStatus(event) : { status: event.eventStatus || 'upcoming' };
+        if (comp.status === 'upcoming') {
             eventsByStatus.upcoming.push(event);
-        } else if (event.eventStatus === 'active') {
+        } else if (comp.status === 'active') {
             eventsByStatus.active.push(event);
-        } else if (event.eventStatus === 'inactive') {
+        } else {
             eventsByStatus.inactive.push(event);
         }
     });
@@ -212,11 +213,12 @@ function createEventCard(event) {
     card.className = 'event-card';
     card.dataset.eventId = event.eventID;
     
-    const statusClass = event.eventStatus === 'upcoming' ? 'upcoming' : 
-                      event.eventStatus === 'active' ? 'ongoing' : 'concluded';
+    const comp = window.getComputedEventStatus ? window.getComputedEventStatus(event) : { status: event.eventStatus || 'upcoming', label: 'Upcoming' };
+    const statusClass = comp.status === 'upcoming' ? 'upcoming' : 
+                      comp.status === 'active' ? 'ongoing' : 'concluded';
     
-    const statusText = event.eventStatus === 'upcoming' ? 'Upcoming' : 
-                     event.eventStatus === 'active' ? 'Ongoing' : 'Concluded';
+    const statusText = comp.label || (comp.status === 'upcoming' ? 'Upcoming' : 
+                     comp.status === 'active' ? 'Ongoing' : 'Concluded');
 
     // Format date and time
     const eventDate = new Date(event.dateEvent);
@@ -267,8 +269,9 @@ function createEventCard(event) {
 
 function getActionButton(event) {
     const safeEventId = JSON.stringify(String(event.eventID));
+    const comp = window.getComputedEventStatus ? window.getComputedEventStatus(event) : { status: event.eventStatus || 'upcoming', isConcluded: event.eventStatus === 'inactive' };
 
-    if (event.eventStatus === 'upcoming' || event.eventStatus === 'active') {
+    if (!comp.isConcluded && comp.status !== 'inactive') {
         return `<button class="event-card-button qr-btn" onclick='showEventQrPass(${safeEventId})'><i class="ri-qr-code-line"></i> QR Pass</button>`;
     } else {
         return `<button class="event-card-button primary" disabled>Event Ended</button>`;
@@ -466,7 +469,9 @@ function viewEventDetails(eventId) {
             return viewEventDetails(eventId);
         }
 
-        if (event.eventStatus === 'inactive') {
+        const comp = window.getComputedEventStatus ? window.getComputedEventStatus(event) : { status: event.eventStatus || 'upcoming', isConcluded: event.eventStatus === 'inactive' };
+
+        if (comp.isConcluded || comp.status === 'inactive') {
             modalPrimaryBtn.className = 'btn primary';
             modalPrimaryBtn.textContent = 'Event Ended';
             modalPrimaryBtn.disabled = true;
@@ -476,8 +481,8 @@ function viewEventDetails(eventId) {
             const eventTime = event.dateEvent ? new Date(event.dateEvent).getTime() : null;
             const now = Date.now();
             const thirtyMinBefore = eventTime ? eventTime - (30 * 60 * 1000) : null;
-            const canCheckIn = event.eventStatus === 'active' ||
-                               (event.eventStatus === 'upcoming' && thirtyMinBefore && now >= thirtyMinBefore);
+            const canCheckIn = comp.status === 'active' ||
+                               (comp.status === 'upcoming' && thirtyMinBefore && now >= thirtyMinBefore);
 
             if (canCheckIn) {
                 modalPrimaryBtn.className = 'btn primary';
@@ -701,6 +706,13 @@ async function showEventQrPass(eventId) {
     }
 
     const event = getEventById(eventId);
+    if (event) {
+        const comp = window.getComputedEventStatus ? window.getComputedEventStatus(event) : { isConcluded: event.eventStatus === 'inactive' };
+        if (comp.isConcluded) {
+            showStatusModal('Event Concluded', 'This event has already ended. QR attendance pass is no longer available.', 'warning');
+            return;
+        }
+    }
     const modal = document.getElementById('qr-ticket-modal');
     const qrContainer = document.getElementById('qrcode-container');
     const titleEl = document.getElementById('qr-event-title');

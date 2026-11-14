@@ -1,4 +1,4 @@
-﻿// dashboard.js - Complete JavaScript for Admin Dashboard
+// dashboard.js - Complete JavaScript for Admin Dashboard
 
 // XSS-safe HTML escaping helper
 function escH(str) {
@@ -613,6 +613,9 @@ async function fetchAndDisplayEvents() {
         if (error) throw error;
         allEvents = data || [];
         displayEvents(allEvents);
+        if (window.syncExpiredEventsInDatabase) {
+            window.syncExpiredEventsInDatabase(allEvents);
+        }
     } catch (error) {
         console.error('Error in fetchAndDisplayEvents:', error);
         // Only alert if we're actually on the events page to avoid annoying dashboard alerts
@@ -683,17 +686,9 @@ function applyEventFilters() {
             if (!searchableText.includes(term)) return false;
         }
 
-        // Compute effective status
-        let effStatus = (event.eventStatus || '').toLowerCase();
-        if (event.dateEvent) {
-            const evDate = new Date(event.dateEvent);
-            evDate.setHours(0, 0, 0, 0);
-            if (evDate < currentDate && effStatus !== 'inactive') {
-                effStatus = 'inactive'; // Concluded
-            } else if (evDate.getTime() === currentDate.getTime() && effStatus === 'upcoming') {
-                effStatus = 'active'; // Ongoing
-            }
-        }
+        // Compute effective status using dynamic Solution A helper
+        const comp = window.getComputedEventStatus ? window.getComputedEventStatus(event) : { status: (event.eventStatus || '').toLowerCase() };
+        let effStatus = comp.status;
 
         // Status filter
         if (statusFilter && effStatus !== statusFilter) {
@@ -762,18 +757,10 @@ function renderEventPage() {
     pageEvents.forEach(event => {
         const row = document.createElement('tr');
         const eventDate = new Date(event.dateEvent);
-        eventDate.setHours(0, 0, 0, 0);
 
-        let displayStatus = event.eventStatus;
-        let statusClass = (event.eventStatus || '').toLowerCase();
-
-        if (eventDate < currentDate && event.eventStatus !== 'inactive') {
-            displayStatus = 'Concluded';
-            statusClass = 'inactive';
-        } else if (eventDate.getTime() === currentDate.getTime() && event.eventStatus === 'upcoming') {
-            displayStatus = 'Ongoing';
-            statusClass = 'active';
-        }
+        const comp = window.getComputedEventStatus ? window.getComputedEventStatus(event) : { status: (event.eventStatus || '').toLowerCase(), label: 'Upcoming' };
+        let displayStatus = comp.label;
+        let statusClass = comp.status;
 
         const formattedDate = eventDate.toLocaleDateString('en-US', {
             year: 'numeric',

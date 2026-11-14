@@ -1,4 +1,4 @@
-﻿document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", function() {
     const apiBase = window.PORTIFY_API_BASE || '';
     let html5QrCode = null;
     let isScanning = false;
@@ -409,13 +409,44 @@
                 return;
             }
 
-            // Check time restrictions
-            const eventTime = event.dateEvent ? new Date(event.dateEvent).getTime() : null;
-            const now = Date.now();
-            if (eventTime) {
-                if (event.eventStatus === 'inactive') { playBeep(false); showScanFeedback(false, "Concluded", "This event has already concluded."); return; }
+            // Check time restrictions & auto-expiration using unified helper
+            const statusInfo = typeof window.getComputedEventStatus === 'function'
+                ? window.getComputedEventStatus(event)
+                : null;
+
+            if (statusInfo) {
+                if (statusInfo.isConcluded) {
+                    playBeep(false);
+                    showScanFeedback(false, "Concluded", "This event has already concluded.");
+                    return;
+                }
+                if (statusInfo.isUpcoming) {
+                    playBeep(false);
+                    showScanFeedback(false, "Too Early", "Scanner opens 30 minutes before the event.");
+                    return;
+                }
+            } else if (event.dateEvent) {
+                const eventTime = new Date(event.dateEvent).getTime();
+                const now = Date.now();
+                if (event.eventStatus === 'inactive') {
+                    playBeep(false);
+                    showScanFeedback(false, "Concluded", "This event has already concluded.");
+                    return;
+                }
                 const thirtyMin = eventTime - (30 * 60 * 1000);
-                if (now < thirtyMin) { playBeep(false); showScanFeedback(false, "Too Early", `Scanner opens 30 minutes before the event.`); return; }
+                if (now < thirtyMin) {
+                    playBeep(false);
+                    showScanFeedback(false, "Too Early", "Scanner opens 30 minutes before the event.");
+                    return;
+                }
+                // Fallback cutoff: day end or 4 hours
+                const dayEnd = new Date(eventTime);
+                dayEnd.setHours(23, 59, 59, 999);
+                if (now > Math.max(eventTime + (4 * 3600000), dayEnd.getTime())) {
+                    playBeep(false);
+                    showScanFeedback(false, "Concluded", "This event has already concluded.");
+                    return;
+                }
             }
 
             // Check duplicate

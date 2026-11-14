@@ -470,11 +470,13 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!eventsList || eventsList.length === 0) return;
 
         try {
-            // Sort: Ongoing (active) first, then upcoming, then newest date
+            // Sort dynamically: Ongoing (active) first, then upcoming, then newest date
             const events = eventsList.slice().sort((a, b) => {
+                const compA = window.getComputedEventStatus ? window.getComputedEventStatus(a) : { status: a.eventStatus };
+                const compB = window.getComputedEventStatus ? window.getComputedEventStatus(b) : { status: b.eventStatus };
                 const priority = { active: 1, upcoming: 2, inactive: 3 };
-                const pA = priority[a.eventStatus] || 4;
-                const pB = priority[b.eventStatus] || 4;
+                const pA = priority[compA.status] || 4;
+                const pB = priority[compB.status] || 4;
                 if (pA !== pB) return pA - pB;
                 return new Date(b.dateEvent) - new Date(a.dateEvent);
             }).slice(0, 3); // Take top 3
@@ -506,14 +508,14 @@ document.addEventListener("DOMContentLoaded", function () {
                     }
                 }
 
-                const status = (ev.eventStatus || '').toLowerCase();
-                let statusLabel = 'Upcoming';
+                const comp = window.getComputedEventStatus ? window.getComputedEventStatus(ev) : { status: (ev.eventStatus || '').toLowerCase(), label: 'Upcoming' };
+                let statusLabel = comp.label || 'Upcoming';
                 let statusClass = 'status-upcoming';
 
-                if (status === 'active') {
+                if (comp.status === 'active') {
                     statusLabel = 'Ongoing';
                     statusClass = 'status-ongoing';
-                } else if (status === 'inactive') {
+                } else if (comp.status === 'inactive') {
                     statusLabel = 'Concluded';
                     statusClass = 'status-concluded';
                 }

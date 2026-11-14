@@ -1,4 +1,4 @@
-﻿document.addEventListener("DOMContentLoaded", async function() {
+document.addEventListener("DOMContentLoaded", async function() {
     const apiBase = window.PORTIFY_API_BASE || '';
 
     async function loadDashboard() {
@@ -7,12 +7,17 @@
             const orgID = sessionStorage.getItem('organizerID') || localStorage.getItem('organizerID');
             if (!orgID) throw new Error('No organizer ID');
 
-            // Get all organizer's event IDs
+            // Get all organizer's event IDs with dateEvent for dynamic status computation
             const { data: events } = await window.sb
-                .from('event').select('eventID, eventName, eventStatus').eq('organizerID', orgID);
+                .from('event').select('eventID, eventName, eventStatus, dateEvent').eq('organizerID', orgID);
             const eventIDs = (events || []).map(e => e.eventID);
             const totalEvents = eventIDs.length;
-            const activeUpcomingEvents = (events || []).filter(e => ['active','upcoming'].includes(e.eventStatus)).length;
+            const activeUpcomingEvents = (events || []).filter(e => {
+                if (window.getComputedEventStatus) {
+                    return !window.getComputedEventStatus(e).isConcluded;
+                }
+                return ['active','upcoming'].includes(e.eventStatus);
+            }).length;
 
             // Attendance stats
             let totalAttendees = 0, uniqueStudents = 0, recentAttendance = [], eventStats = [];

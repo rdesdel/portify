@@ -1,4 +1,4 @@
-﻿// Global course checkbox toggle — called from HTML onchange
+// Global course checkbox toggle — called from HTML onchange
 window.toggleCourseCheckboxes = function(allId, individualClass) {
     const allCb = document.getElementById(allId);
     const individuals = document.querySelectorAll(`.${individualClass}`);
@@ -306,6 +306,9 @@ document.addEventListener("DOMContentLoaded", function() {
             }));
             renderEvents(allEvents);
             try { localStorage.setItem('portify_org_events_cache', JSON.stringify(allEvents)); } catch(e) {}
+            if (window.syncExpiredEventsInDatabase) {
+                window.syncExpiredEventsInDatabase(allEvents);
+            }
         } catch (e) {
             try {
                 const cached = JSON.parse(localStorage.getItem('portify_org_events_cache') || 'null');
@@ -361,10 +364,11 @@ document.addEventListener("DOMContentLoaded", function() {
             const dateObj = new Date(evt.dateEvent);
             const dateFormatted = !isNaN(dateObj) ? dateObj.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : evt.dateEvent;
 
+            const comp = window.getComputedEventStatus ? window.getComputedEventStatus(evt) : { status: evt.eventStatus || 'upcoming' };
             let statusBadge = `<span class="badge" style="background:#fef3c7; color:#92400e; padding:4px 8px; border-radius:4px; font-size:12px; font-weight:600;">Upcoming</span>`;
-            if (evt.eventStatus === 'active') {
+            if (comp.status === 'active') {
                 statusBadge = `<span class="badge" style="background:#dcfce7; color:#166534; padding:4px 8px; border-radius:4px; font-size:12px; font-weight:600;">Ongoing</span>`;
-            } else if (evt.eventStatus === 'inactive') {
+            } else if (comp.status === 'inactive') {
                 statusBadge = `<span class="badge" style="background:#f1f5f9; color:#475569; padding:4px 8px; border-radius:4px; font-size:12px; font-weight:600;">Concluded</span>`;
             }
 
