@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <!-- Background -->
+  <rect width="1200" height="630" fill="#0f172a"/>
+
+  <!-- Accent bar top -->
+  <rect width="1200" height="6" fill="#6366f1"/>
+
+  <!-- Left decorative circle -->
+  <circle cx="-40" cy="315" r="300" fill="none" stroke="#1e3a5f" stroke-width="60" opacity="0.5"/>
+  <circle cx="1240" cy="315" r="300" fill="none" stroke="#1e3a5f" stroke-width="60" opacity="0.5"/>
+
+  <!-- Logo text -->
+  <text x="600" y="260" text-anchor="middle"
+    font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    font-size="96" font-weight="800" letter-spacing="8"
+    fill="#ffffff">PORTIFY</text>
+
+  <!-- Dot accent -->
+  <circle cx="870" cy="225" r="12" fill="#6366f1"/>
+
+  <!-- Tagline -->
+  <text x="600" y="330" text-anchor="middle"
+    font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    font-size="28" font-weight="400" letter-spacing="1"
+    fill="#94a3b8">Student Portfolio &amp; Event Attendance System</text>
+
+  <!-- Feature pills -->
+  <!-- Pill 1 -->
+  <rect x="230" y="390" width="200" height="44" rx="22" fill="#1e3a5f"/>
+  <text x="330" y="418" text-anchor="middle"
+    font-family="-apple-system, sans-serif" font-size="16" fill="#93c5fd">📋 Certificates</text>
+
+  <!-- Pill 2 -->
+  <rect x="460" y="390" width="180" height="44" rx="22" fill="#1e3a5f"/>
+  <text x="550" y="418" text-anchor="middle"
+    font-family="-apple-system, sans-serif" font-size="16" fill="#93c5fd">📱 QR Scanner</text>
+
+  <!-- Pill 3 -->
+  <rect x="668" y="390" width="200" height="44" rx="22" fill="#1e3a5f"/>
+  <text x="768" y="418" text-anchor="middle"
+    font-family="-apple-system, sans-serif" font-size="16" fill="#93c5fd">📊 Dashboard</text>
+
+  <!-- URL -->
+  <text x="600" y="560" text-anchor="middle"
+    font-family="-apple-system, sans-serif" font-size="20"
+    fill="#475569">portify-sable.vercel.app</text>
+
+  <!-- Bottom accent bar -->
+  <rect y="624" width="1200" height="6" fill="#6366f1"/>
+</svg>

@@ -11,7 +11,7 @@ if (self.location.hostname === 'localhost' || self.location.hostname === '127.0.
     });
     // No fetch handler — pass everything through to the network
 } else {
-const CACHE_NAME = 'portify-app-cache-v6';
+const CACHE_NAME = 'portify-app-cache-v14';
 const IMAGE_CACHE_NAME = 'portify-images-cache-v5';
 const API_CACHE_NAME = 'portify-api-cache-v5';
 
@@ -38,6 +38,11 @@ const PRECACHE_ASSETS = [
     '/organizer/events',
     '/organizer/attendance',
     '/organizer/settings',
+    // Favicons & manifest (needed for splash/logo offline)
+    '/favicon.svg',
+    '/favicon.png',
+    '/favicon.ico',
+    '/manifest.json',
     // Views direct paths
     '/views/landing.html',
     '/views/portfolio.html',
@@ -58,23 +63,67 @@ const PRECACHE_ASSETS = [
     '/assets/css/admin-users.css',
     '/assets/css/admin-certificates.css',
     '/assets/css/admin-events.css',
+    '/assets/css/admin-theme-bar.css',
+    '/assets/css/admin-toast.css',
     '/assets/css/landing.css',
     '/assets/css/auth.css',
     '/assets/css/portfolio.css',
     '/assets/css/events.css',
     '/assets/css/profile.css',
+    '/assets/css/upload.css',
+    '/assets/css/swiper-bundle.min.css',
+    '/assets/css/boxicons.min.css',
+    '/assets/css/material-icons-outlined.css',
+    '/assets/css/remixicon.css',
+    // Icon Fonts
+    '/assets/fonts/boxicons.woff2',
+    '/assets/fonts/boxicons.woff',
+    '/assets/fonts/boxicons.eot',
+    '/assets/fonts/boxicons.ttf',
+    '/assets/fonts/material-icons-outlined.woff2',
+    '/assets/fonts/material-icons-outlined.otf',
+    '/assets/fonts/remixicon.woff2',
+    '/assets/fonts/remixicon.woff',
+    '/assets/fonts/remixicon.eot',
+    '/assets/fonts/remixicon.ttf',
     // JavaScript Core
     '/assets/js/api-config.js',
     '/assets/js/offline-auth.js',
     '/assets/js/offline-sync.js',
-    '/assets/js/admin-auth.js',
-    '/assets/js/admin-dashboard.js',
-    '/assets/js/landing.js',
+    '/assets/js/supabase.min.js',
+    '/assets/js/supabase-config.js',
+    '/assets/js/html5-qrcode.min.js',
+    '/assets/js/sweetalert.min.js',
+    '/assets/js/input-uppercase.js',
+    '/assets/js/cookie-banner.js',
     '/assets/js/session.js',
+    '/assets/js/landing.js',
     '/assets/js/events.js',
     '/assets/js/portfolio.js',
     '/assets/js/profile.js',
-    '/assets/js/sweetalert.min.js'
+    '/assets/js/upload.js',
+    '/assets/js/login.js',
+    '/assets/js/register.js',
+    '/assets/js/admin-auth.js',
+    '/assets/js/admin-dashboard.js',
+    '/assets/js/admin-attendance.js',
+    '/assets/js/admin-users.js',
+    '/assets/js/admin-certificates.js',
+    '/assets/js/admin-login.js',
+    '/assets/js/admin-organizers.js',
+    '/assets/js/admin-theme-bar.js',
+    '/assets/js/admin-toast.js',
+    '/assets/js/organizer-auth.js',
+    '/assets/js/organizer-attendance.js',
+    '/assets/js/organizer-events.js',
+    '/assets/js/organizer-dashboard.js',
+    '/assets/js/organizer-login.js',
+    '/assets/js/organizer-plan.js',
+    // Third-party JS (vendored)
+    '/assets/js/swiper-bundle.min.js',
+    '/assets/js/scrollreveal.min.js',
+    '/assets/js/qrcode.min.js',
+    '/assets/js/apexcharts.min.js',
 ];
 
 // Read-only APIs that can be cached for offline fallback (Network-first)
@@ -139,7 +188,7 @@ self.addEventListener('fetch', (event) => {
                     }
                     return netRes;
                 } catch (err) {
-                    const cachedApi = await caches.match(request);
+                    const cachedApi = await caches.match(request, { ignoreSearch: true });
                     if (cachedApi) return cachedApi;
                     throw err;
                 }
@@ -152,7 +201,7 @@ self.addEventListener('fetch', (event) => {
     if (url.pathname.includes('/uploads/') || request.destination === 'image') {
         event.respondWith(
             (async () => {
-                const cachedImg = await caches.match(request);
+                const cachedImg = await caches.match(request, { ignoreSearch: true });
                 if (cachedImg) return cachedImg;
                 try {
                     const netRes = await fetch(request);
@@ -180,18 +229,22 @@ self.addEventListener('fetch', (event) => {
                 }
                 return networkResponse;
             } catch (networkError) {
-                const cachedResponse = await caches.match(request);
+                // ignoreSearch: true so ?v=x versioned URLs match bare-path cache entries
+                const cachedResponse = await caches.match(request, { ignoreSearch: true });
                 if (cachedResponse) return cachedResponse;
 
                 // Navigation fallback
                 if (request.mode === 'navigate' || request.destination === 'document') {
                     if (url.pathname.includes('/admin')) {
-                        return await caches.match('/admin/dashboard') || await caches.match('/views/admin/dashboard.html');
+                        return await caches.match('/admin/dashboard', { ignoreSearch: true })
+                            || await caches.match('/views/admin/dashboard.html', { ignoreSearch: true });
                     }
                     if (url.pathname.includes('/organizer')) {
-                        return await caches.match('/organizer/dashboard') || await caches.match('/views/organizer/dashboard.html');
+                        return await caches.match('/organizer/dashboard', { ignoreSearch: true })
+                            || await caches.match('/views/organizer/dashboard.html', { ignoreSearch: true });
                     }
-                    return await caches.match('/') || await caches.match('/views/landing.html');
+                    return await caches.match('/', { ignoreSearch: true })
+                        || await caches.match('/views/landing.html', { ignoreSearch: true });
                 }
                 throw networkError;
             }

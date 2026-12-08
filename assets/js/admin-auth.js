@@ -298,6 +298,8 @@
                     sessionStorage.removeItem("isAdminLoggedIn");
                     sessionStorage.removeItem("adminUsername");
                     sessionStorage.removeItem("csrf_token");
+                    localStorage.removeItem("isAdminLoggedIn");
+                    localStorage.removeItem("adminUsername");
                     if (window.sb) await window.sb.auth.signOut();
                 } catch (err) {
                     console.error("Logout request error:", err);

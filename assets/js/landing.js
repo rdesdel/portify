@@ -500,7 +500,7 @@ document.addEventListener("DOMContentLoaded", function () {
             try {
                 const { data: evData, error: evErr } = await window.sb
                     .from('event')
-                    .select('eventID, eventName, dateEvent, venue, eventDescription, eventStatus')
+                    .select('eventID, eventName, dateEvent, venue, eventDescription, eventStatus, imagePath, hostOrg')
                     .order('dateEvent', { ascending: false })
                     .limit(20);
 
@@ -591,7 +591,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 const venue = ev.venue ? ` • ${ev.venue}` : '';
                 const host = ev.hostOrg ? `Organized by ${ev.hostOrg}` : '';
-                const desc = eventDateStr ? `${eventDateStr}${venue}. ${host}` : (ev.venue || 'Campus Event');
+                const desc = eventDateStr
+                    ? `${eventDateStr}${venue}${host ? '. ' + host : ''}`
+                    : (host || ev.venue || 'Campus Event');
 
                 return `
                     <div class="destination_card">

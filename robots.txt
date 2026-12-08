@@ -1,0 +1,27 @@
+# PORTIFY robots.txt
+
+User-agent: *
+
+# Allow public pages
+Allow: /
+Allow: /home
+Allow: /login
+Allow: /register
+Allow: /events
+Allow: /privacy
+Allow: /terms
+
+# Block authenticated/private pages from indexing
+Disallow: /profile
+Disallow: /portfolio
+Disallow: /upload
+Disallow: /admin/
+Disallow: /organizer/
+Disallow: /auth/admin-login
+Disallow: /auth/organizer-login
+
+# Block internal assets from indexing
+Disallow: /assets/js/
+Disallow: /views/
+
+Sitemap: https://portify-sable.vercel.app/sitemap.xml

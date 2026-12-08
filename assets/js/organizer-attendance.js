@@ -373,16 +373,21 @@ document.addEventListener("DOMContentLoaded", function() {
         if (!navigator.onLine) {
             if (window.PortifyOffline && typeof window.PortifyOffline.queueAttendance === 'function') {
                 try {
-                    await window.PortifyOffline.queueAttendance(studentID, eventID, 'participant');
-                    playBeep(true);
-                    showScanFeedback(true, "Queued Offline!", `Attendance for ${studentID} queued. Will sync when back online.`);
+                    const result = await window.PortifyOffline.queueAttendance(studentID, eventID, 'participant');
+                    if (result && result.duplicate) {
+                        playBeep(false);
+                        showScanFeedback(false, "Already Queued", `Attendance for ${studentID} is already saved offline for this event.`);
+                    } else {
+                        playBeep(true);
+                        showScanFeedback(true, "Queued Offline!", `Attendance for ${studentID} queued. Will sync when back online.`);
+                    }
                 } catch(qErr) {
                     playBeep(false);
                     showScanFeedback(false, "Queue Failed", "Could not save offline. Please try again.");
                 }
             } else {
                 playBeep(false);
-                showScanFeedback(false, "Offline", "No internet connection. Cannot record attendance.");
+                showScanFeedback(false, "Offline Module Missing", "Offline support script failed to load. Reload the page while online, then try again.");
             }
             return;
         }

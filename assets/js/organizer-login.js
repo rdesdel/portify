@@ -117,6 +117,18 @@ document.getElementById("organizer-form-input").addEventListener("submit", async
 });
 
 function _applyOrganizerSession(data) {
+    // Clear any stale admin/student flags
+    localStorage.removeItem('isAdminLoggedIn');
+    localStorage.removeItem('adminUsername');
+    localStorage.removeItem('isLoggedIn');
+    localStorage.removeItem('username');
+    localStorage.removeItem('userData');
+    sessionStorage.removeItem('isAdminLoggedIn');
+    sessionStorage.removeItem('adminUsername');
+    sessionStorage.removeItem('isLoggedIn');
+    sessionStorage.removeItem('username');
+    sessionStorage.removeItem('userData');
+
     sessionStorage.setItem('isOrganizerLoggedIn', 'true');
     sessionStorage.setItem('organizerID',   data.organizerID || '');
     sessionStorage.setItem('organizerName', data.organizerName || '');

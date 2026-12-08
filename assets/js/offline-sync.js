@@ -59,9 +59,26 @@
         });
     }
 
-    // 2. Queue an attendance record offline
+    // 2. Queue an attendance record offline (deduped by student + event)
     async function queueAttendance(studentID, eventID, role = "participant") {
         const db = await getDB();
+
+        // Dedupe: don't queue the same student for the same event twice
+        const existing = await new Promise((resolve, reject) => {
+            const tx = db.transaction([QUEUE_STORE], "readonly");
+            const req = tx.objectStore(QUEUE_STORE).getAll();
+            req.onsuccess = () => resolve(req.result || []);
+            req.onerror = (e) => reject(e.target.error);
+        });
+        const dup = existing.find(r =>
+            String(r.studentID).toLowerCase() === String(studentID).toLowerCase() &&
+            String(r.eventID) === String(eventID)
+        );
+        if (dup) {
+            updateOfflineUIBadge();
+            return { ...dup, duplicate: true };
+        }
+
         const clientUUID = "OFF_" + Date.now() + "_" + Math.random().toString(36).substr(2, 9);
         const record = {
             clientUUID,
@@ -167,6 +184,25 @@
     // 7. Auto-Sync Execution Engine
     let isSyncing = false;
 
+    // Wait up to `maxMs` for window.sb to be initialized (Supabase CDN may load
+    // async; on a SW cache hit the page resolves before the network request for
+    // supabase-config.js completes).
+    function waitForSupabase(maxMs) {
+        return new Promise((resolve, reject) => {
+            if (window.sb) return resolve(window.sb);
+            const start = Date.now();
+            const interval = setInterval(() => {
+                if (window.sb) {
+                    clearInterval(interval);
+                    resolve(window.sb);
+                } else if (Date.now() - start >= maxMs) {
+                    clearInterval(interval);
+                    reject(new Error('Supabase not initialised after ' + maxMs + 'ms'));
+                }
+            }, 150);
+        });
+    }
+
     async function triggerAutoSync() {
         if (isSyncing) return;
         if (!navigator.onLine) return;
@@ -181,28 +217,69 @@
         setSyncStatusVisual("syncing", `Syncing ${records.length} scan${records.length > 1 ? 's' : ''}...`);
 
         try {
-            const sb = window.sb;
+            // Wait up to 8 seconds for Supabase client to be ready
+            const sb = await waitForSupabase(8000);
             if (!sb) throw new Error('Supabase not initialised');
 
-            // Batch insert into event_participation — upsert to avoid duplicates
-            const insertRows = records.map(r => ({
-                participationID: crypto.randomUUID(),
-                studentID: r.studentID,
-                eventID: r.eventID,
-                role: r.role || 'participant',
-                attendance_time: r.timestamp || new Date().toISOString(),
-            }));
+            // Sync row-by-row so one bad record never blocks the rest.
+            // Use the same plain INSERT the online scanner uses — no upsert/onConflict
+            // because we cannot guarantee the DB has a named unique constraint.
+            // Manually check for a duplicate first so the insert doesn't blow up.
+            const syncedUUIDs = [];
+            const failedRows = [];
+            for (const r of records) {
+                try {
+                    // 1. Check if this student is already checked in for this event
+                    const { data: existing, error: checkError } = await sb
+                        .from('event_participation')
+                        .select('participationID')
+                        .eq('eventID', r.eventID)
+                        .eq('studentID', r.studentID)
+                        .maybeSingle();
 
-            const { error: insertError } = await sb
-                .from('event_participation')
-                .upsert(insertRows, { ignoreDuplicates: true });
+                    if (checkError) throw checkError;
 
-            if (insertError) throw insertError;
+                    if (existing) {
+                        // Already in DB — treat as synced, remove from queue
+                        console.log('[AutoSync] Already exists in DB, removing from queue:', r.studentID, r.eventID);
+                        syncedUUIDs.push(r.clientUUID);
+                        continue;
+                    }
 
-            // All records synced — mark them as done using their clientUUIDs
-            const syncedUUIDs = records.map(r => r.clientUUID);
-            await removeRecords(syncedUUIDs);
-            setSyncStatusVisual("success", `Synced ${syncedUUIDs.length} record${syncedUUIDs.length > 1 ? 's' : ''}!`);
+                    // 2. Insert — match exact shape the online scanner uses
+                    const { error: insertError } = await sb
+                        .from('event_participation')
+                        .insert({
+                            studentID: r.studentID,
+                            eventID: r.eventID,
+                            role: r.role || 'participant'
+                        });
+
+                    if (insertError) throw insertError;
+                    syncedUUIDs.push(r.clientUUID);
+                } catch (rowErr) {
+                    console.warn("[AutoSync] Row failed:", r.studentID, r.eventID, rowErr);
+                    failedRows.push({ record: r, error: rowErr });
+                }
+            }
+
+            // Drop permanently-failing rows (e.g. unknown studentID, deleted event)
+            // so they don't retry forever and poison the queue.
+            const fatalCodes = ['23503', '23502', '22P02', '42703', '42P10'];
+            const deadUUIDs = failedRows
+                .filter(f => {
+                    const code = f.error?.code || f.error?.message?.match(/\b(\d{5})\b/)?.[1];
+                    return code && fatalCodes.includes(code);
+                })
+                .map(f => f.record.clientUUID);
+
+            await removeRecords([...syncedUUIDs, ...deadUUIDs]);
+
+            if (syncedUUIDs.length) {
+                setSyncStatusVisual("success", `Synced ${syncedUUIDs.length} record${syncedUUIDs.length > 1 ? 's' : ''}!`);
+            } else if (records.length) {
+                setSyncStatusVisual("error", `${records.length} record(s) failed to sync — will retry`);
+            }
 
             // If on attendance management page, refresh table
             if (typeof window.fetchAttendance === 'function') {
@@ -274,7 +351,9 @@
     // 9. Listeners for Connection State Changes
     window.addEventListener("online", () => {
         console.log("Device back online. Triggering auto-sync...");
-        triggerAutoSync();
+        // Small delay so the page/SW has a moment to re-hydrate scripts
+        // before we try to reach window.sb
+        setTimeout(triggerAutoSync, 800);
     });
 
     window.addEventListener("offline", () => {
@@ -294,7 +373,7 @@
         try {
             window.Capacitor.Plugins.Network.addListener("networkStatusChange", status => {
                 if (status.connected) {
-                    triggerAutoSync();
+                    setTimeout(triggerAutoSync, 800);
                 } else {
                     updateOfflineUIBadge();
                 }

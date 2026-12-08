@@ -29,6 +29,21 @@
     { "source": "/admin/certificates",      "destination": "/views/admin/certificate-management.html" },
     { "source": "/admin/events",            "destination": "/views/admin/event-management.html" },
     { "source": "/admin/attendance",        "destination": "/views/admin/attendance-management.html" },
-    { "source": "/admin/settings",          "destination": "/views/admin/settings.html" }
+    { "source": "/admin/settings",          "destination": "/views/admin/settings.html" },
+    { "source": "/privacy",                 "destination": "/views/privacy.html" },
+    { "source": "/terms",                   "destination": "/views/terms.html" },
+    { "source": "/sitemap.xml",             "destination": "/sitemap.xml" },
+    { "source": "/robots.txt",              "destination": "/robots.txt" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "X-XSS-Protection", "value": "1; mode=block" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
   ]
 }

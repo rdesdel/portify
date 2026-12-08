@@ -14,13 +14,13 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="Portify — Student Portfolio Platform">
     <meta property="og:description" content="Centralized achievements, certificates, and event management.">
-    <meta property="og:image" content="/Portify.svg">
+    <meta property="og:image" content="/favicon.svg">
 
     <!-- Browser Tab Icon (Favicon) & PWA -->
-    <link rel="icon" type="image/svg+xml" href="/Portify.svg">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="shortcut icon" href="/favicon.ico">
-    <link rel="apple-touch-icon" href="/Portify.svg">
+    <link rel="apple-touch-icon" href="/favicon.png">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#0f172a">
     <meta name="mobile-web-app-capable" content="yes">
@@ -201,7 +201,7 @@
     <div class="gateway-card">
         <div class="logo-wrap">
             <div class="logo-symbol">
-                <img src="/Portify.svg" alt="Portify Logo">
+                <img src="/favicon.svg" alt="Portify Logo">
             </div>
             <div class="brand-text">PORTIFY<span class="brand-dot">•</span></div>
         </div>
@@ -236,6 +236,23 @@
             var isAdmin     = localStorage.getItem('isAdminLoggedIn') === 'true';
             var isStudent   = localStorage.getItem('isLoggedIn') === 'true';
 
+            // Only route to a role if ONLY that role flag is set.
+            // Multiple flags means a previous logout didn't clean up — send to login.
+            var flagCount = (isOrganizer ? 1 : 0) + (isAdmin ? 1 : 0) + (isStudent ? 1 : 0);
+            if (flagCount > 1) {
+                // Stale cross-role contamination — clear all and go to login
+                localStorage.removeItem('isAdminLoggedIn');
+                localStorage.removeItem('adminUsername');
+                localStorage.removeItem('isOrganizerLoggedIn');
+                localStorage.removeItem('organizerID');
+                localStorage.removeItem('organizerName');
+                localStorage.removeItem('organization');
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('username');
+                goTo('/views/auth/login.html');
+                return;
+            }
+
             if (isOrganizer)    goTo('/views/organizer/dashboard.html');
             else if (isAdmin)   goTo('/views/admin/dashboard.html');
             else if (isStudent) goTo('/views/landing.html');
@@ -268,13 +285,21 @@
                     var meta = session.user.user_metadata || {};
                     var role = meta.role || '';
 
-                    if (role === 'admin' || localStorage.getItem('isAdminLoggedIn') === 'true') {
+                    if (role === 'admin') {
                         localStorage.setItem('isAdminLoggedIn', 'true');
+                        // Clear other role flags
+                        localStorage.removeItem('isLoggedIn');
+                        localStorage.removeItem('isOrganizerLoggedIn');
                         goTo('/views/admin/dashboard.html');
-                    } else if (localStorage.getItem('isOrganizerLoggedIn') === 'true') {
+                    } else if (role === 'organizer' || localStorage.getItem('isOrganizerLoggedIn') === 'true') {
+                        localStorage.removeItem('isAdminLoggedIn');
+                        localStorage.removeItem('isLoggedIn');
                         goTo('/views/organizer/dashboard.html');
                     } else {
                         localStorage.setItem('isLoggedIn', 'true');
+                        // Clear other role flags
+                        localStorage.removeItem('isAdminLoggedIn');
+                        localStorage.removeItem('isOrganizerLoggedIn');
                         goTo('/views/landing.html');
                     }
                     return;

@@ -1,0 +1,24 @@
+# Android project — not needed for web deployment
+android/
+
+# Capacitor web build output — not needed (Vercel serves from root)
+www/
+
+# Node dependencies
+node_modules/
+
+# Old uploads folder — files are on Supabase Storage
+uploads/
+
+# Legacy backup
+_archive_legacy/
+
+# Dev/test files
+storage/
+supabase/
+docs/
+database/
+
+# OS files
+.DS_Store
+Thumbs.db

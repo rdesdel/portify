@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="shortcut icon" href="/favicon.ico">
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#1E3A5F">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | PORTIFY</title>
+    <meta name="description" content="PORTIFY Privacy Policy — how we collect, use, and protect your personal information.">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: #f8fafc;
+            color: #1e293b;
+            line-height: 1.7;
+        }
+        header {
+            background: #1E3A5F;
+            color: #fff;
+            padding: 20px 24px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        header a {
+            color: #93c5fd;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        header h1 {
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+        .container {
+            max-width: 760px;
+            margin: 40px auto;
+            padding: 0 24px 60px;
+        }
+        .last-updated {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 32px;
+        }
+        h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1E3A5F;
+            margin: 32px 0 10px;
+        }
+        p { margin-bottom: 12px; font-size: 15px; color: #334155; }
+        ul { margin: 8px 0 12px 20px; }
+        li { margin-bottom: 6px; font-size: 15px; color: #334155; }
+        a { color: #1E3A5F; }
+        footer {
+            text-align: center;
+            padding: 24px;
+            font-size: 13px;
+            color: #94a3b8;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+    <header>
+        <a href="/">&larr; Back to PORTIFY</a>
+        <h1>Privacy Policy</h1>
+    </header>
+
+    <div class="container">
+        <p class="last-updated">Last updated: November 2026</p>
+
+        <p>PORTIFY ("we", "our", or "the system") is a Student Portfolio and Event Attendance Management System developed for university use. This Privacy Policy explains what information we collect, how we use it, and how we protect it.</p>
+
+        <h2>1. Information We Collect</h2>
+        <p>We collect the following information when you register and use PORTIFY:</p>
+        <ul>
+            <li><strong>Identity information:</strong> Full name, Student ID, course, year level, section</li>
+            <li><strong>Contact information:</strong> Email address, phone number (optional)</li>
+            <li><strong>Profile information:</strong> Bio, skills, GitHub URL, LinkedIn URL, profile photo</li>
+            <li><strong>Academic records:</strong> Certificates uploaded, events attended, attendance timestamps</li>
+            <li><strong>Usage data:</strong> Login timestamps, actions performed (stored in audit trail)</li>
+        </ul>
+
+        <h2>2. How We Use Your Information</h2>
+        <ul>
+            <li>To authenticate your identity and manage your account</li>
+            <li>To display your personal portfolio of achievements</li>
+            <li>To record and verify your attendance at university events</li>
+            <li>To allow administrators to review and approve certificate submissions</li>
+            <li>To generate QR attendance passes for events</li>
+        </ul>
+
+        <h2>3. Data Storage and Security</h2>
+        <p>Your data is stored on <strong>Supabase</strong> (hosted on AWS), a secure cloud database platform. We implement the following security measures:</p>
+        <ul>
+            <li>Row-Level Security (RLS) — you can only access your own data</li>
+            <li>HTTPS encryption for all data in transit</li>
+            <li>Supabase Auth for secure password handling (passwords are never stored in plain text)</li>
+            <li>Audit trail logging of all administrative actions</li>
+        </ul>
+
+        <h2>4. Data Sharing</h2>
+        <p>We do not sell or share your personal data with third parties. Your data is only accessible to:</p>
+        <ul>
+            <li>You (your own profile, portfolio, and attendance records)</li>
+            <li>Organizers (attendance records for their events only)</li>
+            <li>University administrators (full access for system management)</li>
+        </ul>
+
+        <h2>5. Cookies and Local Storage</h2>
+        <p>PORTIFY uses browser <strong>localStorage</strong> and <strong>IndexedDB</strong> to store your session credentials and cache data for offline use. No third-party tracking cookies are used.</p>
+
+        <h2>6. Your Rights</h2>
+        <p>You have the right to:</p>
+        <ul>
+            <li>Access your personal data through your profile page</li>
+            <li>Update your profile information at any time</li>
+            <li>Request deletion of your account by contacting an administrator</li>
+        </ul>
+
+        <h2>7. Data Retention</h2>
+        <p>Your data is retained for the duration of your enrollment. Inactive accounts may be archived or removed at the discretion of the university administrator.</p>
+
+        <h2>8. Contact</h2>
+        <p>For privacy-related concerns, contact your university system administrator through the PORTIFY admin portal.</p>
+    </div>
+
+    <footer>
+        &copy; 2026 PORTIFY &mdash; <a href="/privacy">Privacy Policy</a> &bull; <a href="/terms">Terms of Service</a>
+    </footer>
+</body>
+</html>

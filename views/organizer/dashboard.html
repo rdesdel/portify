@@ -1,17 +1,18 @@
 <!DOCTYPE html>
 <html lang="en"> 
 <head>
-    <link rel="icon" type="image/svg+xml" href="/Portify.svg">
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="shortcut icon" href="/favicon.ico">
-    <link rel="apple-touch-icon" href="/Portify.svg">
-    <meta charset="UTF-8">
+    <link rel="apple-touch-icon" href="/favicon.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Organizer Dashboard | PORTIFY</title>
+    <meta name="description" content="View your event statistics, attendance charts, and recent check-ins.">
     
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="/assets/css/material-icons-outlined.css">
+    <link rel="stylesheet" href="/assets/css/boxicons.min.css">
     
     <!-- CSS -->
     <link rel="stylesheet" href="/assets/css/admin-dashboard.css?v=12">
@@ -112,6 +113,7 @@
     </style>
     <script src="/assets/js/supabase.min.js"></script>
     <script src="/assets/js/supabase-config.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
     <div class="grid-container">
@@ -234,8 +236,9 @@
 
     <!-- Scripts -->
     <script src="/assets/js/api-config.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/4.5.0/apexcharts.min.js"></script>
+    <script src="/assets/js/apexcharts.min.js"></script>
     <script src="/assets/js/organizer-auth.js?v=10"></script>
+    <script src="/assets/js/offline-sync.js?v=2"></script>
     <script src="/assets/js/organizer-dashboard.js?v=3"></script>
 </body>
 </html>

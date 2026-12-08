@@ -101,6 +101,20 @@ document.getElementById("form-input").addEventListener("submit", async function 
 });
 
 function _applyStudentSession(studentID, userData) {
+    // Clear any stale admin/organizer flags so cross-role contamination can't happen
+    localStorage.removeItem('isAdminLoggedIn');
+    localStorage.removeItem('adminUsername');
+    localStorage.removeItem('isOrganizerLoggedIn');
+    localStorage.removeItem('organizerID');
+    localStorage.removeItem('organizerName');
+    localStorage.removeItem('organization');
+    sessionStorage.removeItem('isAdminLoggedIn');
+    sessionStorage.removeItem('adminUsername');
+    sessionStorage.removeItem('isOrganizerLoggedIn');
+    sessionStorage.removeItem('organizerID');
+    sessionStorage.removeItem('organizerName');
+    sessionStorage.removeItem('organization');
+
     sessionStorage.setItem('isLoggedIn', 'true');
     sessionStorage.setItem('username', studentID);
     localStorage.setItem('isLoggedIn', 'true');

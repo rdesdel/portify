@@ -25,6 +25,17 @@ async function checkLogin() {
         const { data: { session } } = await window.sb.auth.getSession();
 
         if (session) {
+            // Reject non-student sessions — admins/organizers have role metadata set
+            const role = session.user.user_metadata?.role || '';
+            if (role === 'admin' || role === 'organizer') {
+                // Wrong role for student pages — sign out and redirect
+                try { await window.sb.auth.signOut(); } catch(e) {}
+                localStorage.removeItem('isLoggedIn');
+                localStorage.removeItem('username');
+                redirectToLogin("Wrong Account", "Please log in with your Student account.");
+                return;
+            }
+
             // Valid Supabase session — look up studentID by email
             const email = session.user.email || '';
             let studentID = '';

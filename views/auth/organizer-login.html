@@ -1,20 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="icon" type="image/svg+xml" href="/Portify.svg">
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="shortcut icon" href="/favicon.ico">
-    <link rel="apple-touch-icon" href="/Portify.svg">
-    <meta charset="UTF-8">
+    <link rel="apple-touch-icon" href="/favicon.png">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Event Organizer Login | PORTIFY</title>
+    <title>Organizer Login | PORTIFY</title>
+    <meta name="description" content="Event organizer login to manage events and scan QR attendance.">
     <!-- Remix Icons & Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="/assets/css/remixicon.css">
     <link rel="stylesheet" href="/assets/css/auth.css?v=2.0">
     <script src="/assets/js/supabase.min.js"></script>
     <script src="/assets/js/supabase-config.js"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
     <!-- Back to Portal Home Link -->
@@ -27,7 +29,7 @@
         <div class="auth_header">
             <a href="/" class="auth_logo_wrap">
                 <div class="auth_logo_badge">
-                    <img src="/Portify.svg" alt="Portify Logo">
+                    <img src="/favicon.svg" alt="Portify Logo">
                 </div>
                 <span class="auth_logo_text">PORTIFY<span class="auth_logo_dot">•</span></span>
             </a>
@@ -79,6 +81,7 @@
     <script src="/assets/js/api-config.js"></script>
     <script src="/assets/js/sweetalert.min.js"></script>
     <script src="/assets/js/organizer-login.js?v=3"></script>
+    <script src="/assets/js/offline-auth.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             const toggleBtn = document.getElementById("toggle-organizer-pass");

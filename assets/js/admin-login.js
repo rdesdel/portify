@@ -96,6 +96,22 @@ document.getElementById("admin-form-input").addEventListener("submit", async fun
 });
 
 function _applyAdminSession(adminID, fullName) {
+    // Clear any stale student/organizer flags
+    localStorage.removeItem('isLoggedIn');
+    localStorage.removeItem('username');
+    localStorage.removeItem('userData');
+    localStorage.removeItem('isOrganizerLoggedIn');
+    localStorage.removeItem('organizerID');
+    localStorage.removeItem('organizerName');
+    localStorage.removeItem('organization');
+    sessionStorage.removeItem('isLoggedIn');
+    sessionStorage.removeItem('username');
+    sessionStorage.removeItem('userData');
+    sessionStorage.removeItem('isOrganizerLoggedIn');
+    sessionStorage.removeItem('organizerID');
+    sessionStorage.removeItem('organizerName');
+    sessionStorage.removeItem('organization');
+
     sessionStorage.setItem('isAdminLoggedIn', 'true');
     sessionStorage.setItem('adminUsername', fullName || adminID);
     localStorage.setItem('isAdminLoggedIn', 'true');
